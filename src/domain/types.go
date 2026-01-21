@@ -1,5 +1,7 @@
 package domain
 
+import "math/rand"
+
 type Position struct {
 	X, Y int
 }
@@ -22,8 +24,8 @@ const (
 	weaponSword = "sword"
 )
 
-func createWeapon(subType string, pos Position) Weapon {
-	weapon := Weapon{
+func createWeapon(subType string, pos Position) *Weapon {
+	weapon := &Weapon{
 		Item: Item{
 			pos:     pos,
 			subType: subType,
@@ -185,7 +187,7 @@ const (
 	itemTreasure = "treasure"
 )
 
-func CreateItem(itemType, subType string, pos Position) any {
+func createItem(itemType, subType string, pos Position) any {
 	switch itemType {
 	case itemWeapon:
 		return createWeapon(subType, pos)
@@ -200,4 +202,19 @@ func CreateItem(itemType, subType string, pos Position) any {
 	default:
 		return nil
 	}
+}
+
+var itemsTypes = []string{itemWeapon, itemFood, itemPotion, itemScroll, itemTreasure}
+var itemsSubTypes = map[string][]string{
+	itemWeapon:   {weaponAxe, weaponKnife, weaponSword},
+	itemFood:     {foodApple, foodBread, foodMeat},
+	itemPotion:   {boostHealth, boostAgility, boostStrength},
+	itemScroll:   {boostHealth, boostAgility, boostStrength},
+	itemTreasure: {treasureGem, treasureGold, treasureJewels},
+}
+
+func CreateRandomItem(level, x, y int) any {
+	randomType := itemsTypes[rand.Intn(len(itemsTypes))]
+	randomSubType := itemsSubTypes[randomType][rand.Intn(len(itemsSubTypes[randomType]))]
+	return createItem(randomType, randomSubType, Position{x, y})
 }
