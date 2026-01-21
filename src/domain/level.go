@@ -140,8 +140,8 @@ func (l *Level) addEnemieToMap(enemie Enemy) {
 
 func (l *Level) PrintMap() {
 	for _, row := range l.Map {
-		for _, cell := range row {
-			fmt.Print(string(rune(cell)))
+		for _, col := range row {
+			fmt.Print(string(rune(col)))
 		}
 		fmt.Println()
 	}
