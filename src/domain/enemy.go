@@ -1,5 +1,7 @@
 package domain
 
+import "math/rand"
+
 const (
 	Zombie    = "zombie"
 	Vampire   = "vampire"
@@ -18,42 +20,48 @@ type Enemy struct {
 	hostility int
 }
 
-func createEnemy(enemyType string) *Enemy {
+func createEnemy(enemyType string, level, x, y int) *Enemy {
 	enemy := &Enemy{
-		pos:       Position{x: 0, y: 0},
+		pos:       Position{X: x, Y: y},
 		enemyType: enemyType,
 	}
 	switch enemyType {
 	case Zombie:
 		enemy.symbol = '🧟'
-		enemy.health = 10
-		enemy.agility = 10
-		enemy.strength = 10
+		enemy.health = 10 * level
+		enemy.agility = 10 * level
+		enemy.strength = 10 * level
 		enemy.hostility = 1
 	case Vampire:
 		enemy.symbol = '🧛'
-		enemy.health = 10
-		enemy.agility = 10
-		enemy.strength = 10
+		enemy.health = 10 * level
+		enemy.agility = 10 * level
+		enemy.strength = 10 * level
 		enemy.hostility = 1
 	case Ghost:
 		enemy.symbol = '👻'
-		enemy.health = 10
-		enemy.agility = 10
-		enemy.strength = 10
+		enemy.health = 10 * level
+		enemy.agility = 10 * level
+		enemy.strength = 10 * level
 		enemy.hostility = 1
 	case Ogre:
 		enemy.symbol = '👹'
-		enemy.health = 10
-		enemy.agility = 10
-		enemy.strength = 10
+		enemy.health = 10 * level
+		enemy.agility = 10 * level
+		enemy.strength = 10 * level
 		enemy.hostility = 1
 	case SnakeMage:
 		enemy.symbol = '🐍'
-		enemy.health = 10
-		enemy.agility = 10
-		enemy.strength = 10
+		enemy.health = 10 * level
+		enemy.agility = 10 * level
+		enemy.strength = 10 * level
 		enemy.hostility = 1
 	}
 	return enemy
+}
+
+func CreateRandomEnemy(level, x, y int) *Enemy {
+	enemyTypes := []string{Zombie, Vampire, Ghost, Ogre, SnakeMage}
+	randomType := enemyTypes[rand.Intn(len(enemyTypes))]
+	return createEnemy(randomType, level, x, y)
 }

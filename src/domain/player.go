@@ -18,9 +18,9 @@ type Player struct {
 	currentWeapon *Weapon
 }
 
-func createPlayer() *Player {
+func CreatePlayer(x, y int) *Player {
 	return &Player{
-		pos:           Position{x: 0, y: 0},
+		pos:           Position{X: x, Y: y},
 		symbol:        '🦸',
 		maxHealth:     100,
 		currentHealth: 100,

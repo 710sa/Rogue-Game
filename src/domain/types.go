@@ -1,7 +1,7 @@
 package domain
 
 type Position struct {
-	x, y int
+	X, Y int
 }
 
 type Item struct {
@@ -185,7 +185,7 @@ const (
 	itemTreasure = "treasure"
 )
 
-func createItem(itemType, subType string, pos Position) any {
+func CreateItem(itemType, subType string, pos Position) any {
 	switch itemType {
 	case itemWeapon:
 		return createWeapon(subType, pos)
