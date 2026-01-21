@@ -8,7 +8,9 @@ import (
 func main() {
 	level := domain.InitLevel(1)
 	level.GenerateRooms()
-	level.GeneratePlayerAndEnemies()
+	level.GeneratePlayerAndExit()
+	level.GenerateEnemies()
+	level.GenerateItems()
 	level.PrintMap()
 
 	/*

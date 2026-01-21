@@ -11,13 +11,8 @@ type Level struct {
 	Enemies            []*Enemy
 	Player             *Player
 	Map                [][]rune
-
-	//Items              []Item
+	Items              []any
 	//Corridors []Corridor
-}
-
-type Point struct {
-	X, Y int
 }
 
 func InitLevel(levelNum int) *Level {
@@ -54,10 +49,11 @@ func (l *Level) GenerateRooms() {
 		roomY := rand.Intn(sectionHeight-roomHeight-1) + (sectionY * sectionHeight) + 1
 
 		room := Room{
-			X:      roomX,
-			Y:      roomY,
-			Width:  roomWidth,
-			Height: roomHeight,
+			X:         roomX,
+			Y:         roomY,
+			Width:     roomWidth,
+			Height:    roomHeight,
+			StartRoom: false,
 		}
 
 		l.Rooms = append(l.Rooms, room)
@@ -85,18 +81,34 @@ func (l *Level) addRoomToMap(room Room) {
 
 }
 
-func (l *Level) GeneratePlayerAndEnemies() {
+func (l *Level) GeneratePlayerAndExit() {
 	roomPlayerNum := rand.Intn(len(l.Rooms))
+	l.Rooms[roomPlayerNum].StartRoom = true
 
 	room := l.Rooms[roomPlayerNum]
 	playerX := rand.Intn(room.Width) + room.X
 	playerY := rand.Intn(room.Height) + room.Y
 
 	l.Player = CreatePlayer(playerX, playerY)
-	l.addPlayerToMap()
+	l.Map[l.Player.pos.Y][l.Player.pos.X] = l.Player.symbol
 
-	for i, room := range l.Rooms {
-		if i == roomPlayerNum {
+	for {
+		exitRoomNum := rand.Intn(len(l.Rooms))
+
+		if exitRoomNum != roomPlayerNum {
+			room := l.Rooms[exitRoomNum]
+			exitX := rand.Intn(room.Width) + room.X
+			exitY := rand.Intn(room.Height) + room.Y
+
+			l.Map[exitY][exitX] = '>'
+			break
+		}
+	}
+}
+
+func (l *Level) GenerateEnemies() {
+	for _, room := range l.Rooms {
+		if room.StartRoom {
 			continue
 		}
 
@@ -105,37 +117,75 @@ func (l *Level) GeneratePlayerAndEnemies() {
 			continue
 		}
 
-		positionsAllEnemies := make(map[Point]struct{})
-
 		added := 0
 		maxAttempts := 100
 		for attempt := 0; attempt < maxAttempts && added < countEnemies; attempt++ {
 			enemyX := rand.Intn(room.Width) + room.X
 			enemyY := rand.Intn(room.Height) + room.Y
 
-			pos := Point{X: enemyX, Y: enemyY}
-
-			if _, ok := positionsAllEnemies[pos]; ok {
+			if l.Map[enemyY][enemyX] != '.' {
 				continue
 			}
 
-			positionsAllEnemies[pos] = struct{}{}
-
 			enemie := CreateRandomEnemy(l.Num, enemyX, enemyY)
-			l.addEnemieToMap(*enemie)
+			l.Map[enemie.pos.Y][enemie.pos.X] = enemie.symbol
 			l.Enemies = append(l.Enemies, enemie)
 			added++
 		}
 	}
 }
 
-func (l *Level) addPlayerToMap() {
-	player := l.Player
-	l.Map[player.pos.Y][player.pos.X] = player.symbol
+func (l *Level) addItemToMap(item any) {
+	var pos Position
+	var sym rune
+
+	switch i := item.(type) {
+	case *Weapon:
+		pos = i.pos
+		sym = i.symbol
+	case Food:
+		pos = i.pos
+		sym = i.symbol
+	case Potion:
+		pos = i.pos
+		sym = i.symbol
+	case Scroll:
+		pos = i.pos
+		sym = i.symbol
+	default:
+		return
+	}
+
+	l.Map[pos.Y][pos.X] = sym
 }
 
-func (l *Level) addEnemieToMap(enemie Enemy) {
-	l.Map[enemie.pos.Y][enemie.pos.X] = enemie.symbol
+func (l *Level) GenerateItems() {
+	for _, room := range l.Rooms {
+		if room.StartRoom {
+			continue
+		}
+
+		countItems := rand.Intn(3)
+		if countItems == 0 {
+			continue
+		}
+
+		added := 0
+		maxAttempts := 100
+		for attempt := 0; attempt < maxAttempts && added < countItems; attempt++ {
+			itemX := rand.Intn(room.Width) + room.X
+			itemY := rand.Intn(room.Height) + room.Y
+
+			if l.Map[itemY][itemX] != '.' {
+				continue
+			}
+
+			item := CreateRandomItem(l.Num, itemX, itemY)
+			l.addItemToMap(item)
+			l.Items = append(l.Items, item)
+			added++
+		}
+	}
 }
 
 func (l *Level) PrintMap() {
