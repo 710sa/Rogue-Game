@@ -1,11 +1,10 @@
 package domain
 
 type Inventory struct {
-	Weapons   []Weapon
-	Food      []Food
-	Potions   []Potion
-	Scrolls   []Scroll
-	Treasures []Treasure
+	Weapons []Weapon
+	Food    []Food
+	Potions []Potion
+	Scrolls []Scroll
 }
 
 type Player struct {
@@ -15,7 +14,9 @@ type Player struct {
 	currentHealth int
 	strength      int
 	agility       int
+	backpack      Inventory
 	currentWeapon *Weapon
+	gold          int
 }
 
 func CreatePlayer(x, y int) *Player {
@@ -27,5 +28,7 @@ func CreatePlayer(x, y int) *Player {
 		strength:      1,
 		agility:       1,
 		currentWeapon: nil,
+		backpack:      Inventory{},
+		gold:          0,
 	}
 }

@@ -48,39 +48,6 @@ func createWeapon(level int, subType string, pos Position) *Weapon {
 	return weapon
 }
 
-type Treasure struct {
-	Item
-	symbol rune
-	price  int
-}
-
-const (
-	treasureGold   = "gold"
-	treasureGem    = "gem"
-	treasureJewels = "jewels"
-)
-
-func createTreasure(level int, subType string, pos Position) Treasure {
-	treasure := Treasure{
-		Item: Item{
-			subType: subType,
-			pos:     pos,
-		},
-	}
-	switch subType {
-	case treasureGold:
-		treasure.symbol = '🌕'
-		treasure.price = 20 * level
-	case treasureGem:
-		treasure.symbol = '💎'
-		treasure.price = 20 * level
-	case treasureJewels:
-		treasure.symbol = '💍'
-		treasure.price = 20 * level
-	}
-	return treasure
-}
-
 type Food struct {
 	Item
 	symbol      rune
@@ -185,11 +152,10 @@ func createScroll(level int, subType string, pos Position) Scroll {
 }
 
 const (
-	itemWeapon   = "weapon"
-	itemFood     = "food"
-	itemPotion   = "potion"
-	itemScroll   = "scroll"
-	itemTreasure = "treasure"
+	itemWeapon = "weapon"
+	itemFood   = "food"
+	itemPotion = "potion"
+	itemScroll = "scroll"
 )
 
 func createItem(level int, itemType, subType string, pos Position) any {
@@ -202,20 +168,17 @@ func createItem(level int, itemType, subType string, pos Position) any {
 		return createPotion(level, subType, pos)
 	case itemScroll:
 		return createScroll(level, subType, pos)
-	case itemTreasure:
-		return createTreasure(level, subType, pos)
 	default:
 		return nil
 	}
 }
 
-var itemsTypes = []string{itemWeapon, itemFood, itemPotion, itemScroll, itemTreasure}
+var itemsTypes = []string{itemWeapon, itemFood, itemPotion, itemScroll}
 var itemsSubTypes = map[string][]string{
-	itemWeapon:   {weaponAxe, weaponKnife, weaponSword},
-	itemFood:     {foodApple, foodBread, foodMeat},
-	itemPotion:   {potionHealth, potionAgility, potionStrength},
-	itemScroll:   {scrollHealth, scrollAgility, scrollStrength},
-	itemTreasure: {treasureGem, treasureGold, treasureJewels},
+	itemWeapon: {weaponAxe, weaponKnife, weaponSword},
+	itemFood:   {foodApple, foodBread, foodMeat},
+	itemPotion: {potionHealth, potionAgility, potionStrength},
+	itemScroll: {scrollHealth, scrollAgility, scrollStrength},
 }
 
 func CreateRandomItem(level, x, y int) any {
