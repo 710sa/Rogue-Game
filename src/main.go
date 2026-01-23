@@ -1,9 +1,12 @@
 package main
 
 import (
-	"src/view"
+	"fmt"
+	"src/domain"
 )
 
 func main() {
-	view.DrawMenu()
+	level := domain.CreateLevel(1)
+
+	fmt.Println(level)
 }
