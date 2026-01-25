@@ -51,7 +51,7 @@ func InitLevel(levelNum int) *Level {
 }
 
 func (l *Level) canMoveTo(x, y int) bool {
-	if l.Map[y][x] == '#' || l.Map[y][x] == ' ' {
+	if l.Map[y][x] == '🟥' || l.Map[y][x] == ' ' {
 		return false
 	}
 	return true
@@ -302,18 +302,18 @@ func (l *Level) generateLeftTurnCorridor(leftRoom, rightRoom *Room) {
 func (l *Level) addRoomToMap(room *Room) {
 	for i := room.Y; i < room.Y+room.Height; i++ {
 		for j := room.X; j < room.X+room.Width; j++ {
-			l.Map[i][j] = '.'
+			l.Map[i][j] = '🟢'
 		}
 	}
 
 	for i := room.X - 1; i <= room.X+room.Width; i++ {
-		l.Map[room.Y-1][i] = '#'
-		l.Map[room.Y+room.Height][i] = '#'
+		l.Map[room.Y-1][i] = '🟥'
+		l.Map[room.Y+room.Height][i] = '🟥'
 	}
 
 	for i := room.Y; i <= room.Y+room.Height; i++ {
-		l.Map[i][room.X-1] = '#'
-		l.Map[i][room.X+room.Width] = '#'
+		l.Map[i][room.X-1] = '🟥'
+		l.Map[i][room.X+room.Width] = '🟥'
 	}
 }
 
@@ -336,7 +336,7 @@ func (l *Level) generatePlayerAndExit() {
 			exitX := rand.Intn(room.Width) + room.X
 			exitY := rand.Intn(room.Height) + room.Y
 
-			l.Map[exitY][exitX] = '>'
+			l.Map[exitY][exitX] = '⏩'
 			break
 		}
 	}
@@ -359,7 +359,7 @@ func (l *Level) generateEnemies() {
 			enemyX := rand.Intn(room.Width) + room.X
 			enemyY := rand.Intn(room.Height) + room.Y
 
-			if l.Map[enemyY][enemyX] != '.' {
+			if l.Map[enemyY][enemyX] != '🟢' {
 				continue
 			}
 
@@ -396,13 +396,13 @@ func (l *Level) addCorridorsToMap() {
 
 func (l *Level) drawHorisontalLine(point1, point2 Position) {
 	for x := min(point1.X, point2.X); x <= max(point1.X, point2.X); x++ {
-		l.Map[point1.Y][x] = '.'
+		l.Map[point1.Y][x] = '🟢'
 	}
 }
 
 func (l *Level) drawVerticalLine(point1, point2 Position) {
 	for y := min(point1.Y, point2.Y); y <= max(point1.Y, point2.Y); y++ {
-		l.Map[y][point1.X] = '.'
+		l.Map[y][point1.X] = '🟢'
 	}
 }
 
@@ -447,7 +447,7 @@ func (l *Level) generateItems() {
 			itemX := rand.Intn(room.Width) + room.X
 			itemY := rand.Intn(room.Height) + room.Y
 
-			if l.Map[itemY][itemX] != '.' {
+			if l.Map[itemY][itemX] != '🟢' {
 				continue
 			}
 

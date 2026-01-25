@@ -40,7 +40,7 @@ func (g *Game) MovePlayer(x, y int) {
 	}
 
 	if g.level.canMoveTo(newX, newY) {
-		g.level.Map[player.pos.Y][player.pos.X] = '.'
+		g.level.Map[player.pos.Y][player.pos.X] = '🟢'
 
 		player.pos.X = newX
 		player.pos.Y = newY

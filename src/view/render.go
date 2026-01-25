@@ -34,9 +34,11 @@ func (gv *GameView) renderMap(gameMap [][]rune, screen tcell.Screen) {
 	width, height := screen.Size()
 	drawBorders(screen, 2, 2, width-2, height-8, style)
 	for y := 0; y < len(gameMap); y++ {
+		i := 0
 		for x := 0; x < len(gameMap[y]); x++ {
 			//style := gv.getStyleForCell(gameMap[y][x])
-			screen.SetContent(x+3, y+3, gameMap[y][x], nil, style)
+			screen.SetContent(x+i+3, y+3, gameMap[y][x], nil, style)
+			i += 2
 		}
 	}
 }
