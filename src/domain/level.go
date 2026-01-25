@@ -50,6 +50,13 @@ func InitLevel(levelNum int) *Level {
 	return level
 }
 
+func (l *Level) canMoveTo(x, y int) bool {
+	if l.Map[y][x] == '#' || l.Map[y][x] == ' ' {
+		return false
+	}
+	return true
+}
+
 func (l *Level) GenerateLevel() {
 	l.generateRooms()
 	l.generateConnections()

@@ -4,18 +4,11 @@ import (
 	"github.com/gdamore/tcell/v2"
 )
 
-func DrawMenu() {
-	screen, style, err := CreateScreen()
-	if err != nil {
-		panic(err)
-	}
-	defer func() {
-		screen.Fini()
-	}()
+func DrawMenu(screen tcell.Screen) int {
+	style := tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorGreen)
+	screen.SetStyle(style)
 
 	selectedIndx := 2
-	nonSelectedStyle := style
-	selectedStyle := tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorRed)
 	menu := []string{
 		"GAME  MENU",
 		"",
@@ -29,34 +22,34 @@ func DrawMenu() {
 	for {
 		screen.Clear()
 		width, height := screen.Size()
-		DrawBorders(screen, 2, 2, width-2, height-2, style)
+		drawBorders(screen, 2, 2, width-2, height-2, style)
 		for i, line := range menu {
 			x := width/2 - len(line)/2
 			y := height/2 - len(menu)/2 + i
-			if i == selectedIndx {
-				style = selectedStyle
-			}
-			DrawText(screen, x, y, line, style)
-			style = nonSelectedStyle
 
+			currentStyle := style
+			if i == selectedIndx {
+				currentStyle = tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorRed)
+			}
+			drawText(screen, x, y, line, currentStyle)
 		}
 
 		screen.Show()
 		event := screen.PollEvent()
 		switch ev := event.(type) {
 		case *tcell.EventKey:
+			if ev.Key() == tcell.KeyEnter {
+				return selectedIndx
+			}
 			menuNavigation(&selectedIndx, *ev)
 
-		case *tcell.EventResize:
-			continue
+			// case *tcell.EventResize:
+			// 	continue
 		}
 	}
 }
 
 func menuNavigation(selectedIndx *int, ev tcell.EventKey) {
-	if ev.Key() == tcell.KeyEsc || ev.Key() == tcell.KeyCtrlC {
-		return
-	}
 	if ev.Key() == tcell.KeyUp || (ev.Key() == tcell.KeyRune && (ev.Rune() == 'w' || ev.Rune() == 'W')) {
 		if *selectedIndx > 2 {
 			*selectedIndx--
@@ -69,18 +62,6 @@ func menuNavigation(selectedIndx *int, ev tcell.EventKey) {
 			*selectedIndx++
 		} else {
 			*selectedIndx = 2
-		}
-	}
-	if ev.Key() == tcell.KeyEnter {
-		switch *selectedIndx {
-		case 2:
-			return
-		case 3:
-			return
-		case 4:
-			return
-		case 5:
-			return
 		}
 	}
 }

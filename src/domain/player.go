@@ -10,25 +10,25 @@ type Inventory struct {
 type Player struct {
 	pos           Position
 	symbol        rune
-	maxHealth     int
-	currentHealth int
-	strength      int
-	agility       int
+	MaxHealth     int
+	CurrentHealth int
+	Strength      int
+	Agility       int
 	backpack      Inventory
 	currentWeapon *Weapon
-	gold          int
+	Gold          int
 }
 
 func CreatePlayer(x, y int) *Player {
 	return &Player{
 		pos:           Position{X: x, Y: y},
 		symbol:        '🦸',
-		maxHealth:     100,
-		currentHealth: 100,
-		strength:      1,
-		agility:       1,
+		MaxHealth:     100,
+		CurrentHealth: 100,
+		Strength:      1,
+		Agility:       1,
 		currentWeapon: nil,
 		backpack:      Inventory{},
-		gold:          0,
+		Gold:          0,
 	}
 }
