@@ -49,7 +49,7 @@ func InitLevel(levelNum int) *Level {
 	for i := 0; i < level.Height; i++ {
 		level.Cells[i] = make([]Cell, level.Width)
 		for j := 0; j < level.Width; j++ {
-			level.Cells[i][j].iType = "floor"
+			level.Cells[i][j].iType = "empty"
 		}
 	}
 
@@ -60,7 +60,7 @@ func (l *Level) canMoveTo(x, y int) int {
 	switch l.Cells[y][x].iType {
 	case "floor":
 		return 0
-	case "wall":
+	case "wall", "empty":
 		return 1
 	case "enemy":
 		return 2
@@ -439,12 +439,14 @@ func (l *Level) addCorridorsToMap() {
 func (l *Level) drawHorisontalLine(point1, point2 Position) {
 	for x := min(point1.X, point2.X); x <= max(point1.X, point2.X); x++ {
 		l.Cells[point1.Y][x].Symbol = '🟢'
+		l.Cells[point1.Y][x].iType = "floor"
 	}
 }
 
 func (l *Level) drawVerticalLine(point1, point2 Position) {
 	for y := min(point1.Y, point2.Y); y <= max(point1.Y, point2.Y); y++ {
 		l.Cells[y][point1.X].Symbol = '🟢'
+		l.Cells[y][point1.X].iType = "floor"
 	}
 }
 
