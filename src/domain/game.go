@@ -39,13 +39,16 @@ func (g *Game) MovePlayer(x, y int) {
 		return
 	}
 
-	if g.level.canMoveTo(newX, newY) {
-		g.level.Map[player.pos.Y][player.pos.X] = '🟢'
+	if mv := g.level.canMoveTo(newX, newY); mv == 2 { //'🟢'
+		g.level.Map[player.pos.Y][player.pos.X] = '🟢' // надо сохранять пред символ и сюда его приравнивать
 
 		player.pos.X = newX
 		player.pos.Y = newY
 
 		g.level.Map[newY][newX] = player.symbol
+	} else if mv == 1 { //enemy
+
+	} else if mv == 3 { //item
 
 	}
 }

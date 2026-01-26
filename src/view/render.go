@@ -36,23 +36,11 @@ func (gv *GameView) renderMap(gameMap [][]rune, screen tcell.Screen) {
 	for y := 0; y < len(gameMap); y++ {
 		i := 0
 		for x := 0; x < len(gameMap[y]); x++ {
-			//style := gv.getStyleForCell(gameMap[y][x])
 			screen.SetContent(x+i+3, y+3, gameMap[y][x], nil, style)
 			i += 2
 		}
 	}
 }
-
-// func (gv *GameView) getStyleForCell(cell rune) tcell.Style {
-// 	switch cell {
-// 	case '#': // стены
-// 		return tcell.StyleDefault.Foreground(tcell.ColorGray)
-// 	case '.': // пол
-// 		return tcell.StyleDefault.Foreground(tcell.ColorWhite)
-// 	default: // другие символы
-// 		return tcell.StyleDefault.Foreground(tcell.ColorWhite)
-// 	}
-// }
 
 func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
 	width, height := screen.Size()

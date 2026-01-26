@@ -50,11 +50,17 @@ func InitLevel(levelNum int) *Level {
 	return level
 }
 
-func (l *Level) canMoveTo(x, y int) bool {
-	if l.Map[y][x] == '🟥' || l.Map[y][x] == ' ' {
-		return false
+func (l *Level) canMoveTo(x, y int) int {
+	switch l.Map[y][x] {
+	case '🟥', ' ':
+		return 0
+	case '🧟', '🧛', '👻', '👹', '🐍':
+		return 1
+	case '🟢':
+		return 2
+	default:
+		return 3
 	}
-	return true
 }
 
 func (l *Level) GenerateLevel() {
