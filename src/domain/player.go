@@ -1,5 +1,7 @@
 package domain
 
+import "math/rand"
+
 type Inventory struct {
 	Weapons []Weapon
 	Food    []Food
@@ -22,7 +24,7 @@ type Player struct {
 func CreatePlayer(x, y int) *Player {
 	return &Player{
 		pos:           Position{X: x, Y: y},
-		symbol:        '🦸',
+		symbol:        symPlayer,
 		MaxHealth:     100,
 		CurrentHealth: 100,
 		Strength:      1,
@@ -30,5 +32,30 @@ func CreatePlayer(x, y int) *Player {
 		currentWeapon: nil,
 		Backpack:      &Inventory{},
 		Gold:          0,
+	}
+}
+
+func (l *Level) generatePlayerAndExit() {
+	roomPlayerNum := rand.Intn(len(l.RoomsList))
+	l.RoomsList[roomPlayerNum].StartRoom = true
+
+	room := l.RoomsList[roomPlayerNum]
+	playerX := rand.Intn(room.Width) + room.X
+	playerY := rand.Intn(room.Height) + room.Y
+
+	l.Player = CreatePlayer(playerX, playerY)
+	l.Cells[l.Player.pos.Y][l.Player.pos.X].Symbol = l.Player.symbol
+
+	for {
+		exitRoomNum := rand.Intn(len(l.RoomsList))
+
+		if exitRoomNum != roomPlayerNum {
+			room := l.RoomsList[exitRoomNum]
+			exitX := rand.Intn(room.Width) + room.X
+			exitY := rand.Intn(room.Height) + room.Y
+
+			l.Cells[exitY][exitX].Symbol = symExit
+			break
+		}
 	}
 }

@@ -1,10 +1,13 @@
 package view
 
 import (
+	"src/domain"
+
 	"github.com/gdamore/tcell/v2"
 )
 
-func DrawMenu(screen tcell.Screen) int {
+
+func DrawMenu(screen tcell.Screen, gm *domain.Game) int {
 	style := tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorGreen)
 	screen.SetStyle(style)
 
@@ -19,19 +22,42 @@ func DrawMenu(screen tcell.Screen) int {
 		"",
 	}
 
+	pausedMenu := []string{
+		"  PAUSED  ",
+		"",
+		" CONTINUE ",
+		"LOAD  GAME",
+		"SCOREBOARD",
+		"EXIT  GAME",
+		"",
+	}
 	for {
 		screen.Clear()
 		width, height := screen.Size()
 		drawBorders(screen, 2, 2, width-2, height-2, style)
-		for i, line := range menu {
-			x := width/2 - len(line)/2
-			y := height/2 - len(menu)/2 + i
+		if gm.GetStatus() == domain.PausedState {
+			for i, line := range pausedMenu {
+				x := width/2 - len(line)/2
+				y := height/2 - len(menu)/2 + i
 
-			currentStyle := style
-			if i == selectedIndx {
-				currentStyle = tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorRed)
+				currentStyle := style
+				if i == selectedIndx {
+					currentStyle = tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorRed)
+				}
+				drawText(screen, x, y, line, currentStyle)
 			}
-			drawText(screen, x, y, line, currentStyle)
+		} else {	
+
+			for i, line := range menu {
+				x := width/2 - len(line)/2
+				y := height/2 - len(menu)/2 + i
+
+				currentStyle := style
+				if i == selectedIndx {
+					currentStyle = tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorRed)
+				}
+				drawText(screen, x, y, line, currentStyle)
+			}
 		}
 
 		screen.Show()
