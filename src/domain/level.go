@@ -1,7 +1,6 @@
 package domain
 
 import (
-	"fmt"
 	"math/rand"
 	"sort"
 )
@@ -19,13 +18,20 @@ const (
 	TOP_TO_BOTTOM_CORRIDOR = 3
 )
 
+type Cell struct {
+	iType  string
+	Symbol rune
+	enemy  *Enemy
+	item   any
+}
+
 type Level struct {
 	Width, Height, Num int
 	Rooms              [3][3]*Room
 	RoomsList          []*Room
 	Enemies            []*Enemy
 	Player             *Player
-	Map                [][]rune
+	Cells              [][]Cell
 	Items              []any
 	Corridors          []Corridor
 }
@@ -36,14 +42,14 @@ func InitLevel(levelNum int) *Level {
 		Height:    30,
 		Num:       levelNum,
 		RoomsList: make([]*Room, 0, 9),
-		Map:       make([][]rune, 30),
+		Cells:     make([][]Cell, 30),
 		Corridors: make([]Corridor, 0, 12),
 	}
 
 	for i := 0; i < level.Height; i++ {
-		level.Map[i] = make([]rune, level.Width)
+		level.Cells[i] = make([]Cell, level.Width)
 		for j := 0; j < level.Width; j++ {
-			level.Map[i][j] = ' '
+			level.Cells[i][j].iType = "floor"
 		}
 	}
 
@@ -51,15 +57,17 @@ func InitLevel(levelNum int) *Level {
 }
 
 func (l *Level) canMoveTo(x, y int) int {
-	switch l.Map[y][x] {
-	case '🟥', ' ':
+	switch l.Cells[y][x].iType {
+	case "floor":
 		return 0
-	case '🧟', '🧛', '👻', '👹', '🐍':
+	case "wall":
 		return 1
-	case '🟢':
+	case "enemy":
 		return 2
-	default:
+	case "item":
 		return 3
+	default:
+		return 0
 	}
 }
 
@@ -189,30 +197,51 @@ func (l *Level) generateSecondaryConnections() {
 func (l *Level) generateDoors() {
 	for _, room := range l.RoomsList {
 		if room.Connected[TOP] != nil {
-			room.Doors[TOP] = Position{
-				X: room.X + 1 + rand.Intn(room.Width-2),
-				Y: room.Y - 1,
+			doorX := room.X + 1 + rand.Intn(room.Width-2)
+			doorY := room.Y - 1
+
+			room.Doors[TOP] = Position{X: doorX, Y: doorY}
+
+			// Устанавливаем дверь в ПРАВИЛЬНОЕ место!
+			if doorY >= 0 && doorY < l.Height && doorX >= 0 && doorX < l.Width {
+				l.Cells[doorY][doorX].iType = "floor"
+				l.Cells[doorY][doorX].Symbol = '🟢' // Или '🚪' для двери
 			}
 		}
 
 		if room.Connected[RIGHT] != nil {
-			room.Doors[RIGHT] = Position{
-				X: room.X + room.Width,
-				Y: room.Y + 1 + rand.Intn(room.Height-2),
+			doorX := room.X + room.Width
+			doorY := room.Y + 1 + rand.Intn(room.Height-2)
+
+			room.Doors[RIGHT] = Position{X: doorX, Y: doorY}
+
+			if doorY >= 0 && doorY < l.Height && doorX >= 0 && doorX < l.Width {
+				l.Cells[doorY][doorX].iType = "floor"
+				l.Cells[doorY][doorX].Symbol = '🟢'
 			}
 		}
 
 		if room.Connected[BOTTOM] != nil {
-			room.Doors[BOTTOM] = Position{
-				X: room.X + 1 + rand.Intn(room.Width-2),
-				Y: room.Y + room.Height,
+			doorX := room.X + 1 + rand.Intn(room.Width-2)
+			doorY := room.Y + room.Height
+
+			room.Doors[BOTTOM] = Position{X: doorX, Y: doorY}
+
+			if doorY >= 0 && doorY < l.Height && doorX >= 0 && doorX < l.Width {
+				l.Cells[doorY][doorX].iType = "floor"
+				l.Cells[doorY][doorX].Symbol = '🟢'
 			}
 		}
 
 		if room.Connected[LEFT] != nil {
-			room.Doors[LEFT] = Position{
-				X: room.X - 1,
-				Y: room.Y + 1 + rand.Intn(room.Height-2),
+			doorX := room.X - 1
+			doorY := room.Y + 1 + rand.Intn(room.Height-2)
+
+			room.Doors[LEFT] = Position{X: doorX, Y: doorY}
+
+			if doorY >= 0 && doorY < l.Height && doorX >= 0 && doorX < l.Width {
+				l.Cells[doorY][doorX].iType = "floor"
+				l.Cells[doorY][doorX].Symbol = '🟢'
 			}
 		}
 	}
@@ -308,18 +337,23 @@ func (l *Level) generateLeftTurnCorridor(leftRoom, rightRoom *Room) {
 func (l *Level) addRoomToMap(room *Room) {
 	for i := room.Y; i < room.Y+room.Height; i++ {
 		for j := room.X; j < room.X+room.Width; j++ {
-			l.Map[i][j] = '🟢'
+			l.Cells[i][j].Symbol = '🟢'
+			l.Cells[i][j].iType = "floor"
 		}
 	}
 
 	for i := room.X - 1; i <= room.X+room.Width; i++ {
-		l.Map[room.Y-1][i] = '🟥'
-		l.Map[room.Y+room.Height][i] = '🟥'
+		l.Cells[room.Y-1][i].Symbol = '🟥'
+		l.Cells[room.Y-1][i].iType = "wall"
+		l.Cells[room.Y+room.Height][i].Symbol = '🟥'
+		l.Cells[room.Y+room.Height][i].iType = "wall"
 	}
 
 	for i := room.Y; i <= room.Y+room.Height; i++ {
-		l.Map[i][room.X-1] = '🟥'
-		l.Map[i][room.X+room.Width] = '🟥'
+		l.Cells[i][room.X-1].Symbol = '🟥'
+		l.Cells[i][room.X-1].iType = "wall"
+		l.Cells[i][room.X+room.Width].Symbol = '🟥'
+		l.Cells[i][room.X+room.Width].iType = "wall"
 	}
 }
 
@@ -332,7 +366,7 @@ func (l *Level) generatePlayerAndExit() {
 	playerY := rand.Intn(room.Height) + room.Y
 
 	l.Player = CreatePlayer(playerX, playerY)
-	l.Map[l.Player.pos.Y][l.Player.pos.X] = l.Player.symbol
+	l.Cells[l.Player.pos.Y][l.Player.pos.X].Symbol = l.Player.symbol
 
 	for {
 		exitRoomNum := rand.Intn(len(l.RoomsList))
@@ -342,7 +376,7 @@ func (l *Level) generatePlayerAndExit() {
 			exitX := rand.Intn(room.Width) + room.X
 			exitY := rand.Intn(room.Height) + room.Y
 
-			l.Map[exitY][exitX] = '⏩'
+			l.Cells[exitY][exitX].Symbol = '⏩'
 			break
 		}
 	}
@@ -365,12 +399,14 @@ func (l *Level) generateEnemies() {
 			enemyX := rand.Intn(room.Width) + room.X
 			enemyY := rand.Intn(room.Height) + room.Y
 
-			if l.Map[enemyY][enemyX] != '🟢' {
+			if l.Cells[enemyY][enemyX].Symbol != '🟢' {
 				continue
 			}
 
 			enemie := CreateRandomEnemy(l.Num, enemyX, enemyY)
-			l.Map[enemie.pos.Y][enemie.pos.X] = enemie.symbol
+			l.Cells[enemie.pos.Y][enemie.pos.X].enemy = enemie
+			l.Cells[enemie.pos.Y][enemie.pos.X].Symbol = enemie.symbol
+			l.Cells[enemie.pos.Y][enemie.pos.X].iType = "enemy"
 			l.Enemies = append(l.Enemies, enemie)
 			added++
 		}
@@ -402,38 +438,44 @@ func (l *Level) addCorridorsToMap() {
 
 func (l *Level) drawHorisontalLine(point1, point2 Position) {
 	for x := min(point1.X, point2.X); x <= max(point1.X, point2.X); x++ {
-		l.Map[point1.Y][x] = '🟢'
+		l.Cells[point1.Y][x].Symbol = '🟢'
 	}
 }
 
 func (l *Level) drawVerticalLine(point1, point2 Position) {
 	for y := min(point1.Y, point2.Y); y <= max(point1.Y, point2.Y); y++ {
-		l.Map[y][point1.X] = '🟢'
+		l.Cells[y][point1.X].Symbol = '🟢'
 	}
 }
 
 func (l *Level) addItemToMap(item any) {
 	var pos Position
 	var sym rune
+	var itemtype string
 
 	switch i := item.(type) {
 	case *Weapon:
 		pos = i.pos
 		sym = i.symbol
+		itemtype = i.itemType
 	case Food:
 		pos = i.pos
 		sym = i.symbol
+		itemtype = i.itemType
 	case Potion:
 		pos = i.pos
 		sym = i.symbol
+		itemtype = i.itemType
 	case Scroll:
 		pos = i.pos
 		sym = i.symbol
+		itemtype = i.itemType
 	default:
 		return
 	}
 
-	l.Map[pos.Y][pos.X] = sym
+	l.Cells[pos.Y][pos.X].Symbol = sym
+	l.Cells[pos.Y][pos.X].iType = itemtype
 }
 
 func (l *Level) generateItems() {
@@ -453,23 +495,16 @@ func (l *Level) generateItems() {
 			itemX := rand.Intn(room.Width) + room.X
 			itemY := rand.Intn(room.Height) + room.Y
 
-			if l.Map[itemY][itemX] != '🟢' {
+			if l.Cells[itemY][itemX].Symbol != '🟢' {
 				continue
 			}
 
 			item := CreateRandomItem(l.Num, itemX, itemY)
+			l.Cells[itemY][itemX].item = item
+			l.Cells[itemY][itemX].iType = "item"
 			l.addItemToMap(item)
 			l.Items = append(l.Items, item)
 			added++
 		}
-	}
-}
-
-func (l *Level) PrintMap() {
-	for _, row := range l.Map {
-		for _, col := range row {
-			fmt.Print(string(rune(col)))
-		}
-		fmt.Println()
 	}
 }

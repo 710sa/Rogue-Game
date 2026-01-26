@@ -29,14 +29,15 @@ func drawText(scr tcell.Screen, x, y int, text string, style tcell.Style) {
 	}
 }
 
-func (gv *GameView) renderMap(gameMap [][]rune, screen tcell.Screen) {
+func (gv *GameView) renderMap(level domain.Level, screen tcell.Screen) {
 	style := tcell.StyleDefault
 	width, height := screen.Size()
 	drawBorders(screen, 2, 2, width-2, height-8, style)
-	for y := 0; y < len(gameMap); y++ {
+	for y := 0; y < len(level.Cells); y++ {
 		i := 0
-		for x := 0; x < len(gameMap[y]); x++ {
-			screen.SetContent(x+i+3, y+3, gameMap[y][x], nil, style)
+		for x := 0; x < len(level.Cells[y]); x++ {
+			//style := gv.getStyleForCell(gameMap[y][x])
+			screen.SetContent(x+i+3, y+3, level.Cells[y][x].Symbol, nil, style)
 			i += 2
 		}
 	}
@@ -57,4 +58,13 @@ func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
 	for i, stat := range stats {
 		drawText(screen, 4, height-6+i, stat, tcell.StyleDefault)
 	}
+}
+
+func (gv *GameView) ShowItems(l domain.Level, screen tcell.Screen) {
+	_, height := screen.Size()
+	str := ""
+	for i, el := range l.Player.Backpack.Food {
+		str += fmt.Sprintf(str, i, el.SubType)
+	}
+	drawText(screen, 30, height-6+1, str, tcell.StyleDefault)
 }

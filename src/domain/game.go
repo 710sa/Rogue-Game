@@ -34,23 +34,38 @@ func (g *Game) MovePlayer(x, y int) {
 	newX := player.pos.X + x
 	newY := player.pos.Y + y
 
-	//можно удалить я думаю
-	if newX < 0 || newY < 0 || newY >= len(g.level.Map) || newX >= len(g.level.Map[0]) {
-		return
-	}
-
-	if mv := g.level.canMoveTo(newX, newY); mv == 2 { //'🟢'
-		g.level.Map[player.pos.Y][player.pos.X] = '🟢' // надо сохранять пред символ и сюда его приравнивать
+	switch g.level.canMoveTo(newX, newY) {
+	case 0:
+		g.level.Cells[player.pos.Y][player.pos.X].Symbol = '🟢'
 
 		player.pos.X = newX
 		player.pos.Y = newY
 
-		g.level.Map[newY][newX] = player.symbol
-	} else if mv == 1 { //enemy
-
-	} else if mv == 3 { //item
-
+		g.level.Cells[newY][newX].Symbol = player.symbol
+	case 1:
+		//TODO: wall
+	case 2:
+		//TODO enemy
+	case 3:
+		takeItem(g.level, x, y)
+	default:
 	}
+}
+
+func takeItem(l *Level, x, y int) {
+	switch item := l.Cells[y][x].item.(type) {
+	case Potion:
+		l.Player.Backpack.Potions = append(l.Player.Backpack.Potions, item)
+	case Food:
+		l.Player.Backpack.Food = append(l.Player.Backpack.Food, item)
+	case Weapon:
+		l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, item)
+	case Scroll:
+		l.Player.Backpack.Scrolls = append(l.Player.Backpack.Scrolls, item)
+	}
+	l.Cells[y][x].item = nil
+	l.Cells[y][x].enemy = nil
+	l.Cells[y][x].item = "floor"
 }
 
 func (g *Game) GoToMenu() {

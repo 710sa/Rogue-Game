@@ -60,7 +60,14 @@ func (gc *GameController) handleInput() {
 				gc.game.MovePlayer(0, 1)
 			case 'd', 'D':
 				gc.game.MovePlayer(1, 0)
-				//
+			case 'h', 'H':
+				gc.view.ShowItems(gc.game.GetCurrentLevel(), gc.screen)
+			case 'j', 'J':
+				//TODO potion usage
+			case 'k', 'K':
+				//TODO food usage
+			case 'e', 'E':
+				//TODO scroll usage
 
 			}
 		}

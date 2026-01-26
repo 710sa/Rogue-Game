@@ -14,7 +14,7 @@ type Player struct {
 	CurrentHealth int
 	Strength      int
 	Agility       int
-	backpack      Inventory
+	Backpack      *Inventory
 	currentWeapon *Weapon
 	Gold          int
 }
@@ -28,7 +28,7 @@ func CreatePlayer(x, y int) *Player {
 		Strength:      1,
 		Agility:       1,
 		currentWeapon: nil,
-		backpack:      Inventory{},
+		Backpack:      &Inventory{},
 		Gold:          0,
 	}
 }

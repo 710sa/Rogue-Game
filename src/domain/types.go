@@ -7,8 +7,9 @@ type Position struct {
 }
 
 type Item struct {
-	pos     Position
-	subType string
+	pos      Position
+	itemType string
+	SubType  string
 }
 
 type Weapon struct {
@@ -24,14 +25,15 @@ const (
 	weaponSword = "sword"
 )
 
-func createWeapon(level int, subType string, pos Position) *Weapon {
+func createWeapon(level int, itemType, SubType string, pos Position) *Weapon {
 	weapon := &Weapon{
 		Item: Item{
-			pos:     pos,
-			subType: subType,
+			pos:      pos,
+			itemType: itemType,
+			SubType:  SubType,
 		},
 	}
-	switch subType {
+	switch SubType {
 	case weaponKnife:
 		weapon.symbol = '🔪'
 		weapon.damage = 10 * level
@@ -60,14 +62,15 @@ const (
 	foodBread = "bread"
 )
 
-func createFood(level int, subType string, pos Position) Food {
+func createFood(level int, itemType, SubType string, pos Position) Food {
 	food := Food{
 		Item: Item{
-			subType: subType,
-			pos:     pos,
+			itemType: itemType,
+			SubType:  SubType,
+			pos:      pos,
 		},
 	}
-	switch subType {
+	switch SubType {
 	case foodMeat:
 		food.symbol = '🥩'
 		food.healthBoost = 10 * level
@@ -100,14 +103,15 @@ const (
 	potionStrength = "addstrengthpotion"
 )
 
-func createPotion(level int, subType string, pos Position) Potion {
+func createPotion(level int, itemType, SubType string, pos Position) Potion {
 	potion := Potion{
 		Item: Item{
-			subType: subType,
-			pos:     pos,
+			itemType: itemType,
+			SubType:  SubType,
+			pos:      pos,
 		},
 	}
-	switch subType {
+	switch SubType {
 	case potionHealth:
 		potion.symbol = '🧡'
 		potion.boost = 10 * level
@@ -130,14 +134,15 @@ const (
 	scrollStrength = "addstrengthscroll"
 )
 
-func createScroll(level int, subType string, pos Position) Scroll {
+func createScroll(level int, itemType, SubType string, pos Position) Scroll {
 	scroll := Scroll{
 		Item: Item{
-			subType: subType,
-			pos:     pos,
+			itemType: itemType,
+			SubType:  SubType,
+			pos:      pos,
 		},
 	}
-	switch subType {
+	switch SubType {
 	case scrollHealth:
 		scroll.symbol = '💓'
 		scroll.boost = 10 * level
@@ -158,16 +163,16 @@ const (
 	itemScroll = "scroll"
 )
 
-func createItem(level int, itemType, subType string, pos Position) any {
+func createItem(level int, itemType, SubType string, pos Position) any {
 	switch itemType {
 	case itemWeapon:
-		return createWeapon(level, subType, pos)
+		return createWeapon(level, itemType, SubType, pos)
 	case itemFood:
-		return createFood(level, subType, pos)
+		return createFood(level, itemType, SubType, pos)
 	case itemPotion:
-		return createPotion(level, subType, pos)
+		return createPotion(level, itemType, SubType, pos)
 	case itemScroll:
-		return createScroll(level, subType, pos)
+		return createScroll(level, itemType, SubType, pos)
 	default:
 		return nil
 	}
