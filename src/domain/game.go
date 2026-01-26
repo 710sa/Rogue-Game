@@ -5,20 +5,41 @@ const (
 	MenuState     = 0
 	PlayingState  = 1
 	GameOverState = 2
+	EndLevel      = 3
+	EndGame       = 4
+	PLAYER        = "PLAYER"
+	ENEMY         = "ENEMY"
 )
 
 type Game struct {
 	level     *Level
+	player    *Player
+	levelNum  int
 	gameState int
 }
 
 func NewGame() *Game {
 	game := &Game{
 		gameState: PlayingState,
+		levelNum:  1,
 	}
-	game.level = InitLevel(1)
+	game.player = CreatePlayer(0, 0)
+	game.level = InitLevel(game.levelNum)
+	game.level.Player = game.player
 	game.level.GenerateLevel()
 	return game
+}
+
+func (g *Game) NewLevel() {
+	g.levelNum += 1
+	if g.levelNum <= 2 {
+		g.level = InitLevel(g.levelNum)
+		g.level.Player = g.player
+		g.level.GenerateLevel()
+		g.gameState = PlayingState
+	} else {
+		g.gameState = EndGame
+	}
 }
 
 func (g *Game) MovePlayer(x, y int) {
@@ -45,9 +66,11 @@ func (g *Game) MovePlayer(x, y int) {
 	case 1:
 		//TODO: wall
 	case 2:
-		//TODO enemy
+		attack(g.level, g.level.Cells[newY][newX].enemy, PLAYER)
 	case 3:
 		takeItem(g.level, x, y)
+	case 4:
+		g.gameState = EndLevel
 	default:
 	}
 }

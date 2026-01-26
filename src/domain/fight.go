@@ -1,0 +1,90 @@
+package domain
+
+import "math/rand"
+
+func attack(level *Level, enemy *Enemy, whoAttack string) {
+	switch whoAttack {
+	case PLAYER:
+		if checkHit(level.Player, enemy, PLAYER) {
+			enemy.health -= calculateDamage(level.Player, enemy, PLAYER)
+		}
+		if enemy.health <= 0 {
+			level.Player.Gold += calculateLoot(enemy)
+			deleteEnemyFromMap(level, enemy)
+		}
+	case ENEMY:
+		if checkHit(level.Player, enemy, ENEMY) {
+			level.Player.CurrentHealth -= calculateDamage(level.Player, enemy, ENEMY)
+		}
+	}
+}
+
+func deleteEnemyFromMap(level *Level, enemy *Enemy) {
+	level.Cells[enemy.pos.Y][enemy.pos.X].item = nil
+	level.Cells[enemy.pos.Y][enemy.pos.X].enemy = nil
+	level.Cells[enemy.pos.Y][enemy.pos.X].item = "floor"
+	level.Cells[enemy.pos.Y][enemy.pos.X].Symbol = '🟢'
+}
+
+func calculateLoot(enemy *Enemy) float32 {
+	var loot float32 = float32(rand.Intn(20)) + float32(enemy.agility)*0.2 + float32(enemy.strength)*0.5 + enemy.maxHealth*0.5
+	return loot
+}
+
+func checkHit(player *Player, enemy *Enemy, whoAttack string) bool {
+	hit := false
+	var chance float32 = 70
+
+	switch whoAttack {
+	case PLAYER:
+		chance += formulaHit(player.Agility, enemy.agility)
+	case ENEMY:
+		chance += formulaHit(enemy.agility, player.Agility)
+	}
+
+	if rand.Float32()*100 < chance {
+		hit = true
+	}
+	return hit
+}
+
+func formulaHit(attackerAgility int, targetAgility int) float32 {
+	return float32(attackerAgility-targetAgility-50) * 0.3
+}
+
+func calculateDamage(player *Player, enemy *Enemy, whoAttack string) float32 {
+	var damage float32 = 0
+	switch whoAttack {
+	case PLAYER:
+		if enemy.enemyType == "Vampire" && enemy.firstHit {
+			enemy.firstHit = false
+		} else {
+			if player.currentWeapon == nil {
+				damage += float32(30+player.Strength-50) * 0.3
+			} else {
+				damage += float32(player.currentWeapon.damage) * float32(player.Strength+65) / 100
+			}
+		}
+
+	case ENEMY:
+		switch enemy.enemyType {
+		case "Vampire":
+			player.MaxHealth -= 10
+		case "Ogre":
+			if enemy.attackCoolDown {
+				enemy.attackCoolDown = false
+				return 0
+			} else {
+				enemy.attackCoolDown = true
+			}
+		case "SnakeMage":
+			if rand.Intn(100) < 15 {
+				player.Sleep = true
+			}
+		}
+
+		damage += float32(30+enemy.strength-50) * 0.3
+	}
+
+	return damage
+}

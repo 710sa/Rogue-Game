@@ -11,13 +11,19 @@ const (
 )
 
 type Enemy struct {
-	pos       Position
-	enemyType string
-	symbol    rune
-	health    int
-	agility   int
-	strength  int
-	hostility int
+	pos            Position
+	enemyType      string
+	symbol         rune
+	health         float32
+	maxHealth      float32
+	agility        int
+	strength       int
+	hostility      int
+	firstHit       bool // Для вампиров
+	attackCoolDown bool // Для огра после атаки
+	//teleport       int  // Для призраков
+	//invisibility   int  // Для призраков
+	//moveTwoCells   int  // Для огра
 }
 
 func createEnemy(enemyType string, level, x, y int) *Enemy {
@@ -28,34 +34,36 @@ func createEnemy(enemyType string, level, x, y int) *Enemy {
 	switch enemyType {
 	case Zombie:
 		enemy.symbol = '🧟'
-		enemy.health = 10 * level
-		enemy.agility = 10 * level
-		enemy.strength = 10 * level
-		enemy.hostility = 1
+		enemy.health = 50
+		enemy.agility = 25
+		enemy.strength = 125
+		enemy.hostility = 2
 	case Vampire:
 		enemy.symbol = '🧛'
-		enemy.health = 10 * level
-		enemy.agility = 10 * level
-		enemy.strength = 10 * level
-		enemy.hostility = 1
+		enemy.health = 50
+		enemy.agility = 75
+		enemy.strength = 125
+		enemy.hostility = 3
+		enemy.firstHit = true
 	case Ghost:
 		enemy.symbol = '👻'
-		enemy.health = 10 * level
-		enemy.agility = 10 * level
-		enemy.strength = 10 * level
+		enemy.health = 75
+		enemy.agility = 75
+		enemy.strength = 25
 		enemy.hostility = 1
 	case Ogre:
 		enemy.symbol = '👹'
-		enemy.health = 10 * level
-		enemy.agility = 10 * level
-		enemy.strength = 10 * level
-		enemy.hostility = 1
+		enemy.health = 150
+		enemy.agility = 25
+		enemy.strength = 100
+		enemy.hostility = 2
+		enemy.attackCoolDown = false
 	case SnakeMage:
 		enemy.symbol = '🐍'
-		enemy.health = 10 * level
-		enemy.agility = 10 * level
-		enemy.strength = 10 * level
-		enemy.hostility = 1
+		enemy.health = 100
+		enemy.agility = 100
+		enemy.strength = 30
+		enemy.hostility = 3
 	}
 	return enemy
 }

@@ -36,23 +36,23 @@ func (gv *GameView) renderMap(level domain.Level, screen tcell.Screen) {
 	for y := 0; y < len(level.Cells); y++ {
 		i := 0
 		for x := 0; x < len(level.Cells[y]); x++ {
-			//style := gv.getStyleForCell(gameMap[y][x])
 			screen.SetContent(x+i+3, y+3, level.Cells[y][x].Symbol, nil, style)
 			i += 2
 		}
 	}
 }
 
-func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
+func (gv *GameView) renderHUD(player *domain.Player, lvl int, screen tcell.Screen) {
 	width, height := screen.Size()
 	style := tcell.StyleDefault
 	drawBorders(screen, 2, height-7, width-2, height-1, style)
 
 	stats := []string{
-		"HP: " + fmt.Sprintf("%d/%d", player.CurrentHealth, player.MaxHealth),
+		"HP: " + fmt.Sprintf("%.1f/%.1f", player.CurrentHealth, player.MaxHealth),
 		"Сила: " + fmt.Sprintf("%d", player.Strength),
 		"Ловкость: " + fmt.Sprintf("%d", player.Agility),
-		"Золото: " + fmt.Sprintf("%d", player.Gold),
+		"Золото: " + fmt.Sprintf("%.1f", player.Gold),
+		"Уровень: " + fmt.Sprintf("%d", lvl),
 	}
 
 	for i, stat := range stats {

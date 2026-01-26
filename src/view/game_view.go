@@ -22,7 +22,7 @@ func (gv *GameView) RenderLevel(level domain.Level, screen tcell.Screen) {
 
 	gv.renderMap(level, screen)
 
-	gv.renderHUD(level.Player, screen)
+	gv.renderHUD(level.Player, level.Num, screen)
 
 	screen.Show()
 }

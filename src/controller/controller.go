@@ -28,9 +28,18 @@ func (gc *GameController) Start() {
 
 		gc.handleInput()
 
-		if gc.game.GetStatus() == domain.MenuState {
+		if gc.game.GetStatus() == domain.MenuState { //подумать потом
 			break
 		}
+
+		if gc.game.GetStatus() == domain.EndLevel { //подумать потом
+			gc.game.NewLevel()
+		}
+
+		if gc.game.GetStatus() == domain.EndGame { //подумать потом
+			break
+		}
+
 	}
 }
 

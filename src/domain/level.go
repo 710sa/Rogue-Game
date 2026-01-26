@@ -66,6 +66,8 @@ func (l *Level) canMoveTo(x, y int) int {
 		return 2
 	case "item":
 		return 3
+	case "end":
+		return 4
 	default:
 		return 0
 	}
@@ -365,7 +367,8 @@ func (l *Level) generatePlayerAndExit() {
 	playerX := rand.Intn(room.Width) + room.X
 	playerY := rand.Intn(room.Height) + room.Y
 
-	l.Player = CreatePlayer(playerX, playerY)
+	l.Player.pos.X = playerX
+	l.Player.pos.Y = playerY
 	l.Cells[l.Player.pos.Y][l.Player.pos.X].Symbol = l.Player.symbol
 
 	for {
@@ -377,6 +380,7 @@ func (l *Level) generatePlayerAndExit() {
 			exitY := rand.Intn(room.Height) + room.Y
 
 			l.Cells[exitY][exitX].Symbol = '⏩'
+			l.Cells[exitY][exitX].iType = "end"
 			break
 		}
 	}
