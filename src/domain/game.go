@@ -1,16 +1,6 @@
 // src/domain/game.go
 package domain
 
-const (
-	MenuState     = 0
-	PlayingState  = 1
-	GameOverState = 2
-	EndLevel      = 3
-	EndGame       = 4
-	PLAYER        = "PLAYER"
-	ENEMY         = "ENEMY"
-)
-
 type Game struct {
 	level     *Level
 	player    *Player
@@ -56,18 +46,18 @@ func (g *Game) MovePlayer(x, y int) {
 	newY := player.pos.Y + y
 
 	switch g.level.canMoveTo(newX, newY) {
-	case 0:
+	case floor:
 		g.level.Cells[player.pos.Y][player.pos.X].Symbol = '🟢'
 
 		player.pos.X = newX
 		player.pos.Y = newY
 
 		g.level.Cells[newY][newX].Symbol = player.symbol
-	case 1:
+	case wall:
 		//TODO: wall
-	case 2:
+	case enemy:
 		attack(g.level, g.level.Cells[newY][newX].enemy, PLAYER)
-	case 3:
+	case item:
 		takeItem(g.level, x, y)
 	case 4:
 		g.gameState = EndLevel

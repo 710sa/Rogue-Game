@@ -19,11 +19,7 @@ type Weapon struct {
 	symbol     rune
 }
 
-const (
-	weaponKnife = "knife"
-	weaponAxe   = "axe"
-	weaponSword = "sword"
-)
+
 
 func createWeapon(level int, itemType, SubType string, pos Position) *Weapon {
 	weapon := &Weapon{
@@ -35,15 +31,15 @@ func createWeapon(level int, itemType, SubType string, pos Position) *Weapon {
 	}
 	switch SubType {
 	case weaponKnife:
-		weapon.symbol = '🔪'
+		weapon.symbol = symWeaponKnife
 		weapon.damage = 10 * level
 		weapon.durability = 10 * level
 	case weaponAxe:
-		weapon.symbol = '🪓'
+		weapon.symbol = symWeaponAxe
 		weapon.damage = 10 * level
 		weapon.durability = 10 * level
 	case weaponSword:
-		weapon.symbol = '🗡'
+		weapon.symbol = symWeaponSword
 		weapon.damage = 10 * level
 		weapon.durability = 10 * level
 	}
@@ -56,11 +52,7 @@ type Food struct {
 	healthBoost int
 }
 
-const (
-	foodMeat  = "meat"
-	foodApple = "apple"
-	foodBread = "bread"
-)
+
 
 func createFood(level int, itemType, SubType string, pos Position) Food {
 	food := Food{
@@ -72,13 +64,13 @@ func createFood(level int, itemType, SubType string, pos Position) Food {
 	}
 	switch SubType {
 	case foodMeat:
-		food.symbol = '🥩'
+		food.symbol = symFoodMeat
 		food.healthBoost = 10 * level
 	case foodApple:
-		food.symbol = '🍎'
+		food.symbol = symFoodApple
 		food.healthBoost = 10 * level
 	case foodBread:
-		food.symbol = '🥖'
+		food.symbol = symFoodBread
 		food.healthBoost = 10 * level
 	}
 	return food
@@ -97,11 +89,6 @@ type Scroll struct {
 	boost  int
 }
 
-const (
-	potionHealth   = "addhealthpotion"
-	potionAgility  = "addagilitypotion"
-	potionStrength = "addstrengthpotion"
-)
 
 func createPotion(level int, itemType, SubType string, pos Position) Potion {
 	potion := Potion{
@@ -113,26 +100,20 @@ func createPotion(level int, itemType, SubType string, pos Position) Potion {
 	}
 	switch SubType {
 	case potionHealth:
-		potion.symbol = '🧡'
+		potion.symbol = symPotHealth
 		potion.boost = 10 * level
 		potion.duration = 10 * level
 	case potionAgility:
-		potion.symbol = '⚡'
+		potion.symbol = symPotAgility
 		potion.boost = 10 * level
 		potion.duration = 10 * level
 	case potionStrength:
-		potion.symbol = '💪'
+		potion.symbol = symPotStrength
 		potion.boost = 10 * level
 		potion.duration = 10 * level
 	}
 	return potion
 }
-
-const (
-	scrollHealth   = "addhealthscroll"
-	scrollAgility  = "addagilityscroll"
-	scrollStrength = "addstrengthscroll"
-)
 
 func createScroll(level int, itemType, SubType string, pos Position) Scroll {
 	scroll := Scroll{
@@ -144,24 +125,18 @@ func createScroll(level int, itemType, SubType string, pos Position) Scroll {
 	}
 	switch SubType {
 	case scrollHealth:
-		scroll.symbol = '💓'
+		scroll.symbol = symScrollHealth
 		scroll.boost = 10 * level
 	case scrollAgility:
-		scroll.symbol = '🎯'
+		scroll.symbol = symScrollAgility
 		scroll.boost = 10 * level
 	case scrollStrength:
-		scroll.symbol = '🔩'
+		scroll.symbol = symScrollStrength
 		scroll.boost = 10 * level
 	}
 	return scroll
 }
 
-const (
-	itemWeapon = "weapon"
-	itemFood   = "food"
-	itemPotion = "potion"
-	itemScroll = "scroll"
-)
 
 func createItem(level int, itemType, SubType string, pos Position) any {
 	switch itemType {

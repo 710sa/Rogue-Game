@@ -3,6 +3,7 @@ package main
 
 import (
 	"src/controller"
+	"src/domain"
 	"src/view"
 
 	"github.com/gdamore/tcell/v2"
@@ -17,9 +18,9 @@ func main() {
 		panic(err)
 	}
 	defer screen.Fini()
-
+	gm := domain.NewGame()
 	for {
-		choice := view.DrawMenu(screen)
+		choice := view.DrawMenu(screen, gm)
 
 		switch choice {
 		case 2: // NEW GAME
