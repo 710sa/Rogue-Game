@@ -22,7 +22,7 @@ func attack(level *Level, enemy *Enemy, whoAttack string) {
 func deleteEnemyFromMap(level *Level, enemy *Enemy) {
 	level.Cells[enemy.pos.Y][enemy.pos.X].item = nil
 	level.Cells[enemy.pos.Y][enemy.pos.X].enemy = nil
-	level.Cells[enemy.pos.Y][enemy.pos.X].item = "floor"
+	level.Cells[enemy.pos.Y][enemy.pos.X].iType = "floor"
 	level.Cells[enemy.pos.Y][enemy.pos.X].Symbol = '🟢'
 }
 

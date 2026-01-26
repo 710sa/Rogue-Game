@@ -407,7 +407,7 @@ func (l *Level) generateEnemies() {
 				continue
 			}
 
-			enemie := CreateRandomEnemy(l.Num, enemyX, enemyY)
+			enemie := CreateRandomEnemy(enemyX, enemyY)
 			l.Cells[enemie.pos.Y][enemie.pos.X].enemy = enemie
 			l.Cells[enemie.pos.Y][enemie.pos.X].Symbol = enemie.symbol
 			l.Cells[enemie.pos.Y][enemie.pos.X].iType = "enemy"

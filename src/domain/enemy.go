@@ -26,7 +26,7 @@ type Enemy struct {
 	//moveTwoCells   int  // Для огра
 }
 
-func createEnemy(enemyType string, level, x, y int) *Enemy {
+func createEnemy(enemyType string, x, y int) *Enemy {
 	enemy := &Enemy{
 		pos:       Position{X: x, Y: y},
 		enemyType: enemyType,
@@ -68,8 +68,8 @@ func createEnemy(enemyType string, level, x, y int) *Enemy {
 	return enemy
 }
 
-func CreateRandomEnemy(level, x, y int) *Enemy {
+func CreateRandomEnemy(x, y int) *Enemy {
 	enemyTypes := []string{Zombie, Vampire, Ghost, Ogre, SnakeMage}
 	randomType := enemyTypes[rand.Intn(len(enemyTypes))]
-	return createEnemy(randomType, level, x, y)
+	return createEnemy(randomType, x, y)
 }
