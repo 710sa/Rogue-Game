@@ -71,48 +71,76 @@ func moveZoAndVam(l *Level, enemy *Enemy, count int) {
 	}
 }
 
-// доделать
-func moveGhost(l *Level, enemy *Enemy) {
-	maxAttempts := 100
-	move := false
-
+func inRoom(l *Level, enemy *Enemy) bool {
 	sectionWidth := l.Width / 3
 	sectionHeight := l.Height / 3
 
 	room := l.Rooms[enemy.pos.Y/sectionHeight][enemy.pos.X/sectionWidth]
 
-	for attempt := 0; attempt < maxAttempts && !move; attempt++ {
+	var res bool = false
 
-		newX := rand.Intn(room.Width) + room.X
-		newY := rand.Intn(room.Height) + room.Y
-
-		if l.Cells[newY][newX].iType != "floor" {
-			continue
+	if room != nil {
+		if enemy.pos.Y >= room.Y && enemy.pos.X >= room.X && enemy.pos.Y < (room.Y+room.Height) && enemy.pos.X < (room.X+room.Width) {
+			res = true
 		}
-
-		l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
-		l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = symFloor
-		l.Cells[enemy.pos.Y][enemy.pos.X].iType = "floor"
-
-		enemy.pos.X = newX
-		enemy.pos.Y = newY
-
-		l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
-		l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = enemy.symbol
-		l.Cells[enemy.pos.Y][enemy.pos.X].iType = "enemy"
-
-		move = true
 	}
+	return res
 }
 
-// доделать
+// доделать невидимость
+func moveGhost(l *Level, enemy *Enemy) {
+	maxAttempts := 100
+	move := false
+
+	if inRoom(l, enemy) {
+		sectionWidth := l.Width / 3
+		sectionHeight := l.Height / 3
+
+		room := l.Rooms[enemy.pos.Y/sectionHeight][enemy.pos.X/sectionWidth]
+
+		for attempt := 0; attempt < maxAttempts && !move; attempt++ {
+
+			newX := rand.Intn(room.Width) + room.X
+			newY := rand.Intn(room.Height) + room.Y
+
+			if l.Cells[newY][newX].iType != "floor" {
+				continue
+			}
+
+			l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
+			l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = symFloor
+			l.Cells[enemy.pos.Y][enemy.pos.X].iType = "floor"
+
+			enemy.pos.X = newX
+			enemy.pos.Y = newY
+
+			l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
+			l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = enemy.symbol
+			l.Cells[enemy.pos.Y][enemy.pos.X].iType = "enemy"
+
+			move = true
+		}
+	} else {
+		moveZoAndVam(l, enemy, 4)
+	}
+
+}
+
 func moveOgre(l *Level, enemy *Enemy, count int) {
 	maxAttempts := 100
 	move := false
+	cntStep := 0
+
+	if inRoom(l, enemy) {
+		cntStep = 2
+	} else {
+		cntStep = 1
+	}
+
 	for attempt := 0; attempt < maxAttempts && !move; attempt++ {
 		dir := rand.Intn(count)
 
-		for step := 0; step < 2; step++ {
+		for step := 0; step < cntStep; step++ {
 			newX := enemy.pos.X + directionData[dir].dx
 			newY := enemy.pos.Y + directionData[dir].dy
 
@@ -136,31 +164,37 @@ func moveOgre(l *Level, enemy *Enemy, count int) {
 	}
 }
 
-// доделать
 func moveSnake(l *Level, enemy *Enemy) {
 	maxAttempts := 100
 	move := false
-	for attempt := 0; attempt < maxAttempts && !move; attempt++ {
-		dir := rand.Intn(4) + 4
 
-		newX := enemy.pos.X + directionData[dir].dx
-		newY := enemy.pos.Y + directionData[dir].dy
+	if inRoom(l, enemy) {
+		for attempt := 0; attempt < maxAttempts && !move; attempt++ {
+			dir := rand.Intn(4) + 4
 
-		if l.Cells[newY][newX].iType != "floor" {
-			continue
+			newX := enemy.pos.X + directionData[dir].dx
+			newY := enemy.pos.Y + directionData[dir].dy
+
+			if l.Cells[newY][newX].iType != "floor" || enemy.lastMove == dir {
+				continue
+			}
+
+			enemy.lastMove = dir
+
+			l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
+			l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = symFloor
+			l.Cells[enemy.pos.Y][enemy.pos.X].iType = "floor"
+
+			enemy.pos.X = newX
+			enemy.pos.Y = newY
+
+			l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
+			l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = enemy.symbol
+			l.Cells[enemy.pos.Y][enemy.pos.X].iType = "enemy"
+
+			move = true
 		}
-
-		l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
-		l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = symFloor
-		l.Cells[enemy.pos.Y][enemy.pos.X].iType = "floor"
-
-		enemy.pos.X = newX
-		enemy.pos.Y = newY
-
-		l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
-		l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = enemy.symbol
-		l.Cells[enemy.pos.Y][enemy.pos.X].iType = "enemy"
-
-		move = true
+	} else {
+		moveZoAndVam(l, enemy, 4)
 	}
 }
