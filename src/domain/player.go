@@ -46,7 +46,7 @@ func (l *Level) generatePlayerAndExit() {
 	playerY := rand.Intn(room.Height) + room.Y
 
 	l.Player = CreatePlayer(playerX, playerY)
-	l.Cells[l.Player.pos.Y][l.Player.pos.X].Symbol = l.Player.symbol
+	l.Cells[l.Player.pos.Y][l.Player.pos.X].Symbol = symPlayer
 
 	for {
 		exitRoomNum := rand.Intn(len(l.RoomsList))
@@ -57,6 +57,7 @@ func (l *Level) generatePlayerAndExit() {
 			exitY := rand.Intn(room.Height) + room.Y
 
 			l.Cells[exitY][exitX].Symbol = symExit
+			l.Cells[exitY][exitX].iType = "end"
 			break
 		}
 	}

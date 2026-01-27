@@ -9,27 +9,27 @@ const (
 )
 
 const (
-	symPlayer = '🦸'
-	symFloor = '🟢'
-	symWall = '🟥'
-	symExit = '⏩'
-	symZombie = '🧟'
-	symVampire = '🧛'
-	symGhost = '👻'
-	symOgre = '👹'
-	symSnake = '🐍'
-	symPotHealth = '🧡'
-	symPotAgility = '⚡'
-	symPotStrength = '💪'
-	symScrollHealth = '💓'
-	symScrollAgility = '🎯'
+	symPlayer         = '🦸'
+	symFloor          = '🟢'
+	symWall           = '🟥'
+	symExit           = '⏩'
+	symZombie         = '🧟'
+	symVampire        = '🧛'
+	symGhost          = '👻'
+	symOgre           = '👹'
+	symSnake          = '🐍'
+	symPotHealth      = '🧡'
+	symPotAgility     = '⚡'
+	symPotStrength    = '💪'
+	symScrollHealth   = '💓'
+	symScrollAgility  = '🎯'
 	symScrollStrength = '🔩'
-	symWeaponKnife = '🔪'
-	symWeaponAxe = '🪓'
-	symWeaponSword = '🗡'
-	symFoodMeat = '🥩'
-	symFoodApple = '🥖'
-	symFoodBread = '🍎'
+	symWeaponKnife    = '🔪'
+	symWeaponAxe      = '🪓'
+	symWeaponSword    = '🗡'
+	symFoodMeat       = '🥩'
+	symFoodApple      = '🥖'
+	symFoodBread      = '🍎'
 )
 
 const (
@@ -50,6 +50,7 @@ const (
 	wall
 	enemy
 	item
+	end
 )
 
 const (
@@ -57,6 +58,13 @@ const (
 	PlayingState
 	GameOverState
 	PausedState
+	EndLevel
+	EndGame
+)
+
+const (
+	PLAYER = "PLAYER"
+	ENEMY  = "ENEMY"
 )
 
 const (
@@ -89,3 +97,17 @@ const (
 	scrollAgility  = "addagilityscroll"
 	scrollStrength = "addstrengthscroll"
 )
+
+var directionData = [8]struct {
+	dx, dy int
+	str    string
+}{
+	{0, -1, "UP"},
+	{0, 1, "DOWN"},
+	{-1, 0, "LEFT"},
+	{1, 0, "RIGHT"},
+	{-1, -1, "UP_LEFT"},
+	{1, -1, "UP_RIGHT"},
+	{-1, 1, "DOWN_LEFT"},
+	{1, 1, "DOWN_RIGHT"},
+}

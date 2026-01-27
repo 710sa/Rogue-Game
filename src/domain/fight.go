@@ -19,11 +19,23 @@ func attack(level *Level, enemy *Enemy, whoAttack string) {
 	}
 }
 
-func deleteEnemyFromMap(level *Level, enemy *Enemy) {
+func removeFromSlice(slice []*Enemy, enemy *Enemy) []*Enemy {
+	for i, v := range slice {
+		if v.pos.X == enemy.pos.X && v.pos.Y == enemy.pos.Y {
+			slice[i] = slice[len(slice)-1]
+			return slice[:len(slice)-1]
+		}
+	}
+	return slice
+}
+
+func deleteEnemyFromMap(level *Level, enemy *Enemy) { //удалить из сайла
 	level.Cells[enemy.pos.Y][enemy.pos.X].item = nil
 	level.Cells[enemy.pos.Y][enemy.pos.X].enemy = nil
 	level.Cells[enemy.pos.Y][enemy.pos.X].iType = "floor"
 	level.Cells[enemy.pos.Y][enemy.pos.X].Symbol = '🟢'
+
+	level.Enemies = removeFromSlice(level.Enemies, enemy)
 }
 
 func calculateLoot(enemy *Enemy) float32 {
@@ -56,7 +68,7 @@ func calculateDamage(player *Player, enemy *Enemy, whoAttack string) float32 {
 	var damage float32 = 0
 	switch whoAttack {
 	case PLAYER:
-		if enemy.enemyType == "Vampire" && enemy.firstHit {
+		if enemy.enemyType == Vampire && enemy.firstHit {
 			enemy.firstHit = false
 		} else {
 			if player.currentWeapon == nil {
@@ -68,16 +80,16 @@ func calculateDamage(player *Player, enemy *Enemy, whoAttack string) float32 {
 
 	case ENEMY:
 		switch enemy.enemyType {
-		case "Vampire":
+		case Vampire:
 			player.MaxHealth -= 10
-		case "Ogre":
+		case Ogre:
 			if enemy.attackCoolDown {
 				enemy.attackCoolDown = false
 				return 0
 			} else {
 				enemy.attackCoolDown = true
 			}
-		case "SnakeMage":
+		case SnakeMage:
 			if rand.Intn(100) < 15 {
 				player.Sleep = true
 			}

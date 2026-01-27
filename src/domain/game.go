@@ -22,7 +22,7 @@ func NewGame() *Game {
 
 func (g *Game) NewLevel() {
 	g.levelNum += 1
-	if g.levelNum <= 2 {
+	if g.levelNum <= 21 {
 		g.level = InitLevel(g.levelNum)
 		g.level.Player = g.player
 		g.level.GenerateLevel()
@@ -42,17 +42,26 @@ func (g *Game) MovePlayer(x, y int) {
 		return
 	}
 
+	if player.Sleep {
+		player.Sleep = false
+		return
+	}
+
 	newX := player.pos.X + x
 	newY := player.pos.Y + y
 
 	switch g.level.canMoveTo(newX, newY) {
 	case floor:
 		g.level.Cells[player.pos.Y][player.pos.X].Symbol = '🟢'
+		g.level.Cells[player.pos.Y][player.pos.X].iType = "floor"
+		g.level.Cells[player.pos.Y][player.pos.X].enemy = nil
+		g.level.Cells[player.pos.Y][player.pos.X].item = nil
 
 		player.pos.X = newX
 		player.pos.Y = newY
 
 		g.level.Cells[newY][newX].Symbol = player.symbol
+		g.level.Cells[newY][newX].iType = "player"
 	case wall:
 		//TODO: wall
 	case enemy:
@@ -62,6 +71,18 @@ func (g *Game) MovePlayer(x, y int) {
 	case 4:
 		g.gameState = EndLevel
 	default:
+	}
+}
+
+func (g *Game) MoveEnemy() {
+	for _, en := range g.level.Enemies {
+		if attackRange(g.level.Player, en) {
+			attack(g.level, en, ENEMY)
+		} else if agressiveRange(g.level.Player, en) {
+			moveToPlayer()
+		} else {
+			usualEnemyMove(g.level, en)
+		}
 	}
 }
 

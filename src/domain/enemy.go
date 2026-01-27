@@ -25,37 +25,42 @@ func createEnemy(enemyType string, x, y int) *Enemy {
 	}
 	switch enemyType {
 	case Zombie:
-		enemy.symbol = '🧟'
+		enemy.symbol = symZombie
+		enemy.maxHealth = 50
 		enemy.health = 50
 		enemy.agility = 25
 		enemy.strength = 125
-		enemy.hostility = 2
+		enemy.hostility = 4
 	case Vampire:
-		enemy.symbol = '🧛'
+		enemy.symbol = symVampire
+		enemy.maxHealth = 50
 		enemy.health = 50
 		enemy.agility = 75
 		enemy.strength = 125
-		enemy.hostility = 3
+		enemy.hostility = 6
 		enemy.firstHit = true
 	case Ghost:
-		enemy.symbol = '👻'
+		enemy.symbol = symGhost
+		enemy.maxHealth = 75
 		enemy.health = 75
 		enemy.agility = 75
 		enemy.strength = 25
-		enemy.hostility = 1
+		enemy.hostility = 2
 	case Ogre:
-		enemy.symbol = '👹'
+		enemy.symbol = symOgre
+		enemy.maxHealth = 150
 		enemy.health = 150
 		enemy.agility = 25
 		enemy.strength = 100
-		enemy.hostility = 2
+		enemy.hostility = 4
 		enemy.attackCoolDown = false
 	case SnakeMage:
-		enemy.symbol = '🐍'
+		enemy.symbol = symSnake
+		enemy.maxHealth = 100
 		enemy.health = 100
 		enemy.agility = 100
 		enemy.strength = 30
-		enemy.hostility = 3
+		enemy.hostility = 6
 	}
 	return enemy
 }
@@ -87,7 +92,7 @@ func (l *Level) generateEnemies() {
 				continue
 			}
 
-			enemie := CreateRandomEnemy(l.Num, enemyX, enemyY)
+			enemie := CreateRandomEnemy(enemyX, enemyY)
 			l.Cells[enemie.pos.Y][enemie.pos.X].enemy = enemie
 			l.Cells[enemie.pos.Y][enemie.pos.X].Symbol = enemie.symbol
 			l.Cells[enemie.pos.Y][enemie.pos.X].iType = "enemy"

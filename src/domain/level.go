@@ -48,6 +48,8 @@ func (l *Level) canMoveTo(x, y int) int {
 		return enemy
 	case "item":
 		return item
+	case "end":
+		return end
 	default:
 		return 0
 	}
