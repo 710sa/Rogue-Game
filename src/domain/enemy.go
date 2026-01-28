@@ -14,9 +14,7 @@ type Enemy struct {
 	firstHit       bool // Для вампиров
 	attackCoolDown bool // Для огра после атаки
 	lastMove       int  //для змеи
-	//teleport       int  // Для призраков
 	//invisibility   int  // Для призраков
-	//moveTwoCells   int  // Для огра
 }
 
 func createEnemy(enemyType string, x, y int) *Enemy {
