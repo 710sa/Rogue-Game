@@ -46,8 +46,10 @@ func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
 	width, height := screen.Size()
 	style := tcell.StyleDefault
 	weapon := ""
+	var damage float32
 	if player.CurrentWeapon != nil {
 		weapon = player.CurrentWeapon.SubType
+		damage = player.CurrentWeapon.Damage
 	}
 	drawBorders(screen, 2, height-10, width-2, height-1, style)
 
@@ -56,31 +58,27 @@ func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
 		"Сила: " + fmt.Sprintf("%d", player.Strength),
 		"Ловкость: " + fmt.Sprintf("%d", player.Agility),
 		"Оружие: " + fmt.Sprintf("%s", weapon),
+		"Урон оружия: " + fmt.Sprintf("%.f", damage),
 		"Золото: " + fmt.Sprintf("%.f", player.Gold),
 	}
 
 	for i, stat := range stats {
-		drawText(screen, 4, height-6+i, stat, tcell.StyleDefault)
+		drawText(screen, 4, height-7+i, stat, tcell.StyleDefault)
 	}
 }
 
 func (gv *GameView) DrawHints(screen tcell.Screen, l domain.Level) {
-	text := fmt.Sprintf("W:%d F:%d S:%d P:%d",
+	text := fmt.Sprintf("Оружие('H'):  %d  Еда('K'):  %d  Свитки('E'):  %d  Зелье('J'):  %d",
 		len(l.Player.Backpack.Weapons),
 		len(l.Player.Backpack.Food),
 		len(l.Player.Backpack.Scrolls),
 		len(l.Player.Backpack.Potions))
-	hints := "'E' - Свитки  'H' - Оружие  'J' - Зелье  'K' - Еда"
 
 	x1 := 3
-	x2 := 87
 	y := 1
 
 	for i, ch := range text {
 		screen.SetContent(x1+i, y, ch, nil, tcell.StyleDefault.Foreground(tcell.ColorWhite).Background(tcell.ColorBlack))
-	}
-	for i, ch := range hints {
-		screen.SetContent(x2+i, y, ch, nil, tcell.StyleDefault.Foreground(tcell.ColorWhite).Background(tcell.ColorBlack))
 	}
 }
 

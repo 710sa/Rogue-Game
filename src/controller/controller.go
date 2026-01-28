@@ -40,8 +40,6 @@ func (gc *GameController) Start() {
 			break
 		}
 
-		gc.game.MoveEnemy()
-
 		// если перс умер конец игры добавить
 
 	}
@@ -75,12 +73,16 @@ func (gc *GameController) handleInput() {
 			switch ev.Rune() {
 			case 'w', 'W': //(x, y)
 				gc.game.MovePlayer(0, -1)
+				gc.game.MoveEnemy()
 			case 'a', 'A':
 				gc.game.MovePlayer(-1, 0)
+				gc.game.MoveEnemy()
 			case 's', 'S':
 				gc.game.MovePlayer(0, 1)
+				gc.game.MoveEnemy()
 			case 'd', 'D':
 				gc.game.MovePlayer(1, 0)
+				gc.game.MoveEnemy()
 			case 'h', 'H':
 				if gc.view.CurrentMenu != "weapon" {
 					gc.view.ShowWeaponMenu(gc.screen, gc.game.GetPlayer())

@@ -79,7 +79,6 @@ func (g *Game) MovePlayer(x, y int) {
 		g.level.Cells[newY][newX].Symbol = player.symbol
 	case 4:
 		g.gameState = EndLevel
-	default:
 	}
 }
 
