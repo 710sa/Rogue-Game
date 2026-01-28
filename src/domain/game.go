@@ -136,9 +136,6 @@ func takeItem(l *Level, x, y int) {
 			l.Cells[y][x].iType = "floor"
 		}
 	}
-	l.Cells[y][x].item = nil
-	l.Cells[y][x].enemy = nil
-	l.Cells[y][x].iType = "floor"
 }
 
 func (g *Game) GoToMenu() {
