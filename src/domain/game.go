@@ -77,6 +77,7 @@ func (g *Game) MovePlayer(x, y int) {
 		player.pos.Y = newY
 
 		g.level.Cells[newY][newX].Symbol = player.symbol
+		g.level.Cells[newY][newX].iType = "player"
 	case endT:
 		g.gameState = EndLevel
 	}
@@ -101,13 +102,46 @@ func (l *Level) canMoveTo(x, y int) int {
 
 func (g *Game) MoveEnemy() {
 	for _, en := range g.level.Enemies {
+		move := false
+
 		if attackRange(g.level.Player, en) {
 			attack(g.level, en, ENEMY)
+			move = true
 		} else if agressiveRange(g.level.Player, en) {
-			moveToPlayer()
-		} else {
+			move = moveToPlayer(g.level, en)
+		}
+
+		if !move {
 			usualEnemyMove(g.level, en)
 		}
+
+		if en.enemyType == Ghost {
+			if attackRange(g.level.Player, en) {
+				if !(en.isVisible) {
+					en.isVisible = true
+					onOrOffInvise(g.level, en)
+				}
+				en.invisibilityTimer = 3
+			} else {
+				en.invisibilityTimer -= 1
+				if en.invisibilityTimer == 0 {
+					en.invisibilityTimer = 3
+					en.isVisible = !(en.isVisible)
+					onOrOffInvise(g.level, en)
+				}
+			}
+
+		}
+	}
+}
+
+func onOrOffInvise(l *Level, en *Enemy) {
+	if en.isVisible {
+		en.symbol = symGhost
+		l.Cells[en.pos.Y][en.pos.X].Symbol = en.symbol
+	} else {
+		en.symbol = symWall //symFloor
+		l.Cells[en.pos.Y][en.pos.X].Symbol = symWall
 	}
 }
 

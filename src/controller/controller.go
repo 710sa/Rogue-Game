@@ -40,7 +40,10 @@ func (gc *GameController) Start() {
 			break
 		}
 
-		gc.game.MoveEnemy()
+		if level := gc.game.GetCurrentLevel(); level.Player.CurrentHealth <= 0 { //переделать
+			break
+		}
+		//gc.game.MoveEnemy()
 
 		// если перс умер конец игры добавить
 

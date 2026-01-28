@@ -3,18 +3,19 @@ package domain
 import "math/rand"
 
 type Enemy struct {
-	pos            Position
-	enemyType      string
-	symbol         rune
-	health         float32
-	maxHealth      float32
-	agility        int
-	strength       int
-	hostility      int
-	firstHit       bool // Для вампиров
-	attackCoolDown bool // Для огра после атаки
-	lastMove       int  //для змеи
-	//invisibility   int  // Для призраков
+	pos               Position
+	enemyType         string
+	symbol            rune
+	health            float32
+	maxHealth         float32
+	agility           int
+	strength          int
+	hostility         int
+	firstHit          bool // Для вампиров
+	attackCoolDown    bool // Для огра после атаки
+	lastMove          int  //для змеи
+	isVisible         bool
+	invisibilityTimer int // Для призраков
 }
 
 func createEnemy(enemyType string, x, y int) *Enemy {
@@ -45,6 +46,8 @@ func createEnemy(enemyType string, x, y int) *Enemy {
 		enemy.agility = 75
 		enemy.strength = 25
 		enemy.hostility = 2
+		enemy.invisibilityTimer = 3
+		enemy.isVisible = true
 	case Ogre:
 		enemy.symbol = symOgre
 		enemy.maxHealth = 150
