@@ -9,27 +9,27 @@ const (
 )
 
 const (
-	symPlayer = '🦸'
-	symFloor = '🟢'
-	symWall = '🟥'
-	symExit = '⏩'
-	symZombie = '🧟'
-	symVampire = '🧛'
-	symGhost = '👻'
-	symOgre = '👹'
-	symSnake = '🐍'
-	symPotHealth = '🧡'
-	symPotAgility = '⚡'
-	symPotStrength = '💪'
-	symScrollHealth = '💓'
-	symScrollAgility = '🎯'
+	symPlayer         = '🦸'
+	symFloor          = '🟢'
+	symWall           = '🟥'
+	symExit           = '⏩'
+	symZombie         = '🧟'
+	symVampire        = '🧛'
+	symGhost          = '👻'
+	symOgre           = '👹'
+	symSnake          = '🐍'
+	symPotHealth      = '🧡'
+	symPotAgility     = '⚡'
+	symPotStrength    = '💪'
+	symScrollHealth   = '💓'
+	symScrollAgility  = '🎯'
 	symScrollStrength = '🔩'
-	symWeaponKnife = '🔪'
-	symWeaponAxe = '🪓'
-	symWeaponSword = '🗡'
-	symFoodMeat = '🥩'
-	symFoodApple = '🥖'
-	symFoodBread = '🍎'
+	symWeaponKnife    = '🔪'
+	symWeaponAxe      = '🪓'
+	symWeaponSword    = '🗡'
+	symFoodMeat       = '🥩'
+	symFoodApple      = '🍎'
+	symFoodBread      = '🥖'
 )
 
 const (
@@ -46,10 +46,16 @@ const (
 )
 
 const (
-	floor = iota
-	wall
-	enemy
-	item
+	PLAYER = "PLAYER"
+	ENEMY  = "ENEMY"
+)
+
+const (
+	floorT = iota
+	wallT
+	enemyT
+	itemT
+	endT
 )
 
 const (
@@ -57,6 +63,8 @@ const (
 	PlayingState
 	GameOverState
 	PausedState
+	EndLevel
+	EndGame
 )
 
 const (
@@ -79,13 +87,27 @@ const (
 )
 
 const (
-	potionHealth   = "addhealthpotion"
-	potionAgility  = "addagilitypotion"
-	potionStrength = "addstrengthpotion"
+	PotionHealth   = "addhealthpotion"
+	PotionAgility  = "addagilitypotion"
+	PotionStrength = "addstrengthpotion"
 )
 
 const (
-	scrollHealth   = "addhealthscroll"
-	scrollAgility  = "addagilityscroll"
-	scrollStrength = "addstrengthscroll"
+	ScrollHealth   = "addhealthscroll"
+	ScrollAgility  = "addagilityscroll"
+	ScrollStrength = "addstrengthscroll"
 )
+
+var directionData = [8]struct {
+	dx, dy int
+	str    string
+}{
+	{0, -1, "UP"},
+	{0, 1, "DOWN"},
+	{-1, 0, "LEFT"},
+	{1, 0, "RIGHT"},
+	{-1, -1, "UP_LEFT"},
+	{1, -1, "UP_RIGHT"},
+	{-1, 1, "DOWN_LEFT"},
+	{1, 1, "DOWN_RIGHT"},
+}

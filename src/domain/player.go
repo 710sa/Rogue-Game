@@ -12,26 +12,28 @@ type Inventory struct {
 type Player struct {
 	pos           Position
 	symbol        rune
-	MaxHealth     int
-	CurrentHealth int
+	MaxHealth     float32
+	CurrentHealth float32
 	Strength      int
 	Agility       int
 	Backpack      *Inventory
-	currentWeapon *Weapon
-	Gold          int
+	CurrentWeapon *Weapon
+	Gold          float32
+	Sleep         bool
 }
 
 func CreatePlayer(x, y int) *Player {
 	return &Player{
 		pos:           Position{X: x, Y: y},
-		symbol:        symPlayer,
-		MaxHealth:     100,
-		CurrentHealth: 100,
-		Strength:      1,
-		Agility:       1,
-		currentWeapon: nil,
+		symbol:        '🦸',
+		MaxHealth:     500,
+		CurrentHealth: 500,
+		Strength:      70,
+		Agility:       70,
+		CurrentWeapon: nil,
 		Backpack:      &Inventory{},
 		Gold:          0,
+		Sleep:         false,
 	}
 }
 
@@ -43,8 +45,10 @@ func (l *Level) generatePlayerAndExit() {
 	playerX := rand.Intn(room.Width) + room.X
 	playerY := rand.Intn(room.Height) + room.Y
 
-	l.Player = CreatePlayer(playerX, playerY)
-	l.Cells[l.Player.pos.Y][l.Player.pos.X].Symbol = l.Player.symbol
+	l.Player.pos.X = playerX
+	l.Player.pos.Y = playerY
+	l.Cells[l.Player.pos.Y][l.Player.pos.X].Symbol = symPlayer
+	l.Cells[l.Player.pos.Y][l.Player.pos.X].iType = "player"
 
 	for {
 		exitRoomNum := rand.Intn(len(l.RoomsList))
@@ -55,6 +59,7 @@ func (l *Level) generatePlayerAndExit() {
 			exitY := rand.Intn(room.Height) + room.Y
 
 			l.Cells[exitY][exitX].Symbol = symExit
+			l.Cells[exitY][exitX].iType = "end"
 			break
 		}
 	}

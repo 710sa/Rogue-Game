@@ -1,19 +1,35 @@
 // src/domain/game.go
 package domain
 
-
 type Game struct {
 	level     *Level
+	player    *Player
+	levelNum  int
 	gameState int
 }
 
 func NewGame() *Game {
 	game := &Game{
 		gameState: PlayingState,
+		levelNum:  1,
 	}
-	game.level = InitLevel(1)
+	game.player = CreatePlayer(0, 0)
+	game.level = InitLevel(game.levelNum)
+	game.level.Player = game.player
 	game.level.GenerateLevel()
 	return game
+}
+
+func (g *Game) NewLevel() {
+	g.levelNum += 1
+	if g.levelNum <= 21 {
+		g.level = InitLevel(g.levelNum)
+		g.level.Player = g.player
+		g.level.GenerateLevel()
+		g.gameState = PlayingState
+	} else {
+		g.gameState = EndGame
+	}
 }
 
 func (g *Game) MovePlayer(x, y int) {
@@ -26,24 +42,71 @@ func (g *Game) MovePlayer(x, y int) {
 		return
 	}
 
+	if player.Sleep {
+		player.Sleep = false
+		return
+	}
+
 	newX := player.pos.X + x
 	newY := player.pos.Y + y
 
 	switch g.level.canMoveTo(newX, newY) {
-	case floor:
-		g.level.Cells[player.pos.Y][player.pos.X].Symbol = '🟢'
+	case floorT:
+		g.level.Cells[player.pos.Y][player.pos.X].Symbol = symFloor
+		g.level.Cells[player.pos.Y][player.pos.X].iType = "floor"
+		g.level.Cells[player.pos.Y][player.pos.X].enemy = nil
+		g.level.Cells[player.pos.Y][player.pos.X].item = nil
 
 		player.pos.X = newX
 		player.pos.Y = newY
 
 		g.level.Cells[newY][newX].Symbol = player.symbol
-	case wall:
+		g.level.Cells[newY][newX].iType = "player"
+	case wallT:
 		//TODO: wall
-	case enemy:
-		//TODO enemy
-	case item:
-		takeItem(g.level, x, y)
+	case enemyT:
+		attack(g.level, g.level.Cells[newY][newX].enemy, PLAYER)
+	case itemT:
+		takeItem(g.level, newX, newY)
+		g.level.Cells[player.pos.Y][player.pos.X].Symbol = symFloor
+		g.level.Cells[player.pos.Y][player.pos.X].iType = "floor"
+		g.level.Cells[player.pos.Y][player.pos.X].enemy = nil
+		g.level.Cells[player.pos.Y][player.pos.X].item = nil
+
+		player.pos.X = newX
+		player.pos.Y = newY
+
+		g.level.Cells[newY][newX].Symbol = player.symbol
+	case 4:
+		g.gameState = EndLevel
 	default:
+	}
+}
+
+func (l *Level) canMoveTo(x, y int) int {
+	switch l.Cells[y][x].iType {
+	case "floor":
+		return floorT
+	case "wall", "empty":
+		return wallT
+	case "enemy":
+		return enemyT
+	case "item", "food", "weapon", "scroll", "potion":
+		return itemT
+	default:
+		return 0
+	}
+}
+
+func (g *Game) MoveEnemy() {
+	for _, en := range g.level.Enemies {
+		if attackRange(g.level.Player, en) {
+			attack(g.level, en, ENEMY)
+		} else if agressiveRange(g.level.Player, en) {
+			moveToPlayer()
+		} else {
+			usualEnemyMove(g.level, en)
+		}
 	}
 }
 
@@ -53,14 +116,14 @@ func takeItem(l *Level, x, y int) {
 		l.Player.Backpack.Potions = append(l.Player.Backpack.Potions, item)
 	case Food:
 		l.Player.Backpack.Food = append(l.Player.Backpack.Food, item)
-	case Weapon:
-		l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, item)
+	case *Weapon:
+		l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, *item)
 	case Scroll:
 		l.Player.Backpack.Scrolls = append(l.Player.Backpack.Scrolls, item)
 	}
 	l.Cells[y][x].item = nil
 	l.Cells[y][x].enemy = nil
-	l.Cells[y][x].item = "floor"
+	l.Cells[y][x].iType = "floor"
 }
 
 func (g *Game) GoToMenu() {
