@@ -112,13 +112,29 @@ func (g *Game) MoveEnemy() {
 func takeItem(l *Level, x, y int) {
 	switch item := l.Cells[y][x].item.(type) {
 	case Potion:
-		l.Player.Backpack.Potions = append(l.Player.Backpack.Potions, item)
+		if len(l.Player.Backpack.Potions) < 9 {
+			l.Player.Backpack.Potions = append(l.Player.Backpack.Potions, item)
+			l.Cells[y][x].item = nil
+			l.Cells[y][x].iType = "floor"
+		}
 	case Food:
-		l.Player.Backpack.Food = append(l.Player.Backpack.Food, item)
+		if len(l.Player.Backpack.Food) < 9 {
+			l.Player.Backpack.Food = append(l.Player.Backpack.Food, item)
+			l.Cells[y][x].item = nil
+			l.Cells[y][x].iType = "floor"
+		}
 	case *Weapon:
-		l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, *item)
+		if len(l.Player.Backpack.Weapons) < 9 {
+			l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, *item)
+			l.Cells[y][x].item = nil
+			l.Cells[y][x].iType = "floor"
+		}
 	case Scroll:
-		l.Player.Backpack.Scrolls = append(l.Player.Backpack.Scrolls, item)
+		if len(l.Player.Backpack.Scrolls) < 9 {
+			l.Player.Backpack.Scrolls = append(l.Player.Backpack.Scrolls, item)
+			l.Cells[y][x].item = nil
+			l.Cells[y][x].iType = "floor"
+		}
 	}
 	l.Cells[y][x].item = nil
 	l.Cells[y][x].enemy = nil
