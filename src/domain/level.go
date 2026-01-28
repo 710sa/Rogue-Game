@@ -5,6 +5,8 @@ type Cell struct {
 	Symbol rune
 	enemy  *Enemy
 	item   any
+	originalSymbol rune
+    originalType   string
 }
 
 type Level struct {
@@ -26,7 +28,6 @@ func InitLevel(levelNum int) *Level {
 		RoomsList: make([]*Room, 0, 9),
 		Cells:     make([][]Cell, 30),
 		Corridors: make([]Corridor, 0, 12),
-		Player:    CreatePlayer(0, 0),
 	}
 
 	for i := 0; i < level.Height; i++ {
