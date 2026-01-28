@@ -68,15 +68,12 @@ func DrawMenu(screen tcell.Screen, gm *domain.Game) int {
 				return selectedIndx
 			}
 			menuNavigation(&selectedIndx, *ev)
-
-			// case *tcell.EventResize:
-			// 	continue
 		}
 	}
 }
 
 func (gv *GameView) drawItemMenu(
-	items []interface{}, // Используем interface{} для любых типов
+	items []interface{},
 	screen tcell.Screen,
 	startX, startY int,
 	title string,
