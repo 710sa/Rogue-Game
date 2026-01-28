@@ -26,6 +26,7 @@ func InitLevel(levelNum int) *Level {
 		RoomsList: make([]*Room, 0, 9),
 		Cells:     make([][]Cell, 30),
 		Corridors: make([]Corridor, 0, 12),
+		Player:    CreatePlayer(0, 0),
 	}
 
 	for i := 0; i < level.Height; i++ {
@@ -36,23 +37,6 @@ func InitLevel(levelNum int) *Level {
 	}
 
 	return level
-}
-
-func (l *Level) canMoveTo(x, y int) int {
-	switch l.Cells[y][x].iType {
-	case "floor":
-		return floor
-	case "wall", "empty":
-		return wall
-	case "enemy":
-		return enemy
-	case "item":
-		return item
-	case "end":
-		return end
-	default:
-		return 0
-	}
 }
 
 func (l *Level) GenerateLevel() {

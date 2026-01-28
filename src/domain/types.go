@@ -14,12 +14,10 @@ type Item struct {
 
 type Weapon struct {
 	Item
-	damage     int
+	Damage     float32
 	durability int
 	symbol     rune
 }
-
-
 
 func createWeapon(level int, itemType, SubType string, pos Position) *Weapon {
 	weapon := &Weapon{
@@ -32,15 +30,15 @@ func createWeapon(level int, itemType, SubType string, pos Position) *Weapon {
 	switch SubType {
 	case weaponKnife:
 		weapon.symbol = symWeaponKnife
-		weapon.damage = 10 * level
+		weapon.Damage = 2 * float32(level)
 		weapon.durability = 10 * level
 	case weaponAxe:
 		weapon.symbol = symWeaponAxe
-		weapon.damage = 10 * level
+		weapon.Damage = 3 * float32(level)
 		weapon.durability = 10 * level
 	case weaponSword:
 		weapon.symbol = symWeaponSword
-		weapon.damage = 10 * level
+		weapon.Damage = 4 * float32(level)
 		weapon.durability = 10 * level
 	}
 	return weapon
@@ -49,10 +47,8 @@ func createWeapon(level int, itemType, SubType string, pos Position) *Weapon {
 type Food struct {
 	Item
 	symbol      rune
-	healthBoost int
+	HealthBoost float32
 }
-
-
 
 func createFood(level int, itemType, SubType string, pos Position) Food {
 	food := Food{
@@ -65,13 +61,13 @@ func createFood(level int, itemType, SubType string, pos Position) Food {
 	switch SubType {
 	case foodMeat:
 		food.symbol = symFoodMeat
-		food.healthBoost = 10 * level
+		food.HealthBoost = 8 * float32(level)
 	case foodApple:
 		food.symbol = symFoodApple
-		food.healthBoost = 10 * level
+		food.HealthBoost = 3 * float32(level)
 	case foodBread:
 		food.symbol = symFoodBread
-		food.healthBoost = 10 * level
+		food.HealthBoost = 5 * float32(level)
 	}
 	return food
 }
@@ -79,16 +75,15 @@ func createFood(level int, itemType, SubType string, pos Position) Food {
 type Potion struct {
 	Item
 	symbol   rune
-	boost    int
+	Boost    float32
 	duration int
 }
 
 type Scroll struct {
 	Item
 	symbol rune
-	boost  int
+	Boost  float32
 }
-
 
 func createPotion(level int, itemType, SubType string, pos Position) Potion {
 	potion := Potion{
@@ -99,17 +94,17 @@ func createPotion(level int, itemType, SubType string, pos Position) Potion {
 		},
 	}
 	switch SubType {
-	case potionHealth:
+	case PotionHealth:
 		potion.symbol = symPotHealth
-		potion.boost = 10 * level
+		potion.Boost = 10 * float32(level)
 		potion.duration = 10 * level
-	case potionAgility:
+	case PotionAgility:
 		potion.symbol = symPotAgility
-		potion.boost = 10 * level
+		potion.Boost = 5 * float32(level)
 		potion.duration = 10 * level
-	case potionStrength:
+	case PotionStrength:
 		potion.symbol = symPotStrength
-		potion.boost = 10 * level
+		potion.Boost = 5 * float32(level)
 		potion.duration = 10 * level
 	}
 	return potion
@@ -124,19 +119,18 @@ func createScroll(level int, itemType, SubType string, pos Position) Scroll {
 		},
 	}
 	switch SubType {
-	case scrollHealth:
+	case ScrollHealth:
 		scroll.symbol = symScrollHealth
-		scroll.boost = 10 * level
-	case scrollAgility:
+		scroll.Boost = 10 * float32(level)
+	case ScrollAgility:
 		scroll.symbol = symScrollAgility
-		scroll.boost = 10 * level
-	case scrollStrength:
+		scroll.Boost = 5 * float32(level)
+	case ScrollStrength:
 		scroll.symbol = symScrollStrength
-		scroll.boost = 10 * level
+		scroll.Boost = 5 * float32(level)
 	}
 	return scroll
 }
-
 
 func createItem(level int, itemType, SubType string, pos Position) any {
 	switch itemType {
@@ -157,8 +151,8 @@ var itemsTypes = []string{itemWeapon, itemFood, itemPotion, itemScroll}
 var itemsSubTypes = map[string][]string{
 	itemWeapon: {weaponAxe, weaponKnife, weaponSword},
 	itemFood:   {foodApple, foodBread, foodMeat},
-	itemPotion: {potionHealth, potionAgility, potionStrength},
-	itemScroll: {scrollHealth, scrollAgility, scrollStrength},
+	itemPotion: {PotionHealth, PotionAgility, PotionStrength},
+	itemScroll: {ScrollHealth, ScrollAgility, ScrollStrength},
 }
 
 func CreateRandomItem(level, x, y int) any {

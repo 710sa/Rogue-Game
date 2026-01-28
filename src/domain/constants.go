@@ -28,8 +28,8 @@ const (
 	symWeaponAxe      = '🪓'
 	symWeaponSword    = '🗡'
 	symFoodMeat       = '🥩'
-	symFoodApple      = '🥖'
-	symFoodBread      = '🍎'
+	symFoodApple      = '🍎'
+	symFoodBread      = '🥖'
 )
 
 const (
@@ -46,11 +46,16 @@ const (
 )
 
 const (
-	floor = iota
-	wall
-	enemy
-	item
-	end
+	PLAYER = "PLAYER"
+	ENEMY  = "ENEMY"
+)
+
+const (
+	floorT = iota
+	wallT
+	enemyT
+	itemT
+	endT
 )
 
 const (
@@ -60,11 +65,6 @@ const (
 	PausedState
 	EndLevel
 	EndGame
-)
-
-const (
-	PLAYER = "PLAYER"
-	ENEMY  = "ENEMY"
 )
 
 const (
@@ -87,15 +87,15 @@ const (
 )
 
 const (
-	potionHealth   = "addhealthpotion"
-	potionAgility  = "addagilitypotion"
-	potionStrength = "addstrengthpotion"
+	PotionHealth   = "addhealthpotion"
+	PotionAgility  = "addagilitypotion"
+	PotionStrength = "addstrengthpotion"
 )
 
 const (
-	scrollHealth   = "addhealthscroll"
-	scrollAgility  = "addagilityscroll"
-	scrollStrength = "addstrengthscroll"
+	ScrollHealth   = "addhealthscroll"
+	ScrollAgility  = "addagilityscroll"
+	ScrollStrength = "addstrengthscroll"
 )
 
 var directionData = [8]struct {

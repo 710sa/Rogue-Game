@@ -51,8 +51,8 @@ func (g *Game) MovePlayer(x, y int) {
 	newY := player.pos.Y + y
 
 	switch g.level.canMoveTo(newX, newY) {
-	case floor:
-		g.level.Cells[player.pos.Y][player.pos.X].Symbol = '🟢'
+	case floorT:
+		g.level.Cells[player.pos.Y][player.pos.X].Symbol = symFloor
 		g.level.Cells[player.pos.Y][player.pos.X].iType = "floor"
 		g.level.Cells[player.pos.Y][player.pos.X].enemy = nil
 		g.level.Cells[player.pos.Y][player.pos.X].item = nil
@@ -62,15 +62,40 @@ func (g *Game) MovePlayer(x, y int) {
 
 		g.level.Cells[newY][newX].Symbol = player.symbol
 		g.level.Cells[newY][newX].iType = "player"
-	case wall:
+	case wallT:
 		//TODO: wall
-	case enemy:
+	case enemyT:
 		attack(g.level, g.level.Cells[newY][newX].enemy, PLAYER)
-	case item:
-		takeItem(g.level, x, y)
-	case 4:
+	case itemT:
+		takeItem(g.level, newX, newY)
+		g.level.Cells[player.pos.Y][player.pos.X].Symbol = symFloor
+		g.level.Cells[player.pos.Y][player.pos.X].iType = "floor"
+		g.level.Cells[player.pos.Y][player.pos.X].enemy = nil
+		g.level.Cells[player.pos.Y][player.pos.X].item = nil
+
+		player.pos.X = newX
+		player.pos.Y = newY
+
+		g.level.Cells[newY][newX].Symbol = player.symbol
+	case endT:
 		g.gameState = EndLevel
+	}
+}
+
+func (l *Level) canMoveTo(x, y int) int {
+	switch l.Cells[y][x].iType {
+	case "floor":
+		return floorT
+	case "wall", "empty":
+		return wallT
+	case "enemy":
+		return enemyT
+	case "item", "food", "weapon", "scroll", "potion":
+		return itemT
+	case "end":
+		return endT
 	default:
+		return 0
 	}
 }
 
@@ -92,14 +117,14 @@ func takeItem(l *Level, x, y int) {
 		l.Player.Backpack.Potions = append(l.Player.Backpack.Potions, item)
 	case Food:
 		l.Player.Backpack.Food = append(l.Player.Backpack.Food, item)
-	case Weapon:
-		l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, item)
+	case *Weapon:
+		l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, *item)
 	case Scroll:
 		l.Player.Backpack.Scrolls = append(l.Player.Backpack.Scrolls, item)
 	}
 	l.Cells[y][x].item = nil
 	l.Cells[y][x].enemy = nil
-	l.Cells[y][x].item = "floor"
+	l.Cells[y][x].iType = "floor"
 }
 
 func (g *Game) GoToMenu() {

@@ -42,29 +42,46 @@ func (gv *GameView) renderMap(level domain.Level, screen tcell.Screen) {
 	}
 }
 
-func (gv *GameView) renderHUD(player *domain.Player, lvl int, screen tcell.Screen) {
+func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
 	width, height := screen.Size()
 	style := tcell.StyleDefault
-	drawBorders(screen, 2, height-7, width-2, height-1, style)
+	weapon := ""
+	var damage float32
+	if player.CurrentWeapon != nil {
+		weapon = player.CurrentWeapon.SubType
+		damage = player.CurrentWeapon.Damage
+	}
+	drawBorders(screen, 2, height-10, width-2, height-1, style)
 
 	stats := []string{
-		"HP: " + fmt.Sprintf("%.1f/%.1f", player.CurrentHealth, player.MaxHealth),
+		"HP: " + fmt.Sprintf("%.f/%.f", player.CurrentHealth, player.MaxHealth),
 		"Сила: " + fmt.Sprintf("%d", player.Strength),
 		"Ловкость: " + fmt.Sprintf("%d", player.Agility),
-		"Золото: " + fmt.Sprintf("%.1f", player.Gold),
-		"Уровень: " + fmt.Sprintf("%d", lvl),
+		"Оружие: " + fmt.Sprintf("%s", weapon),
+		"Урон оружия: " + fmt.Sprintf("%.f", damage),
+		"Золото: " + fmt.Sprintf("%.f", player.Gold),
 	}
 
 	for i, stat := range stats {
-		drawText(screen, 4, height-6+i, stat, tcell.StyleDefault)
+		drawText(screen, 4, height-7+i, stat, tcell.StyleDefault)
 	}
 }
 
-func (gv *GameView) ShowItems(l domain.Level, screen tcell.Screen) {
-	_, height := screen.Size()
-	str := ""
-	for i, el := range l.Player.Backpack.Food {
-		str += fmt.Sprintf(str, i, el.SubType)
+func (gv *GameView) DrawHints(screen tcell.Screen, l domain.Level) {
+	text := fmt.Sprintf("Оружие('H'):  %d  Еда('K'):  %d  Свитки('E'):  %d  Зелье('J'):  %d",
+		len(l.Player.Backpack.Weapons),
+		len(l.Player.Backpack.Food),
+		len(l.Player.Backpack.Scrolls),
+		len(l.Player.Backpack.Potions))
+
+	x1 := 3
+	y := 1
+
+	for i, ch := range text {
+		screen.SetContent(x1+i, y, ch, nil, tcell.StyleDefault.Foreground(tcell.ColorWhite).Background(tcell.ColorBlack))
 	}
-	drawText(screen, 30, height-6+1, str, tcell.StyleDefault)
+}
+
+func (gv *GameView) UpdateScreen(screen tcell.Screen) {
+	screen.Show()
 }

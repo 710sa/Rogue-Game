@@ -53,11 +53,11 @@ func (l *Level) generateItems() {
 				continue
 			}
 
-			item := CreateRandomItem(l.Num, itemX, itemY)
-			l.Cells[itemY][itemX].item = item
+			newItem := CreateRandomItem(l.Num, itemX, itemY)
+			l.Cells[itemY][itemX].item = newItem
 			l.Cells[itemY][itemX].iType = "item"
-			l.addItemToMap(item)
-			l.Items = append(l.Items, item)
+			l.addItemToMap(newItem)
+			l.Items = append(l.Items, newItem)
 			added++
 		}
 	}

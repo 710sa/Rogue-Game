@@ -71,10 +71,10 @@ func calculateDamage(player *Player, enemy *Enemy, whoAttack string) float32 {
 		if enemy.enemyType == Vampire && enemy.firstHit {
 			enemy.firstHit = false
 		} else {
-			if player.currentWeapon == nil {
+			if player.CurrentWeapon == nil {
 				damage += float32(30+player.Strength-50) * 0.3
 			} else {
-				damage += float32(player.currentWeapon.damage) * float32(player.Strength+65) / 100
+				damage += float32(player.CurrentWeapon.Damage) * float32(player.Strength+65) / 100
 			}
 		}
 

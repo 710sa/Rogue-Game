@@ -60,6 +60,14 @@ func (gc *GameController) handleInput() {
 
 	switch ev := ev.(type) {
 	case *tcell.EventKey:
+		if gc.view.ShowInventory {
+			handled := gc.view.HandleMenuInput(ev, gc.game.GetPlayer())
+			if handled {
+				gc.render()
+				return
+			}
+
+		}
 		switch ev.Key() {
 		case tcell.KeyEsc:
 			gc.game.GoToMenu()
@@ -67,21 +75,44 @@ func (gc *GameController) handleInput() {
 			switch ev.Rune() {
 			case 'w', 'W': //(x, y)
 				gc.game.MovePlayer(0, -1)
+				gc.game.MoveEnemy()
 			case 'a', 'A':
 				gc.game.MovePlayer(-1, 0)
+				gc.game.MoveEnemy()
 			case 's', 'S':
 				gc.game.MovePlayer(0, 1)
+				gc.game.MoveEnemy()
 			case 'd', 'D':
 				gc.game.MovePlayer(1, 0)
+				gc.game.MoveEnemy()
 			case 'h', 'H':
-				gc.view.ShowItems(gc.game.GetCurrentLevel(), gc.screen)
+				if gc.view.CurrentMenu != "weapon" {
+					gc.view.ShowWeaponMenu(gc.screen, gc.game.GetPlayer())
+				} else {
+					gc.view.ShowInventory = false
+					gc.view.CurrentMenu = ""
+				}
 			case 'j', 'J':
-				//TODO potion usage
+				if gc.view.CurrentMenu != "potion" {
+					gc.view.ShowPotionMenu(gc.screen, gc.game.GetPlayer())
+				} else {
+					gc.view.ShowInventory = false
+					gc.view.CurrentMenu = ""
+				}
 			case 'k', 'K':
-				//TODO food usage
+				if gc.view.CurrentMenu != "food" {
+					gc.view.ShowFoodMenu(gc.screen, gc.game.GetPlayer())
+				} else {
+					gc.view.ShowInventory = false
+					gc.view.CurrentMenu = ""
+				}
 			case 'e', 'E':
-				//TODO scroll usage
-
+				if gc.view.CurrentMenu != "scroll" {
+					gc.view.ShowScrollMenu(gc.screen, gc.game.GetPlayer())
+				} else {
+					gc.view.ShowInventory = false
+					gc.view.CurrentMenu = ""
+				}
 			}
 		}
 	}
