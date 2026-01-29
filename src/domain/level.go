@@ -18,6 +18,7 @@ type Level struct {
 	Cells              [][]Cell
 	Items              []any
 	Corridors          []Corridor
+	Messages           []string
 }
 
 func InitLevel(levelNum int) *Level {

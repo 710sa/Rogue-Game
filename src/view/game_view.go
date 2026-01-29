@@ -34,7 +34,7 @@ func (gv *GameView) RenderLevel(level domain.Level, screen tcell.Screen) {
 	screen.Clear()
 
 	gv.renderMap(level, screen)
-	gv.renderHUD(level.Player, screen)
+	gv.renderHUD(level, screen)
 	gv.DrawHints(screen, level)
 	gv.DrawMenu(screen, level.Player)
 

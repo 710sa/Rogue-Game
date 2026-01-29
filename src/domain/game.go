@@ -1,6 +1,8 @@
 // src/domain/game.go
 package domain
 
+import "fmt"
+
 type Game struct {
 	level     *Level
 	player    *Player
@@ -198,6 +200,10 @@ func takeItem(l *Level, x, y int) bool {
 	case Potion:
 		if len(l.Player.Backpack.Potions) < 9 {
 			l.Player.Backpack.Potions = append(l.Player.Backpack.Potions, item)
+
+			mes := fmt.Sprintf("Вы подобрали %c.", item.symbol)
+			AddMessage(l, mes)
+
 			l.Cells[y][x].item = nil
 			l.Cells[y][x].iType = "floor"
 			itTaked = true
@@ -205,18 +211,30 @@ func takeItem(l *Level, x, y int) bool {
 	case Food:
 		if len(l.Player.Backpack.Food) < 9 {
 			l.Player.Backpack.Food = append(l.Player.Backpack.Food, item)
+
+			mes := fmt.Sprintf("Вы подобрали %c.", item.symbol)
+			AddMessage(l, mes)
+
 			l.Cells[y][x].item = nil
 			l.Cells[y][x].iType = "floor"
 			itTaked = true
 		}
 	case *Weapon:
 		if l.Player.CurrentWeapon == nil && l.Player.SheathWeapon == nil {
+
+			mes := fmt.Sprintf("Вы подобрали %c.", item.symbol)
+			AddMessage(l, mes)
+
 			l.Player.SheathWeapon = item
 			l.Cells[y][x].item = nil
 			l.Cells[y][x].iType = "floor"
 			itTaked = true
 		} else if len(l.Player.Backpack.Weapons) < 9 {
 			l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, *item)
+
+			mes := fmt.Sprintf("Вы подобрали %c.", item.symbol)
+			AddMessage(l, mes)
+
 			l.Cells[y][x].item = nil
 			l.Cells[y][x].iType = "floor"
 			itTaked = true
@@ -224,6 +242,10 @@ func takeItem(l *Level, x, y int) bool {
 	case Scroll:
 		if len(l.Player.Backpack.Scrolls) < 9 {
 			l.Player.Backpack.Scrolls = append(l.Player.Backpack.Scrolls, item)
+
+			mes := fmt.Sprintf("Вы подобрали %c.", item.symbol)
+			AddMessage(l, mes)
+
 			l.Cells[y][x].item = nil
 			l.Cells[y][x].iType = "floor"
 			itTaked = true
@@ -246,4 +268,16 @@ func (g *Game) GetCurrentLevel() Level {
 
 func (g *Game) GetPlayer() *Player {
 	return g.level.Player
+}
+
+func AddMessage(l *Level, message string) {
+	if l.Messages == nil {
+		l.Messages = make([]string, 0)
+	}
+
+	if len(l.Messages) >= 11 {
+		l.Messages = l.Messages[1:]
+	}
+
+	l.Messages = append(l.Messages, message)
 }
