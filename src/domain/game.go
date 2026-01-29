@@ -17,9 +17,9 @@ func NewGame() *Game {
 	game.level = InitLevel(game.levelNum)
 	game.level.Player = game.player
 	game.level.GenerateLevel()
-	for i := range 9 {
-		game.player.Backpack.Weapons = append(game.player.Backpack.Weapons, *createWeapon(1, itemWeapon, weaponSword, Position{i, i}))
-	}
+	// for i := range 9 {
+	// 	game.player.Backpack.Weapons = append(game.player.Backpack.Weapons, *createWeapon(1, itemWeapon, weaponSword, Position{i, i}))
+	// }
 	return game
 }
 
@@ -65,19 +65,9 @@ func (g *Game) MovePlayer(x, y int) {
 	case floorT:
 		if currentCell.iType == "player_on_item" {
 			if currentCell.originalType == "weapon" && g.level.Player.CurrentWeapon != nil {
-				weaponFromCell := currentCell.item.(*Weapon)
-				weaponFromPlayer := g.level.Player.CurrentWeapon
-				g.level.Player.CurrentWeapon = weaponFromCell
-				currentCell.Symbol = weaponFromPlayer.symbol
-				currentCell.iType = weaponFromPlayer.itemType
-				currentCell.item = weaponFromPlayer
+				switchWeapon(currentCell, &g.level.Player.CurrentWeapon)
 			} else if currentCell.originalType == "weapon" && g.level.Player.SheathWeapon != nil {
-				weaponFromCell := currentCell.item.(*Weapon)
-				weaponFromPlayer := g.level.Player.SheathWeapon
-				g.level.Player.SheathWeapon = weaponFromCell
-				currentCell.Symbol = weaponFromPlayer.symbol
-				currentCell.iType = weaponFromPlayer.itemType
-				currentCell.item = weaponFromPlayer
+				switchWeapon(currentCell, &g.level.Player.SheathWeapon)
 			} else {
 				currentCell.Symbol = originalSymbol
 				currentCell.iType = originalType
@@ -128,6 +118,15 @@ func (g *Game) MovePlayer(x, y int) {
 	case endT:
 		g.gameState = EndLevel
 	}
+}
+
+func switchWeapon(floor *Cell, playerWeapon **Weapon) {
+	weaponFromCell := floor.item.(*Weapon)
+	weaponFromPlayer := *playerWeapon
+	*playerWeapon = weaponFromCell
+	floor.Symbol = weaponFromPlayer.symbol
+	floor.iType = weaponFromPlayer.itemType
+	floor.item = weaponFromPlayer
 }
 
 func (l *Level) canMoveTo(x, y int) int {
@@ -207,10 +206,18 @@ func (g *Game) GetStatus() int {
 	return g.gameState
 }
 
+func (g *Game) GoToPausedMenu() {
+	g.gameState = PausedState
+}
+
 func (g *Game) GetCurrentLevel() Level {
 	return *g.level
 }
 
 func (g *Game) GetPlayer() *Player {
 	return g.level.Player
+}
+
+func (g* Game) ContinueGame() {
+	g.gameState = PlayingState
 }

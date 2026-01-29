@@ -22,43 +22,21 @@ func DrawMenu(screen tcell.Screen, gm *domain.Game) int {
 		"",
 	}
 
-	pausedMenu := []string{
-		"  PAUSED  ",
-		"",
-		" CONTINUE ",
-		"LOAD  GAME",
-		"SCOREBOARD",
-		"EXIT  GAME",
-		"",
-	}
 	for {
 		screen.Clear()
 		width, height := screen.Size()
 		drawBorders(screen, 2, 2, width-2, height-2, style)
-		if gm.GetStatus() == domain.PausedState {
-			for i, line := range pausedMenu {
-				x := width/2 - len(line)/2
-				y := height/2 - len(menu)/2 + i
+		for i, line := range menu {
+			x := width/2 - len(line)/2
+			y := height/2 - len(menu)/2 + i
 
-				currentStyle := style
-				if i == selectedIndx {
-					currentStyle = tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorRed)
-				}
-				drawText(screen, x, y, line, currentStyle)
+			currentStyle := style
+			if i == selectedIndx {
+				currentStyle = tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorRed)
 			}
-		} else {
-
-			for i, line := range menu {
-				x := width/2 - len(line)/2
-				y := height/2 - len(menu)/2 + i
-
-				currentStyle := style
-				if i == selectedIndx {
-					currentStyle = tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorRed)
-				}
-				drawText(screen, x, y, line, currentStyle)
-			}
+			drawText(screen, x, y, line, currentStyle)
 		}
+	
 
 		screen.Show()
 		event := screen.PollEvent()
