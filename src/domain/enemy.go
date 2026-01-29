@@ -67,11 +67,13 @@ func createEnemy(enemyType string, x, y int) *Enemy {
 	}
 	return enemy
 }
+
 func CreateRandomEnemy(x, y int) *Enemy {
 	enemyTypes := []string{Zombie, Vampire, Ghost, Ogre, SnakeMage}
 	randomType := enemyTypes[rand.Intn(len(enemyTypes))]
 	return createEnemy(randomType, x, y)
 }
+
 func (l *Level) generateEnemies() {
 	for _, room := range l.RoomsList {
 		if room.StartRoom {
