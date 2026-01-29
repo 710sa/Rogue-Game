@@ -5,7 +5,6 @@ import (
 	"sort"
 )
 
-
 func (l *Level) hasRoomAt(y, x int) bool {
 	for _, room := range l.RoomsList {
 		if room.sectorX == x && room.sectorY == y {

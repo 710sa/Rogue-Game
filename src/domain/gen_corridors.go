@@ -42,6 +42,9 @@ func (l *Level) generateSecondaryConnections() {
 		if cur.sectorY == next.sectorY && cur.Connected[RIGHT] == nil {
 			cur.Connected[RIGHT] = next
 			next.Connected[LEFT] = cur
+		} else if cur.sectorY == next.sectorY && cur.Connected[RIGHT] != nil && next.Connected[LEFT] == nil && next.Connected[TOP] == nil {
+			next.Connected[TOP] = l.RoomsList[i-1]
+			l.RoomsList[i-1].Connected[RIGHT] = next
 		} else if cur.sectorY-next.sectorY == -1 && cur.Connected[BOTTOM] == nil {
 			if cur.sectorX < next.sectorX {
 				cur.Connected[BOTTOM] = next
@@ -118,6 +121,10 @@ func (l *Level) generateCorridorsGeometry() {
 			l.generateLeftToRightCorridor(room, room.Connected[RIGHT])
 		}
 
+		if room.Connected[RIGHT] != nil && room.Connected[RIGHT].Connected[TOP] == room {
+			l.generateRightToTopCorridor(room, room.Connected[RIGHT])
+		}
+
 		if room.Connected[BOTTOM] != nil {
 			diffY := room.sectorY - room.Connected[BOTTOM].sectorY
 			diffX := room.sectorX - room.Connected[BOTTOM].sectorX
@@ -183,6 +190,22 @@ func (l *Level) generateRightTurnCorridor(leftRoom, rightRoom *Room) {
 	l.Corridors = append(l.Corridors, corridor)
 }
 
+func (l *Level) generateRightToTopCorridor(leftRoom, rightRoom *Room) {
+	fromDoor := leftRoom.Doors[RIGHT]
+	toDoor := rightRoom.Doors[TOP]
+
+	corridor := Corridor{
+		Type: RIGHT_TO_TOP_CORRIDOR,
+		Points: []Position{
+			fromDoor,
+			{X: toDoor.X, Y: fromDoor.Y},
+			toDoor,
+		},
+	}
+
+	l.Corridors = append(l.Corridors, corridor)
+}
+
 func (l *Level) generateLeftTurnCorridor(leftRoom, rightRoom *Room) {
 	fromDoor := leftRoom.Doors[BOTTOM]
 	toDoor := rightRoom.Doors[RIGHT]
@@ -216,6 +239,9 @@ func (l *Level) addCorridorsToMap() {
 			l.drawVerticalLine(cor.Points[0], cor.Points[1])
 			l.drawHorisontalLine(cor.Points[1], cor.Points[2])
 			l.drawVerticalLine(cor.Points[2], cor.Points[3])
+		case RIGHT_TO_TOP_CORRIDOR:
+			l.drawHorisontalLine(cor.Points[0], cor.Points[1])
+			l.drawVerticalLine(cor.Points[1], cor.Points[2])
 		default:
 			return
 		}
