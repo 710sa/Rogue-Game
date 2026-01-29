@@ -104,7 +104,3 @@ func (gv *GameView) DrawHints(screen tcell.Screen, l domain.Level) {
 		screen.SetContent(x1+i, y, ch, nil, tcell.StyleDefault.Foreground(tcell.ColorWhite).Background(tcell.ColorBlack))
 	}
 }
-
-func (gv *GameView) UpdateScreen(screen tcell.Screen) {
-	screen.Show()
-}

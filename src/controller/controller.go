@@ -14,9 +14,9 @@ type GameController struct {
 	screen tcell.Screen
 }
 
-func NewGameController(screen tcell.Screen) *GameController {
+func NewGameController(screen tcell.Screen, game *domain.Game) *GameController {
 	return &GameController{
-		game:   domain.NewGame(),
+		game:   game,
 		view:   view.NewGameView(),
 		screen: screen,
 	}
@@ -27,6 +27,10 @@ func (gc *GameController) Start() {
 		gc.render()
 
 		gc.handleInput()
+
+		if gc.game.GetStatus() == domain.PausedState {
+			return
+		}
 
 		if gc.game.GetStatus() == domain.MenuState { //подумать потом
 			break
@@ -73,7 +77,7 @@ func (gc *GameController) handleInput() {
 		}
 		switch ev.Key() {
 		case tcell.KeyEsc:
-			gc.game.GoToMenu()
+			gc.game.GoToPausedMenu()
 		case tcell.KeyRune:
 			switch ev.Rune() {
 			case 'w', 'W': //(x, y)

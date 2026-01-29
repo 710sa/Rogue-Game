@@ -24,7 +24,7 @@ func main() {
 
 		switch choice {
 		case 2: // NEW GAME
-			runGame(screen)
+			runGame(screen, gm)
 		case 3: // LOAD GAME
 
 		case 4: // SCOREBOARD
@@ -35,7 +35,7 @@ func main() {
 	}
 }
 
-func runGame(screen tcell.Screen) {
-	gameController := controller.NewGameController(screen)
+func runGame(screen tcell.Screen, gm *domain.Game) {
+	gameController := controller.NewGameController(screen, gm)
 	gameController.Start()
 }
