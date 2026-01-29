@@ -32,7 +32,7 @@ func drawText(scr tcell.Screen, x, y int, text string, style tcell.Style) {
 func (gv *GameView) renderMap(level domain.Level, screen tcell.Screen) {
 	style := tcell.StyleDefault
 	width, height := screen.Size()
-	drawBorders(screen, 2, 2, width-2, height-8, style)
+	drawBorders(screen, 2, 2, width-2, height-10, style)
 	for y := 0; y < len(level.Cells); y++ {
 		i := 0
 		for x := 0; x < len(level.Cells[y]); x++ {
@@ -43,8 +43,7 @@ func (gv *GameView) renderMap(level domain.Level, screen tcell.Screen) {
 }
 
 func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
-	width, height := screen.Size()
-	style := tcell.StyleDefault
+	_, height := screen.Size()
 	weapon := ""
 	sheathWeapon := ""
 	var damage float32 = 0
@@ -60,7 +59,7 @@ func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
 	} else {
 		sheathWeapon = ""
 	}
-	drawBorders(screen, 2, height-10, width-2, height-1, style)
+
 
 	stats := []string{
 		"HP: " + fmt.Sprintf("%.f/%.f", player.CurrentHealth, player.MaxHealth),
@@ -73,7 +72,7 @@ func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
 	}
 
 	for i, stat := range stats {
-		drawText(screen, 4, height-7+i, stat, tcell.StyleDefault)
+		drawText(screen, 4, height-8+i, stat, tcell.StyleDefault)
 	}
 }
 

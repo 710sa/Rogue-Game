@@ -18,8 +18,8 @@ func main() {
 		panic(err)
 	}
 	defer screen.Fini()
-	gm := domain.NewGame()
 	for {
+		gm := domain.NewGame()
 		choice := view.DrawMenu(screen, gm)
 
 		switch choice {

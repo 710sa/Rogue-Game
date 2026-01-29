@@ -151,7 +151,7 @@ func (g *Game) MoveEnemy() {
 		if attackRange(g.level.Player, en) {
 			attack(g.level, en, ENEMY)
 		} else if agressiveRange(g.level.Player, en) {
-			moveToPlayer()
+			moveToPlayer(g.level, en)
 		} else {
 			usualEnemyMove(g.level, en)
 		}
