@@ -17,9 +17,9 @@ func NewGame() *Game {
 	game.level = InitLevel(game.levelNum)
 	game.level.Player = game.player
 	game.level.GenerateLevel()
-	// for i := range 9 {
-	// 	game.player.Backpack.Weapons = append(game.player.Backpack.Weapons, *createWeapon(1, itemWeapon, weaponSword, Position{i, i}))
-	// }
+	for i := range 9 {
+		game.player.Backpack.Potions = append(game.player.Backpack.Potions, createPotion(1, itemPotion, PotionHealth, Position{i, i}))
+	}
 	return game
 }
 
