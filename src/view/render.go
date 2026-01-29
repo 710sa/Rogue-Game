@@ -46,10 +46,19 @@ func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
 	width, height := screen.Size()
 	style := tcell.StyleDefault
 	weapon := ""
-	var damage float32
+	sheathWeapon := ""
+	var damage float32 = 0
 	if player.CurrentWeapon != nil {
 		weapon = player.CurrentWeapon.SubType
 		damage = player.CurrentWeapon.Damage
+	} else {
+		weapon = ""
+		damage = 0
+	}
+	if player.SheathWeapon != nil {
+		sheathWeapon = player.SheathWeapon.SubType
+	} else {
+		sheathWeapon = ""
 	}
 	drawBorders(screen, 2, height-10, width-2, height-1, style)
 
@@ -57,7 +66,8 @@ func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
 		"HP: " + fmt.Sprintf("%.f/%.f", player.CurrentHealth, player.MaxHealth),
 		"Сила: " + fmt.Sprintf("%d", player.Strength),
 		"Ловкость: " + fmt.Sprintf("%d", player.Agility),
-		"Оружие: " + fmt.Sprintf("%s", weapon),
+		"Оружие в ножнах: " + fmt.Sprintf("%s", sheathWeapon),
+		"Оружие в руках: " + fmt.Sprintf("%s", weapon),
 		"Урон оружия: " + fmt.Sprintf("%.f", damage),
 		"Золото: " + fmt.Sprintf("%.f", player.Gold),
 	}
@@ -68,11 +78,15 @@ func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
 }
 
 func (gv *GameView) DrawHints(screen tcell.Screen, l domain.Level) {
-	text := fmt.Sprintf("Оружие('H'):  %d  Еда('K'):  %d  Свитки('E'):  %d  Зелье('J'):  %d",
+	text := fmt.Sprintf("Оружие('H'):  %d  Еда('K'):  %d  Свитки('E'):  %d  Зелье('J'):  %d     HealthBoost: +%d  AgilityBoost: +%d  StrengthBoost: +%d",
 		len(l.Player.Backpack.Weapons),
 		len(l.Player.Backpack.Food),
 		len(l.Player.Backpack.Scrolls),
-		len(l.Player.Backpack.Potions))
+		len(l.Player.Backpack.Potions),
+		l.Player.HealthBoosted,
+		l.Player.AgilityBoosted,
+		l.Player.StrengthBoosted,
+	)
 
 	x1 := 3
 	y := 1

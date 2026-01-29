@@ -2,6 +2,7 @@ package view
 
 import (
 	"src/domain"
+	"time"
 
 	"github.com/gdamore/tcell/v2"
 )
@@ -194,10 +195,15 @@ func (gv *GameView) applyFood(food domain.Food, player *domain.Player) bool {
 }
 
 func (gv *GameView) applyWeapon(weapon domain.Weapon, player *domain.Player) bool {
-	if player.CurrentWeapon != nil {
+	if player.SheathWeapon != nil {
+		player.Backpack.Weapons = append(player.Backpack.Weapons, *player.SheathWeapon)
+		player.SheathWeapon = &weapon
+	} else if player.CurrentWeapon != nil {
 		player.Backpack.Weapons = append(player.Backpack.Weapons, *player.CurrentWeapon)
+		player.CurrentWeapon = &weapon
+	} else {
+		player.SheathWeapon = &weapon
 	}
-	player.CurrentWeapon = &weapon
 	gv.removeWeaponFromBackpack(player, gv.SelectedIndex)
 
 	gv.ShowInventory = false
@@ -208,19 +214,48 @@ func (gv *GameView) applyWeapon(weapon domain.Weapon, player *domain.Player) boo
 func (gv *GameView) applyPotion(potion domain.Potion, player *domain.Player) bool {
 	switch potion.SubType {
 	case domain.PotionHealth:
-		if player.CurrentHealth != player.MaxHealth {
+		if player.HealthBoosted == 0 {
 			player.CurrentHealth += potion.Boost
-			if player.CurrentHealth > player.MaxHealth {
-				player.CurrentHealth = player.MaxHealth
-			}
+			player.MaxHealth += potion.Boost
+			gv.removePotionFromBackpack(player, gv.SelectedIndex)
+			gv.ShowInventory = false
+			player.HealthBoosted = int(potion.Boost)
+			go func() {
+				time.Sleep(time.Duration(potion.Duration) * time.Second)
+				player.MaxHealth -= potion.Boost
+				if player.CurrentHealth-potion.Boost < 1 {
+					player.CurrentHealth = 1
+				} else {
+					player.CurrentHealth -= potion.Boost
+				}
+				player.HealthBoosted = 0
+			}()
 		}
 	case domain.PotionAgility:
-		player.Agility += int(potion.Boost)
+		if player.AgilityBoosted == 0 {
+			player.Agility += int(potion.Boost)
+			player.AgilityBoosted = int(potion.Boost)
+			gv.removePotionFromBackpack(player, gv.SelectedIndex)
+			gv.ShowInventory = false
+			go func() {
+				time.Sleep(time.Duration(potion.Duration) * time.Second)
+				player.Agility -= int(potion.Boost)
+				player.AgilityBoosted = 0
+			}()
+		}
 	case domain.PotionStrength:
-		player.Strength += int(potion.Boost)
+		if player.StrengthBoosted == 0 {
+			player.Strength += int(potion.Boost)
+			gv.removePotionFromBackpack(player, gv.SelectedIndex)
+			gv.ShowInventory = false
+			player.StrengthBoosted = int(potion.Boost)
+			go func() {
+				time.Sleep(time.Duration(potion.Duration) * time.Second)
+				player.Strength -= int(potion.Boost)
+				player.StrengthBoosted = 0
+			}()
+		}
 	}
-	gv.removePotionFromBackpack(player, gv.SelectedIndex)
-	gv.ShowInventory = false
 
 	return true
 }

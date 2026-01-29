@@ -18,7 +18,7 @@ func NewGame() *Game {
 	game.level.Player = game.player
 	game.level.GenerateLevel()
 	for i := range 9 {
-		game.player.Backpack.Food = append(game.player.Backpack.Food, createFood(1, itemFood, foodApple, Position{i, i}))
+		game.player.Backpack.Weapons = append(game.player.Backpack.Weapons, *createWeapon(1, itemWeapon, weaponSword, Position{i, i}))
 	}
 	return game
 }
@@ -64,8 +64,24 @@ func (g *Game) MovePlayer(x, y int) {
 	switch g.level.canMoveTo(newX, newY) {
 	case floorT:
 		if currentCell.iType == "player_on_item" {
-			currentCell.Symbol = originalSymbol
-			currentCell.iType = originalType
+			if currentCell.originalType == "weapon" && g.level.Player.CurrentWeapon != nil {
+				weaponFromCell := currentCell.item.(*Weapon)
+				weaponFromPlayer := g.level.Player.CurrentWeapon
+				g.level.Player.CurrentWeapon = weaponFromCell
+				currentCell.Symbol = weaponFromPlayer.symbol
+				currentCell.iType = weaponFromPlayer.itemType
+				currentCell.item = weaponFromPlayer
+			} else if currentCell.originalType == "weapon" && g.level.Player.SheathWeapon != nil {
+				weaponFromCell := currentCell.item.(*Weapon)
+				weaponFromPlayer := g.level.Player.SheathWeapon
+				g.level.Player.SheathWeapon = weaponFromCell
+				currentCell.Symbol = weaponFromPlayer.symbol
+				currentCell.iType = weaponFromPlayer.itemType
+				currentCell.item = weaponFromPlayer
+			} else {
+				currentCell.Symbol = originalSymbol
+				currentCell.iType = originalType
+			}
 		} else {
 			currentCell.Symbol = symFloor
 			currentCell.iType = "floor"
@@ -118,7 +134,6 @@ func (l *Level) canMoveTo(x, y int) int {
 	switch l.Cells[y][x].iType {
 	case "floor", "player_on_item":
 		return floorT
-
 	case "wall", "empty":
 		return wallT
 	case "enemy":
@@ -162,7 +177,12 @@ func takeItem(l *Level, x, y int) bool {
 			itTaked = true
 		}
 	case *Weapon:
-		if len(l.Player.Backpack.Weapons) < 9 {
+		if l.Player.CurrentWeapon == nil && l.Player.SheathWeapon == nil {
+			l.Player.SheathWeapon = item
+			l.Cells[y][x].item = nil
+			l.Cells[y][x].iType = "floor"
+			itTaked = true
+		} else if len(l.Player.Backpack.Weapons) < 9 {
 			l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, *item)
 			l.Cells[y][x].item = nil
 			l.Cells[y][x].iType = "floor"

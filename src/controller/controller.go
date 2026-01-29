@@ -111,6 +111,15 @@ func (gc *GameController) handleInput() {
 					gc.view.ShowInventory = false
 					gc.view.CurrentMenu = ""
 				}
+			case 'c', 'C':
+				player := gc.game.GetPlayer()
+				if player.CurrentWeapon != nil && player.SheathWeapon == nil {
+					player.SheathWeapon = player.CurrentWeapon
+					player.CurrentWeapon = nil
+				} else if player.SheathWeapon != nil && player.CurrentWeapon == nil {
+					player.CurrentWeapon = player.SheathWeapon
+					player.SheathWeapon = nil
+				}
 			}
 		}
 	}
