@@ -76,7 +76,7 @@ type Potion struct {
 	Item
 	symbol   rune
 	Boost    float32
-	duration int
+	Duration int
 }
 
 type Scroll struct {
@@ -96,16 +96,17 @@ func createPotion(level int, itemType, SubType string, pos Position) Potion {
 	switch SubType {
 	case PotionHealth:
 		potion.symbol = symPotHealth
-		potion.Boost = 10 * float32(level)
-		potion.duration = 10 * level
+		potion.Boost = 100 * float32(level)
+		potion.Duration = 10 * level
 	case PotionAgility:
 		potion.symbol = symPotAgility
 		potion.Boost = 5 * float32(level)
-		potion.duration = 10 * level
+		potion.Duration = 10 * level
+
 	case PotionStrength:
 		potion.symbol = symPotStrength
 		potion.Boost = 5 * float32(level)
-		potion.duration = 10 * level
+		potion.Duration = 10 * level
 	}
 	return potion
 }

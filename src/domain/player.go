@@ -1,6 +1,8 @@
 package domain
 
-import "math/rand"
+import (
+	"math/rand"
+)
 
 type Inventory struct {
 	Weapons []Weapon
@@ -10,16 +12,20 @@ type Inventory struct {
 }
 
 type Player struct {
-	pos           Position
-	symbol        rune
-	MaxHealth     float32
-	CurrentHealth float32
-	Strength      int
-	Agility       int
-	Backpack      *Inventory
-	CurrentWeapon *Weapon
-	Gold          float32
-	Sleep         bool
+	pos             Position
+	symbol          rune
+	MaxHealth       float32
+	CurrentHealth   float32
+	Strength        int
+	Agility         int
+	Backpack        *Inventory
+	CurrentWeapon   *Weapon
+	SheathWeapon    *Weapon
+	Gold            float32
+	Sleep           bool
+	HealthBoosted   int
+	AgilityBoosted  int
+	StrengthBoosted int
 }
 
 func CreatePlayer(x, y int) *Player {

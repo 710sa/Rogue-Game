@@ -8,11 +8,9 @@ import (
 )
 
 type GameView struct {
-	ShowInventory  bool
-	CurrentMenu    string
-	SelectedIndex  int
-	MenuItems      []string
-	OnItemSelected func(itemIndex int) bool // Коллбек для применения предмета
+	ShowInventory bool
+	CurrentMenu   string
+	SelectedIndex int
 }
 
 func NewGameView() *GameView {

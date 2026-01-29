@@ -18,7 +18,7 @@ func NewGame() *Game {
 	game.level.Player = game.player
 	game.level.GenerateLevel()
 	for i := range 9 {
-		game.player.Backpack.Food = append(game.player.Backpack.Food, createFood(1, itemFood, foodApple, Position{i, i}))
+		game.player.Backpack.Weapons = append(game.player.Backpack.Weapons, *createWeapon(1, itemWeapon, weaponSword, Position{i, i}))
 	}
 	return game
 }
@@ -53,43 +53,48 @@ func (g *Game) MovePlayer(x, y int) {
 	newX := player.pos.X + x
 	newY := player.pos.Y + y
 
-	// Обрабатываем уход с текущей клетки ТОЛЬКО если движение возможно
 	var originalSymbol rune
 	var originalType string
 	currentCell := &g.level.Cells[player.pos.Y][player.pos.X]
 	if currentCell.iType == "player_on_item" {
-		// Запоминаем что было на клетке
-		originalSymbol = currentCell.originalSymbol
-		originalType = currentCell.originalType
-	}
-
 	switch g.level.canMoveTo(newX, newY) {
 	case floorT:
-		// Обрабатываем старую клетку
 		if currentCell.iType == "player_on_item" {
-			currentCell.Symbol = originalSymbol
-			currentCell.iType = originalType
+			if currentCell.originalType == "weapon" && g.level.Player.CurrentWeapon != nil {
+				weaponFromCell := currentCell.item.(*Weapon)
+				weaponFromPlayer := g.level.Player.CurrentWeapon
+				g.level.Player.CurrentWeapon = weaponFromCell
+				currentCell.Symbol = weaponFromPlayer.symbol
+				currentCell.iType = weaponFromPlayer.itemType
+				currentCell.item = weaponFromPlayer
+			} else if currentCell.originalType == "weapon" && g.level.Player.SheathWeapon != nil {
+				weaponFromCell := currentCell.item.(*Weapon)
+				weaponFromPlayer := g.level.Player.SheathWeapon
+				g.level.Player.SheathWeapon = weaponFromCell
+				currentCell.Symbol = weaponFromPlayer.symbol
+				currentCell.iType = weaponFromPlayer.itemType
+				currentCell.item = weaponFromPlayer
+			} else {
+				currentCell.Symbol = originalSymbol
+				currentCell.iType = originalType
+			}
 		} else {
 			currentCell.Symbol = symFloor
 			currentCell.iType = "floor"
 		}
 
-		// Перемещаемся
 		player.pos.X = newX
 		player.pos.Y = newY
 		g.level.Cells[newY][newX].Symbol = player.symbol
 		g.level.Cells[newY][newX].iType = "player"
 
 	case wallT:
-		// Не двигаемся, ничего не меняем
-		// TODO: wall interaction
+		// TODO:
 
 	case enemyT:
 		attack(g.level, g.level.Cells[newY][newX].enemy, PLAYER)
-		// Атака не двигает игрока, поэтому не меняем позицию
 
 	case itemT:
-		// Обрабатываем старую клетку
 		if currentCell.iType == "player_on_item" {
 			currentCell.Symbol = originalSymbol
 			currentCell.iType = originalType
@@ -106,7 +111,6 @@ func (g *Game) MovePlayer(x, y int) {
 			g.level.Cells[newY][newX].Symbol = player.symbol
 			g.level.Cells[newY][newX].iType = "player"
 		} else {
-			// Встаем на предмет
 			newCell := &g.level.Cells[newY][newX]
 			newCell.originalSymbol = newCell.Symbol
 			newCell.originalType = newCell.iType
@@ -126,7 +130,6 @@ func (l *Level) canMoveTo(x, y int) int {
 	switch l.Cells[y][x].iType {
 	case "floor", "player_on_item":
 		return floorT
-
 	case "wall", "empty":
 		return wallT
 	case "enemy":
@@ -203,7 +206,12 @@ func takeItem(l *Level, x, y int) bool {
 			itTaked = true
 		}
 	case *Weapon:
-		if len(l.Player.Backpack.Weapons) < 9 {
+		if l.Player.CurrentWeapon == nil && l.Player.SheathWeapon == nil {
+			l.Player.SheathWeapon = item
+			l.Cells[y][x].item = nil
+			l.Cells[y][x].iType = "floor"
+			itTaked = true
+		} else if len(l.Player.Backpack.Weapons) < 9 {
 			l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, *item)
 			l.Cells[y][x].item = nil
 			l.Cells[y][x].iType = "floor"
