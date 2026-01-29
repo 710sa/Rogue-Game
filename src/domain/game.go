@@ -188,8 +188,8 @@ func onOrOffInvise(l *Level, en *Enemy) {
 		en.symbol = symGhost
 		l.Cells[en.pos.Y][en.pos.X].Symbol = en.symbol
 	} else {
-		en.symbol = symWall //symFloor
-		l.Cells[en.pos.Y][en.pos.X].Symbol = symWall
+		en.symbol = symWall
+		l.Cells[en.pos.Y][en.pos.X].Symbol = symFloor
 	}
 }
 
