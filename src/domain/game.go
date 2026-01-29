@@ -57,6 +57,10 @@ func (g *Game) MovePlayer(x, y int) {
 	var originalType string
 	currentCell := &g.level.Cells[player.pos.Y][player.pos.X]
 	if currentCell.iType == "player_on_item" {
+		originalSymbol = currentCell.originalSymbol
+		originalType = currentCell.originalType
+	}
+
 	switch g.level.canMoveTo(newX, newY) {
 	case floorT:
 		if currentCell.iType == "player_on_item" {

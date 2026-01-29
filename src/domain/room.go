@@ -9,6 +9,7 @@ type Room struct {
 	Connected        [4]*Room
 	Doors            [4]Position
 	//Visited          bool
+	connect bool
 }
 
 type Corridor struct {
