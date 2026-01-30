@@ -7,6 +7,47 @@ import (
 	"github.com/gdamore/tcell/v2"
 )
 
+func PausedMenu(screen tcell.Screen, gm *domain.Game) int {
+	style := tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorGreen)
+	screen.SetStyle(style)
+
+	selectedIndx := 2
+	menu := []string{
+		"   PAUSED   ",
+		"",
+		"  CONTINUE  ",
+		" SAVE  GAME ",
+		" LOAD  GAME ",
+		"EXIT TO MENU",
+		"",
+	}
+	for {
+		screen.Clear()
+		width, height := screen.Size()
+		drawBorders(screen, 2, 2, width-2, height-2, style)
+		for i, line := range menu {
+			x := width/2 - len(line)/2
+			y := height/2 - len(menu)/2 + i
+
+			currentStyle := style
+			if i == selectedIndx {
+				currentStyle = tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorRed)
+			}
+			drawText(screen, x, y, line, currentStyle)
+		}
+
+		screen.Show()
+		event := screen.PollEvent()
+		switch ev := event.(type) {
+		case *tcell.EventKey:
+			if ev.Key() == tcell.KeyEnter {
+				return selectedIndx
+			}
+			menuNavigation(&selectedIndx, *ev, domain.PauseMenu)
+		}
+	}
+}
+
 func DrawMenu(screen tcell.Screen, gm *domain.Game) int {
 	style := tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorGreen)
 	screen.SetStyle(style)
@@ -36,7 +77,6 @@ func DrawMenu(screen tcell.Screen, gm *domain.Game) int {
 			}
 			drawText(screen, x, y, line, currentStyle)
 		}
-	
 
 		screen.Show()
 		event := screen.PollEvent()
@@ -45,7 +85,7 @@ func DrawMenu(screen tcell.Screen, gm *domain.Game) int {
 			if ev.Key() == tcell.KeyEnter {
 				return selectedIndx
 			}
-			menuNavigation(&selectedIndx, *ev)
+			menuNavigation(&selectedIndx, *ev, domain.MainMenu)
 		}
 	}
 }
@@ -108,7 +148,7 @@ func (gv *GameView) drawItemMenu(
 	}
 }
 
-func menuNavigation(selectedIndx *int, ev tcell.EventKey) {
+func menuNavigation(selectedIndx *int, ev tcell.EventKey, menuType int) {
 	if ev.Key() == tcell.KeyUp || (ev.Key() == tcell.KeyRune && (ev.Rune() == 'w' || ev.Rune() == 'W')) {
 		if *selectedIndx > 2 {
 			*selectedIndx--

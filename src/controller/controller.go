@@ -74,7 +74,7 @@ func (gc *GameController) handleInput() {
 		}
 		switch ev.Key() {
 		case tcell.KeyEsc:
-			gc.game.GoToMenu()
+			gc.game.GoToPausedMenu()
 		case tcell.KeyRune:
 			switch ev.Rune() {
 			case 'w', 'W': //(x, y)

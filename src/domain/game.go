@@ -10,7 +10,7 @@ type Game struct {
 
 func NewGame() *Game {
 	game := &Game{
-		gameState: PlayingState,
+		gameState: MenuState,
 		levelNum:  1,
 	}
 	game.player = CreatePlayer(0, 0)

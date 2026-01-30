@@ -18,24 +18,50 @@ func main() {
 		panic(err)
 	}
 	defer screen.Fini()
+	gm := domain.NewGame()
 	for {
-		gm := domain.NewGame()
-		choice := view.DrawMenu(screen, gm)
+		status := gm.GetStatus()
+		if status == domain.MenuState {
+			choice := view.DrawMenu(screen, gm)
+			switch choice {
+			case 2: // NEW GAME
+				gm = domain.NewGame()
+				gm.ContinueGame()
+				runGame(screen, gm)
+			case 3: // LOAD GAME
+				gm = domain.NewGame()
+				gm.ContinueGame()
+				runGame(screen, gm)
+			case 4: // SCOREBOARD
+				continue
+			case 5: // EXIT
+				return
+			}
 
-		switch choice {
-		case 2: // NEW GAME
+		} else if status == domain.PausedState {
+			pauseChoice := view.PausedMenu(screen, gm)
+			switch pauseChoice {
+			case 2: // CONTINUE
+				runGame(screen, gm)
+			case 3: // SAVE GAME
+				continue
+			case 4: // LOAD GAME
+				gm = domain.NewGame()
+				gm.ContinueGame()
+				runGame(screen, gm)
+			case 5: // EXIT TO MENU
+				gm.GoToMenu()
+			}
+		} else if status == domain.PlayingState {
 			runGame(screen, gm)
-		case 3: // LOAD GAME
-
-		case 4: // SCOREBOARD
-
-		case 5: // EXIT GAME
-			return
 		}
 	}
 }
 
 func runGame(screen tcell.Screen, gm *domain.Game) {
+	if gm.GetStatus() != domain.PlayingState {
+		gm.ContinueGame()
+	}
 	gameController := controller.NewGameController(screen, gm)
 	gameController.Start()
 }
