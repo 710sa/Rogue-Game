@@ -21,7 +21,7 @@ type Enemy struct {
 	Hiding            bool
 }
 
-func createEnemy(enemyType string, x, y int) *Enemy {
+func createEnemy(lvl int, enemyType string, x, y int) *Enemy {
 	enemy := &Enemy{
 		Pos:       Position{X: x, Y: y},
 		EnemyType: enemyType,
@@ -29,42 +29,42 @@ func createEnemy(enemyType string, x, y int) *Enemy {
 	switch enemyType {
 	case Zombie:
 		enemy.Symbol = symZombie
-		enemy.MaxHealth = 50
-		enemy.Health = 50
-		enemy.Agility = 25
-		enemy.Strength = 125
+		enemy.MaxHealth = 75 + float32(lvl*2)
+		enemy.Health = 75 + float32(lvl*2)
+		enemy.Agility = 25 + lvl*2
+		enemy.Strength = 50 + lvl*2
 		enemy.Hostility = 4
 	case Vampire:
 		enemy.Symbol = symVampire
-		enemy.MaxHealth = 50
-		enemy.Health = 50
-		enemy.Agility = 75
-		enemy.Strength = 125
+		enemy.MaxHealth = 75 + float32(lvl*2)
+		enemy.Health = 75 + float32(lvl*2)
+		enemy.Agility = 75 + lvl*2
+		enemy.Strength = 50 + lvl*2
 		enemy.Hostility = 6
 		enemy.FirstHit = true
 	case Ghost:
 		enemy.Symbol = symGhost
-		enemy.MaxHealth = 75
-		enemy.Health = 75
-		enemy.Agility = 75
-		enemy.Strength = 25
+		enemy.MaxHealth = 25 + float32(lvl*2)
+		enemy.Health = 25 + float32(lvl*2)
+		enemy.Agility = 75 + lvl*2
+		enemy.Strength = 25 + lvl*2
 		enemy.Hostility = 2
 		enemy.InvisibilityTimer = 3
 		enemy.IsVisible = true
 	case Ogre:
 		enemy.Symbol = symOgre
-		enemy.MaxHealth = 150
-		enemy.Health = 150
-		enemy.Agility = 25
-		enemy.Strength = 100
+		enemy.MaxHealth = 150 + float32(lvl*2)
+		enemy.Health = 150 + float32(lvl*2)
+		enemy.Agility = 25 + lvl*2
+		enemy.Strength = 100 + lvl*2
 		enemy.Hostility = 4
 		enemy.AttackCoolDown = false
 	case SnakeMage:
 		enemy.Symbol = symSnake
-		enemy.MaxHealth = 100
-		enemy.Health = 100
-		enemy.Agility = 100
-		enemy.Strength = 30
+		enemy.MaxHealth = 50 + float32(lvl*2)
+		enemy.Health = 50 + float32(lvl*2)
+		enemy.Agility = 100 + lvl*2
+		enemy.Strength = 50 + lvl*2
 		enemy.Hostility = 6
 		enemy.LastMove = -1
 	case Mimic:
@@ -75,20 +75,20 @@ func createEnemy(enemyType string, x, y int) *Enemy {
 			symFoodMeat, symFoodApple, symFoodBread,
 		}
 		enemy.Symbol = symbols[rand.Intn(len(symbols))]
-		enemy.MaxHealth = 75
-		enemy.Health = 75
-		enemy.Agility = 75
-		enemy.Strength = 25
+		enemy.MaxHealth = 75 + float32(lvl*2)
+		enemy.Health = 75 + float32(lvl*2)
+		enemy.Agility = 75 + lvl*2
+		enemy.Strength = 25 + lvl*2
 		enemy.Hostility = 2
 		enemy.Hiding = true
 	}
 	return enemy
 }
 
-func CreateRandomEnemy(x, y int) *Enemy {
+func CreateRandomEnemy(lvl, x, y int) *Enemy {
 	enemyTypes := []string{Zombie, Vampire, Ghost, Ogre, SnakeMage, Mimic}
 	randomType := enemyTypes[rand.Intn(len(enemyTypes))]
-	return createEnemy(randomType, x, y)
+	return createEnemy(lvl, randomType, x, y)
 }
 
 func (l *Level) generateEnemies() {
@@ -108,7 +108,7 @@ func (l *Level) generateEnemies() {
 			if l.Cells[enemyY][enemyX].IType != "floor" {
 				continue
 			}
-			enemie := CreateRandomEnemy(enemyX, enemyY)
+			enemie := CreateRandomEnemy(l.Num, enemyX, enemyY)
 			l.Cells[enemie.Pos.Y][enemie.Pos.X].Enemy = enemie
 			l.Cells[enemie.Pos.Y][enemie.Pos.X].Symbol = enemie.Symbol
 			l.Cells[enemie.Pos.Y][enemie.Pos.X].IType = "enemy"
