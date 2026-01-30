@@ -15,10 +15,12 @@ type Level struct {
 	RoomsList          []*Room
 	Enemies            []*Enemy
 	Player             *Player
+	RenderMap          [][]rune
 	Cells              [][]Cell
 	Items              []any
 	Corridors          []Corridor
 	Messages           []string
+	Cheats             bool
 }
 
 func InitLevel(levelNum int) *Level {
@@ -28,13 +30,17 @@ func InitLevel(levelNum int) *Level {
 		Num:       levelNum,
 		RoomsList: make([]*Room, 0, 9),
 		Cells:     make([][]Cell, 30),
+		RenderMap: make([][]rune, 30),
 		Corridors: make([]Corridor, 0, 12),
+		Cheats:    false,
 	}
 
 	for i := 0; i < level.Height; i++ {
 		level.Cells[i] = make([]Cell, level.Width)
+		level.RenderMap[i] = make([]rune, level.Width)
 		for j := 0; j < level.Width; j++ {
 			level.Cells[i][j].iType = "empty"
+			level.RenderMap[i][j] = ' '
 		}
 	}
 

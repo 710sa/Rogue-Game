@@ -48,6 +48,7 @@ func (l *Level) generatePlayerAndExit() {
 	l.RoomsList[roomPlayerNum].StartRoom = true
 
 	room := l.RoomsList[roomPlayerNum]
+	room.Visited = true
 	playerX := rand.Intn(room.Width) + room.X
 	playerY := rand.Intn(room.Height) + room.Y
 

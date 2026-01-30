@@ -120,6 +120,8 @@ func (g *Game) MovePlayer(x, y int) {
 	case endT:
 		g.gameState = EndLevel
 	}
+
+	updateVisitedRooms(g.level)
 }
 
 func switchWeapon(floor *Cell, playerWeapon **Weapon) {
@@ -188,7 +190,7 @@ func onOrOffInvise(l *Level, en *Enemy) {
 		en.symbol = symGhost
 		l.Cells[en.pos.Y][en.pos.X].Symbol = en.symbol
 	} else {
-		en.symbol = symWall
+		en.symbol = symFloor
 		l.Cells[en.pos.Y][en.pos.X].Symbol = symFloor
 	}
 }
@@ -287,4 +289,8 @@ func AddMessage(l *Level, message string) {
 
 func (g *Game) ContinueGame() {
 	g.gameState = PlayingState
+}
+
+func (g *Game) OnOffCheats() {
+	g.level.Cheats = !(g.level.Cheats)
 }

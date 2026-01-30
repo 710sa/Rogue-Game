@@ -160,7 +160,6 @@ func inRoom(l *Level, enemy *Enemy) bool {
 	return res
 }
 
-// доделать невидимость
 func moveGhost(l *Level, enemy *Enemy) {
 	maxAttempts := 100
 	move := false

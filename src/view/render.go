@@ -33,10 +33,14 @@ func (gv *GameView) renderMap(level domain.Level, screen tcell.Screen) {
 	style := tcell.StyleDefault
 	width, height := screen.Size()
 	drawBorders(screen, 2, 2, width-2, height-15, style)
-	for y := 0; y < len(level.Cells); y++ {
+	for y := 0; y < len(level.RenderMap); y++ {
 		i := 0
-		for x := 0; x < len(level.Cells[y]); x++ {
-			screen.SetContent(x+i+3, y+3, level.Cells[y][x].Symbol, nil, style)
+		for x := 0; x < len(level.RenderMap[y]); x++ {
+			if level.Cheats {
+				screen.SetContent(x+i+3, y+3, level.Cells[y][x].Symbol, nil, style)
+			} else {
+				screen.SetContent(x+i+3, y+3, level.RenderMap[y][x], nil, style)
+			}
 			i += 2
 		}
 	}

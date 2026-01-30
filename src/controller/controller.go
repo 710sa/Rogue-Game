@@ -55,6 +55,7 @@ func (gc *GameController) Start() {
 }
 
 func (gc *GameController) render() {
+	gc.game.CreateRenderMap()
 	level := gc.game.GetCurrentLevel()
 	gc.view.RenderLevel(level, gc.screen)
 }
@@ -129,6 +130,8 @@ func (gc *GameController) handleInput() {
 					player.CurrentWeapon = player.SheathWeapon
 					player.SheathWeapon = nil
 				}
+			case 'm', 'M':
+				gc.game.OnOffCheats()
 			}
 		}
 	}
