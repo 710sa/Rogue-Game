@@ -24,81 +24,8 @@ func agressiveRange(player *Player, enemy *Enemy) bool {
 	return dist <= enemy.hostility
 }
 
-func moveToPlayer(l *Level, en *Enemy) bool {
-	move := false
-
-	start := Position{
-		X: en.pos.X,
-		Y: en.pos.Y,
-	}
-
-	target := Position{
-		X: l.Player.pos.X,
-		Y: l.Player.pos.Y,
-	}
-
-	height, width := l.Height, l.Width
-
-	q := NewQueue(height * width)
-	q.enqueue(start)
-
-	visit := make([][]bool, height)
-	parentXY := make([][]Position, height)
-
-	for y := 0; y < height; y++ {
-		visit[y] = make([]bool, width)
-		parentXY[y] = make([]Position, width)
-	}
-
-	visit[start.Y][start.X] = true
-	found := false
-
-	for !q.isEmpty() && !found {
-		currentPos := q.dequeue()
-
-		for i := 0; i < 4; i++ {
-			coords := currentPos
-			coords.X += directionData[i].dx
-			coords.Y += directionData[i].dy
-
-			if !visit[coords.Y][coords.X] && (l.Cells[coords.Y][coords.X].iType == "floor" || l.Cells[coords.Y][coords.X].iType == "player") {
-				q.enqueue(coords)
-				visit[coords.Y][coords.X] = true
-				parentXY[coords.Y][coords.X].X = currentPos.X
-				parentXY[coords.Y][coords.X].Y = currentPos.Y
-
-				if coords.Y == target.Y && coords.X == target.X {
-					found = true
-				}
-			}
-		}
-	}
-
-	if visit[target.Y][target.X] {
-		move = true
-		coords := target
-		for !(parentXY[coords.Y][coords.X].X == start.X && parentXY[coords.Y][coords.X].Y == start.Y) {
-			oldX := coords.X
-			oldY := coords.Y
-
-			coords.X = parentXY[oldY][oldX].X
-			coords.Y = parentXY[oldY][oldX].Y
-		}
-
-		l.Cells[start.Y][start.X].enemy = nil
-		l.Cells[start.Y][start.X].Symbol = symFloor
-		l.Cells[start.Y][start.X].iType = "floor"
-
-		en.pos.X = coords.X
-		en.pos.Y = coords.Y
-
-		l.Cells[en.pos.Y][en.pos.X].enemy = en
-		l.Cells[en.pos.Y][en.pos.X].Symbol = en.symbol
-		l.Cells[en.pos.Y][en.pos.X].iType = "enemy"
-
-	}
-
-	return move
+func moveToPlayer() {
+	return
 }
 
 func usualEnemyMove(level *Level, enemy *Enemy) {

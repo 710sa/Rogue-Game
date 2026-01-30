@@ -1,12 +1,12 @@
 package domain
 
 type Cell struct {
-	iType  string
-	Symbol rune
-	enemy  *Enemy
-	item   any
+	iType          string
+	Symbol         rune
+	enemy          *Enemy
+	item           any
 	originalSymbol rune
-    originalType   string
+	originalType   string
 }
 
 type Level struct {

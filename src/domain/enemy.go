@@ -3,6 +3,8 @@ package domain
 import "math/rand"
 
 type Enemy struct {
+	isVisible         bool
+	invisibilityTimer int // Для призраков
 	pos               Position
 	enemyType         string
 	symbol            rune
@@ -14,8 +16,9 @@ type Enemy struct {
 	firstHit          bool // Для вампиров
 	attackCoolDown    bool // Для огра после атаки
 	lastMove          int  //для змеи
-	isVisible         bool
-	invisibilityTimer int // Для призраков
+	//teleport       int  // Для призраков
+	//invisibility   int  // Для призраков
+	//moveTwoCells   int  // Для огра
 }
 
 func createEnemy(enemyType string, x, y int) *Enemy {
@@ -67,11 +70,13 @@ func createEnemy(enemyType string, x, y int) *Enemy {
 	}
 	return enemy
 }
+
 func CreateRandomEnemy(x, y int) *Enemy {
 	enemyTypes := []string{Zombie, Vampire, Ghost, Ogre, SnakeMage}
 	randomType := enemyTypes[rand.Intn(len(enemyTypes))]
 	return createEnemy(randomType, x, y)
 }
+
 func (l *Level) generateEnemies() {
 	for _, room := range l.RoomsList {
 		if room.StartRoom {

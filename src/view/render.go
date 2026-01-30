@@ -60,7 +60,6 @@ func (gv *GameView) renderHUD(player *domain.Player, screen tcell.Screen) {
 		sheathWeapon = ""
 	}
 
-
 	stats := []string{
 		"HP: " + fmt.Sprintf("%.f/%.f", player.CurrentHealth, player.MaxHealth),
 		"Сила: " + fmt.Sprintf("%d", player.Strength),

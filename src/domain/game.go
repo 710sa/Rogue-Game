@@ -151,7 +151,7 @@ func (g *Game) MoveEnemy() {
 		if attackRange(g.level.Player, en) {
 			attack(g.level, en, ENEMY)
 		} else if agressiveRange(g.level.Player, en) {
-			moveToPlayer(g.level, en)
+			moveToPlayer()
 		} else {
 			usualEnemyMove(g.level, en)
 		}
@@ -218,6 +218,6 @@ func (g *Game) GetPlayer() *Player {
 	return g.level.Player
 }
 
-func (g* Game) ContinueGame() {
+func (g *Game) ContinueGame() {
 	g.gameState = PlayingState
 }
