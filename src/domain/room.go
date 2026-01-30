@@ -3,13 +3,13 @@ package domain
 type Room struct {
 	X, Y             int
 	Width, Height    int
-	sectorNum        int
-	sectorX, sectorY int
+	SectorNum        int
+	SectorX, SectorY int
 	StartRoom        bool
 	Connected        [4]*Room
 	Doors            [4]Position
 	//Visited          bool
-	connect bool
+	Connect bool
 }
 
 type Corridor struct {

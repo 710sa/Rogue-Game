@@ -1,12 +1,12 @@
 package domain
 
 type Cell struct {
-	iType          string
+	IType          string
 	Symbol         rune
-	enemy          *Enemy
-	item           any
-	originalSymbol rune
-	originalType   string
+	Enemy          *Enemy
+	Item           any
+	OriginalSymbol rune
+	OriginalType   string
 }
 
 type Level struct {
@@ -34,7 +34,7 @@ func InitLevel(levelNum int) *Level {
 	for i := 0; i < level.Height; i++ {
 		level.Cells[i] = make([]Cell, level.Width)
 		for j := 0; j < level.Width; j++ {
-			level.Cells[i][j].iType = "empty"
+			level.Cells[i][j].IType = "empty"
 		}
 	}
 

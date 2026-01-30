@@ -7,66 +7,66 @@ type Position struct {
 }
 
 type Item struct {
-	pos      Position
-	itemType string
+	Pos      Position
+	ItemType string
 	SubType  string
 }
 
 type Weapon struct {
 	Item
 	Damage     float32
-	durability int
-	symbol     rune
+	Durability int
+	Symbol     rune
 }
 
 func createWeapon(level int, itemType, SubType string, pos Position) *Weapon {
 	weapon := &Weapon{
 		Item: Item{
-			pos:      pos,
-			itemType: itemType,
+			Pos:      pos,
+			ItemType: itemType,
 			SubType:  SubType,
 		},
 	}
 	switch SubType {
 	case weaponKnife:
-		weapon.symbol = symWeaponKnife
+		weapon.Symbol = symWeaponKnife
 		weapon.Damage = 2 * float32(level)
-		weapon.durability = 10 * level
+		weapon.Durability = 10 * level
 	case weaponAxe:
-		weapon.symbol = symWeaponAxe
+		weapon.Symbol = symWeaponAxe
 		weapon.Damage = 3 * float32(level)
-		weapon.durability = 10 * level
+		weapon.Durability = 10 * level
 	case weaponSword:
-		weapon.symbol = symWeaponSword
+		weapon.Symbol = symWeaponSword
 		weapon.Damage = 4 * float32(level)
-		weapon.durability = 10 * level
+		weapon.Durability = 10 * level
 	}
 	return weapon
 }
 
 type Food struct {
 	Item
-	symbol      rune
+	Symbol      rune
 	HealthBoost float32
 }
 
 func createFood(level int, itemType, SubType string, pos Position) Food {
 	food := Food{
 		Item: Item{
-			itemType: itemType,
+			ItemType: itemType,
 			SubType:  SubType,
-			pos:      pos,
+			Pos:      pos,
 		},
 	}
 	switch SubType {
 	case foodMeat:
-		food.symbol = symFoodMeat
+		food.Symbol = symFoodMeat
 		food.HealthBoost = 8 * float32(level)
 	case foodApple:
-		food.symbol = symFoodApple
+		food.Symbol = symFoodApple
 		food.HealthBoost = 3 * float32(level)
 	case foodBread:
-		food.symbol = symFoodBread
+		food.Symbol = symFoodBread
 		food.HealthBoost = 5 * float32(level)
 	}
 	return food
@@ -74,37 +74,37 @@ func createFood(level int, itemType, SubType string, pos Position) Food {
 
 type Potion struct {
 	Item
-	symbol   rune
+	Symbol   rune
 	Boost    float32
 	Duration int
 }
 
 type Scroll struct {
 	Item
-	symbol rune
+	Symbol rune
 	Boost  float32
 }
 
 func createPotion(level int, itemType, SubType string, pos Position) Potion {
 	potion := Potion{
 		Item: Item{
-			itemType: itemType,
+			ItemType: itemType,
 			SubType:  SubType,
-			pos:      pos,
+			Pos:      pos,
 		},
 	}
 	switch SubType {
 	case PotionHealth:
-		potion.symbol = symPotHealth
+		potion.Symbol = symPotHealth
 		potion.Boost = 100 * float32(level)
 		potion.Duration = 10 * level
 	case PotionAgility:
-		potion.symbol = symPotAgility
+		potion.Symbol = symPotAgility
 		potion.Boost = 5 * float32(level)
 		potion.Duration = 10 * level
 
 	case PotionStrength:
-		potion.symbol = symPotStrength
+		potion.Symbol = symPotStrength
 		potion.Boost = 5 * float32(level)
 		potion.Duration = 10 * level
 	}
@@ -114,20 +114,20 @@ func createPotion(level int, itemType, SubType string, pos Position) Potion {
 func createScroll(level int, itemType, SubType string, pos Position) Scroll {
 	scroll := Scroll{
 		Item: Item{
-			itemType: itemType,
+			ItemType: itemType,
 			SubType:  SubType,
-			pos:      pos,
+			Pos:      pos,
 		},
 	}
 	switch SubType {
 	case ScrollHealth:
-		scroll.symbol = symScrollHealth
+		scroll.Symbol = symScrollHealth
 		scroll.Boost = 10 * float32(level)
 	case ScrollAgility:
-		scroll.symbol = symScrollAgility
+		scroll.Symbol = symScrollAgility
 		scroll.Boost = 5 * float32(level)
 	case ScrollStrength:
-		scroll.symbol = symScrollStrength
+		scroll.Symbol = symScrollStrength
 		scroll.Boost = 5 * float32(level)
 	}
 	return scroll

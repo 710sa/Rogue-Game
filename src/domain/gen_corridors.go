@@ -39,24 +39,24 @@ func (l *Level) generateSecondaryConnections() {
 		cur := l.RoomsList[i]
 		next := l.RoomsList[i+1]
 
-		if cur.sectorY == next.sectorY && cur.Connected[RIGHT] == nil {
+		if cur.SectorY == next.SectorY && cur.Connected[RIGHT] == nil {
 			cur.Connected[RIGHT] = next
 			next.Connected[LEFT] = cur
-		} else if cur.sectorY == next.sectorY && cur.Connected[RIGHT] != nil && next.Connected[LEFT] == nil && next.Connected[TOP] == nil {
+		} else if cur.SectorY == next.SectorY && cur.Connected[RIGHT] != nil && next.Connected[LEFT] == nil && next.Connected[TOP] == nil {
 			next.Connected[TOP] = l.RoomsList[i-1]
 			l.RoomsList[i-1].Connected[RIGHT] = next
-		} else if cur.sectorY-next.sectorY == -1 && cur.Connected[BOTTOM] == nil {
-			if cur.sectorX < next.sectorX {
+		} else if cur.SectorY-next.SectorY == -1 && cur.Connected[BOTTOM] == nil {
+			if cur.SectorX < next.SectorX {
 				cur.Connected[BOTTOM] = next
 				next.Connected[LEFT] = cur
-			} else if cur.sectorX > next.sectorX && next.Connected[RIGHT] != nil {
+			} else if cur.SectorX > next.SectorX && next.Connected[RIGHT] != nil {
 				cur.Connected[BOTTOM] = l.RoomsList[i+2]
 				l.RoomsList[i+2].Connected[RIGHT] = cur
 			} else {
 				cur.Connected[BOTTOM] = next
 				next.Connected[RIGHT] = cur
 			}
-		} else if cur.sectorY-next.sectorY == -2 {
+		} else if cur.SectorY-next.SectorY == -2 {
 			cur.Connected[BOTTOM] = next
 			next.Connected[TOP] = cur
 		}
@@ -72,7 +72,7 @@ func (l *Level) generateDoors() {
 			room.Doors[TOP] = Position{X: doorX, Y: doorY}
 
 			if doorY >= 0 && doorY < l.Height && doorX >= 0 && doorX < l.Width {
-				l.Cells[doorY][doorX].iType = "floor"
+				l.Cells[doorY][doorX].IType = "floor"
 				l.Cells[doorY][doorX].Symbol = symFloor
 			}
 		}
@@ -84,7 +84,7 @@ func (l *Level) generateDoors() {
 			room.Doors[RIGHT] = Position{X: doorX, Y: doorY}
 
 			if doorY >= 0 && doorY < l.Height && doorX >= 0 && doorX < l.Width {
-				l.Cells[doorY][doorX].iType = "floor"
+				l.Cells[doorY][doorX].IType = "floor"
 				l.Cells[doorY][doorX].Symbol = symFloor
 			}
 		}
@@ -96,7 +96,7 @@ func (l *Level) generateDoors() {
 			room.Doors[BOTTOM] = Position{X: doorX, Y: doorY}
 
 			if doorY >= 0 && doorY < l.Height && doorX >= 0 && doorX < l.Width {
-				l.Cells[doorY][doorX].iType = "floor"
+				l.Cells[doorY][doorX].IType = "floor"
 				l.Cells[doorY][doorX].Symbol = symFloor
 			}
 		}
@@ -108,7 +108,7 @@ func (l *Level) generateDoors() {
 			room.Doors[LEFT] = Position{X: doorX, Y: doorY}
 
 			if doorY >= 0 && doorY < l.Height && doorX >= 0 && doorX < l.Width {
-				l.Cells[doorY][doorX].iType = "floor"
+				l.Cells[doorY][doorX].IType = "floor"
 				l.Cells[doorY][doorX].Symbol = symFloor
 			}
 		}
@@ -126,8 +126,8 @@ func (l *Level) generateCorridorsGeometry() {
 		}
 
 		if room.Connected[BOTTOM] != nil {
-			diffY := room.sectorY - room.Connected[BOTTOM].sectorY
-			diffX := room.sectorX - room.Connected[BOTTOM].sectorX
+			diffY := room.SectorY - room.Connected[BOTTOM].SectorY
+			diffX := room.SectorX - room.Connected[BOTTOM].SectorX
 
 			if diffY == -1 && diffX < 0 {
 				l.generateRightTurnCorridor(room, room.Connected[BOTTOM])
@@ -251,13 +251,13 @@ func (l *Level) addCorridorsToMap() {
 func (l *Level) drawHorisontalLine(point1, point2 Position) {
 	for x := min(point1.X, point2.X); x <= max(point1.X, point2.X); x++ {
 		l.Cells[point1.Y][x].Symbol = symFloor
-		l.Cells[point1.Y][x].iType = "floor"
+		l.Cells[point1.Y][x].IType = "floor"
 	}
 }
 
 func (l *Level) drawVerticalLine(point1, point2 Position) {
 	for y := min(point1.Y, point2.Y); y <= max(point1.Y, point2.Y); y++ {
 		l.Cells[y][point1.X].Symbol = symFloor
-		l.Cells[y][point1.X].iType = "floor"
+		l.Cells[y][point1.X].IType = "floor"
 	}
 }

@@ -12,16 +12,16 @@ func abs(number int) int {
 }
 
 func attackRange(player *Player, enemy *Enemy) bool {
-	dx := abs(player.pos.X - enemy.pos.X)
-	dy := abs(player.pos.Y - enemy.pos.Y)
-	return (dx == 1 && dy == 0) || (dx == 0 && dy == 1) || (enemy.enemyType == SnakeMage && dx == 1 && dy == 1)
+	dx := abs(player.Pos.X - enemy.Pos.X)
+	dy := abs(player.Pos.Y - enemy.Pos.Y)
+	return (dx == 1 && dy == 0) || (dx == 0 && dy == 1) || (enemy.EnemyType == SnakeMage && dx == 1 && dy == 1)
 }
 
 func agressiveRange(player *Player, enemy *Enemy) bool {
 	var dist int = 0
-	dist += abs(player.pos.X - enemy.pos.X)
-	dist += abs(player.pos.Y - enemy.pos.Y)
-	return dist <= enemy.hostility
+	dist += abs(player.Pos.X - enemy.Pos.X)
+	dist += abs(player.Pos.Y - enemy.Pos.Y)
+	return dist <= enemy.Hostility
 }
 
 func moveToPlayer() {
@@ -29,7 +29,7 @@ func moveToPlayer() {
 }
 
 func usualEnemyMove(level *Level, enemy *Enemy) {
-	switch enemy.enemyType {
+	switch enemy.EnemyType {
 	case Zombie:
 		moveZoAndVam(level, enemy, 4)
 	case Vampire:
@@ -49,23 +49,23 @@ func moveZoAndVam(l *Level, enemy *Enemy, count int) {
 	for attempt := 0; attempt < maxAttempts && !move; attempt++ {
 		dir := rand.Intn(count)
 
-		newX := enemy.pos.X + directionData[dir].dx
-		newY := enemy.pos.Y + directionData[dir].dy
+		newX := enemy.Pos.X + directionData[dir].dx
+		newY := enemy.Pos.Y + directionData[dir].dy
 
-		if l.Cells[newY][newX].iType != "floor" {
+		if l.Cells[newY][newX].IType != "floor" {
 			continue
 		}
 
-		l.Cells[enemy.pos.Y][enemy.pos.X].enemy = nil
-		l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = symFloor
-		l.Cells[enemy.pos.Y][enemy.pos.X].iType = "floor"
+		l.Cells[enemy.Pos.Y][enemy.Pos.X].Enemy = nil
+		l.Cells[enemy.Pos.Y][enemy.Pos.X].Symbol = symFloor
+		l.Cells[enemy.Pos.Y][enemy.Pos.X].IType = "floor"
 
-		enemy.pos.X = newX
-		enemy.pos.Y = newY
+		enemy.Pos.X = newX
+		enemy.Pos.Y = newY
 
-		l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
-		l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = enemy.symbol
-		l.Cells[enemy.pos.Y][enemy.pos.X].iType = "enemy"
+		l.Cells[enemy.Pos.Y][enemy.Pos.X].Enemy = enemy
+		l.Cells[enemy.Pos.Y][enemy.Pos.X].Symbol = enemy.Symbol
+		l.Cells[enemy.Pos.Y][enemy.Pos.X].IType = "enemy"
 
 		move = true
 	}
@@ -75,12 +75,12 @@ func inRoom(l *Level, enemy *Enemy) bool {
 	sectionWidth := l.Width / 3
 	sectionHeight := l.Height / 3
 
-	room := l.Rooms[enemy.pos.Y/sectionHeight][enemy.pos.X/sectionWidth]
+	room := l.Rooms[enemy.Pos.Y/sectionHeight][enemy.Pos.X/sectionWidth]
 
 	var res bool = false
 
 	if room != nil {
-		if enemy.pos.Y >= room.Y && enemy.pos.X >= room.X && enemy.pos.Y < (room.Y+room.Height) && enemy.pos.X < (room.X+room.Width) {
+		if enemy.Pos.Y >= room.Y && enemy.Pos.X >= room.X && enemy.Pos.Y < (room.Y+room.Height) && enemy.Pos.X < (room.X+room.Width) {
 			res = true
 		}
 	}
@@ -96,27 +96,27 @@ func moveGhost(l *Level, enemy *Enemy) {
 		sectionWidth := l.Width / 3
 		sectionHeight := l.Height / 3
 
-		room := l.Rooms[enemy.pos.Y/sectionHeight][enemy.pos.X/sectionWidth]
+		room := l.Rooms[enemy.Pos.Y/sectionHeight][enemy.Pos.X/sectionWidth]
 
 		for attempt := 0; attempt < maxAttempts && !move; attempt++ {
 
 			newX := rand.Intn(room.Width) + room.X
 			newY := rand.Intn(room.Height) + room.Y
 
-			if l.Cells[newY][newX].iType != "floor" {
+			if l.Cells[newY][newX].IType != "floor" {
 				continue
 			}
 
-			l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
-			l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = symFloor
-			l.Cells[enemy.pos.Y][enemy.pos.X].iType = "floor"
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Enemy = enemy
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Symbol = symFloor
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].IType = "floor"
 
-			enemy.pos.X = newX
-			enemy.pos.Y = newY
+			enemy.Pos.X = newX
+			enemy.Pos.Y = newY
 
-			l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
-			l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = enemy.symbol
-			l.Cells[enemy.pos.Y][enemy.pos.X].iType = "enemy"
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Enemy = enemy
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Symbol = enemy.Symbol
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].IType = "enemy"
 
 			move = true
 		}
@@ -141,23 +141,23 @@ func moveOgre(l *Level, enemy *Enemy, count int) {
 		dir := rand.Intn(count)
 
 		for step := 0; step < cntStep; step++ {
-			newX := enemy.pos.X + directionData[dir].dx
-			newY := enemy.pos.Y + directionData[dir].dy
+			newX := enemy.Pos.X + directionData[dir].dx
+			newY := enemy.Pos.Y + directionData[dir].dy
 
-			if l.Cells[newY][newX].iType != "floor" {
+			if l.Cells[newY][newX].IType != "floor" {
 				continue
 			}
 
-			l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
-			l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = symFloor
-			l.Cells[enemy.pos.Y][enemy.pos.X].iType = "floor"
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Enemy = enemy
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Symbol = symFloor
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].IType = "floor"
 
-			enemy.pos.X = newX
-			enemy.pos.Y = newY
+			enemy.Pos.X = newX
+			enemy.Pos.Y = newY
 
-			l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
-			l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = enemy.symbol
-			l.Cells[enemy.pos.Y][enemy.pos.X].iType = "enemy"
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Enemy = enemy
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Symbol = enemy.Symbol
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].IType = "enemy"
 
 			move = true
 		}
@@ -172,25 +172,25 @@ func moveSnake(l *Level, enemy *Enemy) {
 		for attempt := 0; attempt < maxAttempts && !move; attempt++ {
 			dir := rand.Intn(4) + 4
 
-			newX := enemy.pos.X + directionData[dir].dx
-			newY := enemy.pos.Y + directionData[dir].dy
+			newX := enemy.Pos.X + directionData[dir].dx
+			newY := enemy.Pos.Y + directionData[dir].dy
 
-			if l.Cells[newY][newX].iType != "floor" || enemy.lastMove == dir {
+			if l.Cells[newY][newX].IType != "floor" || enemy.LastMove == dir {
 				continue
 			}
 
-			enemy.lastMove = dir
+			enemy.LastMove = dir
 
-			l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
-			l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = symFloor
-			l.Cells[enemy.pos.Y][enemy.pos.X].iType = "floor"
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Enemy = enemy
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Symbol = symFloor
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].IType = "floor"
 
-			enemy.pos.X = newX
-			enemy.pos.Y = newY
+			enemy.Pos.X = newX
+			enemy.Pos.Y = newY
 
-			l.Cells[enemy.pos.Y][enemy.pos.X].enemy = enemy
-			l.Cells[enemy.pos.Y][enemy.pos.X].Symbol = enemy.symbol
-			l.Cells[enemy.pos.Y][enemy.pos.X].iType = "enemy"
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Enemy = enemy
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].Symbol = enemy.Symbol
+			l.Cells[enemy.Pos.Y][enemy.Pos.X].IType = "enemy"
 
 			move = true
 		}

@@ -44,7 +44,7 @@ func (gc *GameController) Start() {
 			break
 		}
 
-		gc.game.MoveEnemy()
+		//gc.game.MoveEnemy()
 
 		// если перс умер конец игры добавить
 

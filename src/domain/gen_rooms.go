@@ -7,7 +7,7 @@ import (
 
 func (l *Level) hasRoomAt(y, x int) bool {
 	for _, room := range l.RoomsList {
-		if room.sectorX == x && room.sectorY == y {
+		if room.SectorX == x && room.SectorY == y {
 			return true
 		}
 	}
@@ -42,10 +42,10 @@ func (l *Level) generateRooms() {
 						Width:     roomWidth,
 						Height:    roomHeight,
 						StartRoom: false,
-						sectorX:   x,
-						sectorY:   y,
-						sectorNum: y*3 + x,
-						connect:   false,
+						SectorX:   x,
+						SectorY:   y,
+						SectorNum: y*3 + x,
+						Connect:   false,
 					}
 
 					l.Rooms[y][x] = room
@@ -60,28 +60,28 @@ func (l *Level) generateRooms() {
 		}
 	}
 
-	sort.Slice(l.RoomsList, func(i, j int) bool { return l.RoomsList[i].sectorNum < l.RoomsList[j].sectorNum })
+	sort.Slice(l.RoomsList, func(i, j int) bool { return l.RoomsList[i].SectorNum < l.RoomsList[j].SectorNum })
 }
 
 func (l *Level) addRoomToMap(room *Room) {
 	for i := room.Y; i < room.Y+room.Height; i++ {
 		for j := room.X; j < room.X+room.Width; j++ {
 			l.Cells[i][j].Symbol = symFloor
-			l.Cells[i][j].iType = "floor"
+			l.Cells[i][j].IType = "floor"
 		}
 	}
 
 	for i := room.X - 1; i <= room.X+room.Width; i++ {
 		l.Cells[room.Y-1][i].Symbol = symWall
-		l.Cells[room.Y-1][i].iType = "wall"
+		l.Cells[room.Y-1][i].IType = "wall"
 		l.Cells[room.Y+room.Height][i].Symbol = symWall
-		l.Cells[room.Y+room.Height][i].iType = "wall"
+		l.Cells[room.Y+room.Height][i].IType = "wall"
 	}
 
 	for i := room.Y; i <= room.Y+room.Height; i++ {
 		l.Cells[i][room.X-1].Symbol = symWall
-		l.Cells[i][room.X-1].iType = "wall"
+		l.Cells[i][room.X-1].IType = "wall"
 		l.Cells[i][room.X+room.Width].Symbol = symWall
-		l.Cells[i][room.X+room.Width].iType = "wall"
+		l.Cells[i][room.X+room.Width].IType = "wall"
 	}
 }
