@@ -229,7 +229,7 @@ func (gv *GameView) applyPotion(potion domain.Potion, player *domain.Player) boo
 			}
 			player.HealthBoosted = 0
 		}()
-		
+
 	case domain.PotionAgility:
 		player.Agility += int(potion.Boost)
 		player.AgilityBoosted += int(potion.Boost)
@@ -240,7 +240,7 @@ func (gv *GameView) applyPotion(potion domain.Potion, player *domain.Player) boo
 			player.Agility -= int(potion.Boost)
 			player.AgilityBoosted = 0
 		}()
-		
+
 	case domain.PotionStrength:
 		player.Strength += int(potion.Boost)
 		gv.removePotionFromBackpack(player, gv.SelectedIndex)
@@ -251,7 +251,7 @@ func (gv *GameView) applyPotion(potion domain.Potion, player *domain.Player) boo
 			player.Strength -= int(potion.Boost)
 			player.StrengthBoosted = 0
 		}()
-	
+
 	}
 
 	return true

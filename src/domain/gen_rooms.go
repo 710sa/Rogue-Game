@@ -45,6 +45,7 @@ func (l *Level) generateRooms() {
 						sectorX:   x,
 						sectorY:   y,
 						sectorNum: y*3 + x,
+						connect:   false,
 					}
 
 					l.Rooms[y][x] = room

@@ -221,3 +221,15 @@ func (g *Game) GetPlayer() *Player {
 func (g *Game) ContinueGame() {
 	g.gameState = PlayingState
 }
+
+func AddMessage(l *Level, message string) {
+	if l.Messages == nil {
+		l.Messages = make([]string, 0)
+	}
+
+	if len(l.Messages) >= 11 {
+		l.Messages = l.Messages[1:]
+	}
+
+	l.Messages = append(l.Messages, message)
+}

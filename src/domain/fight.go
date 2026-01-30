@@ -1,20 +1,50 @@
 package domain
 
-import "math/rand"
+import (
+	"fmt"
+	"math/rand"
+)
 
 func attack(level *Level, enemy *Enemy, whoAttack string) {
 	switch whoAttack {
 	case PLAYER:
 		if checkHit(level.Player, enemy, PLAYER) {
-			enemy.health -= calculateDamage(level.Player, enemy, PLAYER)
+			damage := calculateDamage(level.Player, enemy, PLAYER)
+			mes := fmt.Sprintf("Вы нанесли врагу %s %.f урона.", enemy.enemyType, damage)
+			AddMessage(level, mes)
+
+			enemy.health -= damage
+		} else {
+			mes := fmt.Sprintf("Вы промахнулись по врагу %s.", enemy.enemyType)
+			AddMessage(level, mes)
 		}
 		if enemy.health <= 0 {
-			level.Player.Gold += calculateLoot(enemy)
+			gold := calculateLoot(enemy)
+			mes := fmt.Sprintf("Вы убили %s и получили %.f золота", enemy.enemyType, gold)
+			AddMessage(level, mes)
+
+			level.Player.Gold += gold
 			deleteEnemyFromMap(level, enemy)
 		}
 	case ENEMY:
 		if checkHit(level.Player, enemy, ENEMY) {
-			level.Player.CurrentHealth -= calculateDamage(level.Player, enemy, ENEMY)
+			damage := calculateDamage(level.Player, enemy, ENEMY)
+
+			if enemy.enemyType == Vampire {
+				mes := fmt.Sprintf("Враг %s нанес вам %.f урона и понизил максимальное здоровье на 10 единиц.", enemy.enemyType, damage)
+				AddMessage(level, mes)
+			} else if enemy.enemyType == SnakeMage && level.Player.Sleep {
+				mes := fmt.Sprintf("Враг %s нанес вам %.f урона и также усыпил вас на 1 ход.", enemy.enemyType, damage)
+				AddMessage(level, mes)
+			} else {
+				mes := fmt.Sprintf("Враг %s нанес вам %.f урона.", enemy.enemyType, damage)
+				AddMessage(level, mes)
+			}
+
+			level.Player.CurrentHealth -= damage
+		} else {
+			mes := fmt.Sprintf("%s промахнулся по вам.", enemy.enemyType)
+			AddMessage(level, mes)
 		}
 	}
 }
