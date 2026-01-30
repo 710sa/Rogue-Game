@@ -113,6 +113,8 @@ func usualEnemyMove(level *Level, enemy *Enemy) {
 		moveOgre(level, enemy, 4)
 	case SnakeMage:
 		moveSnake(level, enemy)
+	case Mimic:
+		moveZoAndVam(level, enemy, 4)
 	}
 }
 

@@ -6,6 +6,7 @@ const (
 	Ghost     = "ghost"
 	Ogre      = "ogre"
 	SnakeMage = "snakemage"
+	Mimic     = "mimic"
 )
 
 const (
@@ -18,6 +19,7 @@ const (
 	symGhost          = '👻'
 	symOgre           = '👹'
 	symSnake          = '🐍'
+	symMimic          = '🦈'
 	symPotHealth      = '🧡'
 	symPotAgility     = '⚡'
 	symPotStrength    = '💪'

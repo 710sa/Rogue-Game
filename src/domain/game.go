@@ -152,6 +152,16 @@ func (l *Level) canMoveTo(x, y int) int {
 
 func (g *Game) MoveEnemy() {
 	for _, en := range g.Level.Enemies {
+		if en.EnemyType == Mimic {
+			if en.Hiding && !attackRange(g.Level.Player, en) {
+				continue
+			} else if en.Hiding && attackRange(g.Level.Player, en) {
+				en.Hiding = false
+				en.Symbol = symMimic
+				g.Level.Cells[en.Pos.Y][en.Pos.X].Symbol = en.Symbol
+			}
+		}
+
 		move := false
 
 		if attackRange(g.Level.Player, en) {

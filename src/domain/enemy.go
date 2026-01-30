@@ -1,6 +1,8 @@
 package domain
 
-import "math/rand"
+import (
+	"math/rand"
+)
 
 type Enemy struct {
 	Pos               Position
@@ -16,6 +18,7 @@ type Enemy struct {
 	LastMove          int  //для змеи
 	IsVisible         bool
 	InvisibilityTimer int // Для призраков
+	Hiding            bool
 }
 
 func createEnemy(enemyType string, x, y int) *Enemy {
@@ -64,12 +67,26 @@ func createEnemy(enemyType string, x, y int) *Enemy {
 		enemy.Strength = 30
 		enemy.Hostility = 6
 		enemy.LastMove = -1
+	case Mimic:
+		symbols := []rune{
+			symPotHealth, symPotAgility, symPotStrength,
+			symScrollHealth, symScrollAgility, symScrollStrength,
+			symWeaponKnife, symWeaponAxe, symWeaponSword,
+			symFoodMeat, symFoodApple, symFoodBread,
+		}
+		enemy.Symbol = symbols[rand.Intn(len(symbols))]
+		enemy.MaxHealth = 75
+		enemy.Health = 75
+		enemy.Agility = 75
+		enemy.Strength = 25
+		enemy.Hostility = 2
+		enemy.Hiding = true
 	}
 	return enemy
 }
 
 func CreateRandomEnemy(x, y int) *Enemy {
-	enemyTypes := []string{Zombie, Vampire, Ghost, Ogre, SnakeMage}
+	enemyTypes := []string{Zombie, Vampire, Ghost, Ogre, SnakeMage, Mimic}
 	randomType := enemyTypes[rand.Intn(len(enemyTypes))]
 	return createEnemy(randomType, x, y)
 }
