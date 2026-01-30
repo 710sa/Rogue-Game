@@ -3,13 +3,13 @@ package domain
 type Room struct {
 	X, Y             int
 	Width, Height    int
-	sectorNum        int
-	sectorX, sectorY int
+	SectorNum        int
+	SectorX, SectorY int
 	StartRoom        bool
 	Connected        [4]*Room
 	Doors            [4]Position
 	Visited          bool
-	connect          bool
+	Connect          bool
 }
 
 type Corridor struct {
@@ -23,10 +23,10 @@ func updateVisitedRooms(l *Level) {
 
 	pl := l.Player
 
-	room := l.Rooms[pl.pos.Y/sectionHeight][pl.pos.X/sectionWidth]
+	room := l.Rooms[pl.Pos.Y/sectionHeight][pl.Pos.X/sectionWidth]
 
 	if room != nil {
-		if pl.pos.Y >= room.Y && pl.pos.X >= room.X && pl.pos.Y < (room.Y+room.Height) && pl.pos.X < (room.X+room.Width) {
+		if pl.Pos.Y >= room.Y && pl.Pos.X >= room.X && pl.Pos.Y < (room.Y+room.Height) && pl.Pos.X < (room.X+room.Width) {
 			room.Visited = true
 		}
 	}

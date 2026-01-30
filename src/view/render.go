@@ -91,7 +91,8 @@ func (gv *GameView) renderHUD(l domain.Level, screen tcell.Screen) {
 }
 
 func (gv *GameView) DrawHints(screen tcell.Screen, l domain.Level) {
-	text := fmt.Sprintf("Оружие('H'):  %d  Еда('K'):  %d  Свитки('E'):  %d  Зелье('J'):  %d     HealthBoost: +%d  AgilityBoost: +%d  StrengthBoost: +%d",
+	style := tcell.StyleDefault.Foreground(tcell.ColorWhite).Background(tcell.ColorBlack)
+	text := fmt.Sprintf("Оружие('H'):  %d  Еда('K'):  %d  Свитки('E'):  %d  Зелье('J'):  %d     HealthBoost: +%d  AgilityBoost: +%d  StrengthBoost: +%d            LEVEL: %d",
 		len(l.Player.Backpack.Weapons),
 		len(l.Player.Backpack.Food),
 		len(l.Player.Backpack.Scrolls),
@@ -99,12 +100,13 @@ func (gv *GameView) DrawHints(screen tcell.Screen, l domain.Level) {
 		l.Player.HealthBoosted,
 		l.Player.AgilityBoosted,
 		l.Player.StrengthBoosted,
+		l.Num,
 	)
 
 	x1 := 3
 	y := 1
 
 	for i, ch := range text {
-		screen.SetContent(x1+i, y, ch, nil, tcell.StyleDefault.Foreground(tcell.ColorWhite).Background(tcell.ColorBlack))
+		screen.SetContent(x1+i, y, ch, nil, style)
 	}
 }

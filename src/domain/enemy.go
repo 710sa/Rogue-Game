@@ -3,67 +3,67 @@ package domain
 import "math/rand"
 
 type Enemy struct {
-	pos               Position
-	enemyType         string
-	symbol            rune
-	health            float32
-	maxHealth         float32
-	agility           int
-	strength          int
-	hostility         int
-	firstHit          bool // Для вампиров
-	attackCoolDown    bool // Для огра после атаки
-	lastMove          int  //для змеи
-	isVisible         bool
-	invisibilityTimer int // Для призраков
+	Pos               Position
+	EnemyType         string
+	Symbol            rune
+	Health            float32
+	MaxHealth         float32
+	Agility           int
+	Strength          int
+	Hostility         int
+	FirstHit          bool // Для вампиров
+	AttackCoolDown    bool // Для огра после атаки
+	LastMove          int  //для змеи
+	IsVisible         bool
+	InvisibilityTimer int // Для призраков
 }
 
 func createEnemy(enemyType string, x, y int) *Enemy {
 	enemy := &Enemy{
-		pos:       Position{X: x, Y: y},
-		enemyType: enemyType,
+		Pos:       Position{X: x, Y: y},
+		EnemyType: enemyType,
 	}
 	switch enemyType {
 	case Zombie:
-		enemy.symbol = symZombie
-		enemy.maxHealth = 50
-		enemy.health = 50
-		enemy.agility = 25
-		enemy.strength = 125
-		enemy.hostility = 4
+		enemy.Symbol = symZombie
+		enemy.MaxHealth = 50
+		enemy.Health = 50
+		enemy.Agility = 25
+		enemy.Strength = 125
+		enemy.Hostility = 4
 	case Vampire:
-		enemy.symbol = symVampire
-		enemy.maxHealth = 50
-		enemy.health = 50
-		enemy.agility = 75
-		enemy.strength = 125
-		enemy.hostility = 6
-		enemy.firstHit = true
+		enemy.Symbol = symVampire
+		enemy.MaxHealth = 50
+		enemy.Health = 50
+		enemy.Agility = 75
+		enemy.Strength = 125
+		enemy.Hostility = 6
+		enemy.FirstHit = true
 	case Ghost:
-		enemy.symbol = symGhost
-		enemy.maxHealth = 75
-		enemy.health = 75
-		enemy.agility = 75
-		enemy.strength = 25
-		enemy.hostility = 2
-		enemy.invisibilityTimer = 3
-		enemy.isVisible = true
+		enemy.Symbol = symGhost
+		enemy.MaxHealth = 75
+		enemy.Health = 75
+		enemy.Agility = 75
+		enemy.Strength = 25
+		enemy.Hostility = 2
+		enemy.InvisibilityTimer = 3
+		enemy.IsVisible = true
 	case Ogre:
-		enemy.symbol = symOgre
-		enemy.maxHealth = 150
-		enemy.health = 150
-		enemy.agility = 25
-		enemy.strength = 100
-		enemy.hostility = 4
-		enemy.attackCoolDown = false
+		enemy.Symbol = symOgre
+		enemy.MaxHealth = 150
+		enemy.Health = 150
+		enemy.Agility = 25
+		enemy.Strength = 100
+		enemy.Hostility = 4
+		enemy.AttackCoolDown = false
 	case SnakeMage:
-		enemy.symbol = symSnake
-		enemy.maxHealth = 100
-		enemy.health = 100
-		enemy.agility = 100
-		enemy.strength = 30
-		enemy.hostility = 6
-		enemy.lastMove = -1
+		enemy.Symbol = symSnake
+		enemy.MaxHealth = 100
+		enemy.Health = 100
+		enemy.Agility = 100
+		enemy.Strength = 30
+		enemy.Hostility = 6
+		enemy.LastMove = -1
 	}
 	return enemy
 }
@@ -88,13 +88,13 @@ func (l *Level) generateEnemies() {
 		for attempt := 0; attempt < maxAttempts && added < countEnemies; attempt++ {
 			enemyX := rand.Intn(room.Width) + room.X
 			enemyY := rand.Intn(room.Height) + room.Y
-			if l.Cells[enemyY][enemyX].iType != "floor" {
+			if l.Cells[enemyY][enemyX].IType != "floor" {
 				continue
 			}
 			enemie := CreateRandomEnemy(enemyX, enemyY)
-			l.Cells[enemie.pos.Y][enemie.pos.X].enemy = enemie
-			l.Cells[enemie.pos.Y][enemie.pos.X].Symbol = enemie.symbol
-			l.Cells[enemie.pos.Y][enemie.pos.X].iType = "enemy"
+			l.Cells[enemie.Pos.Y][enemie.Pos.X].Enemy = enemie
+			l.Cells[enemie.Pos.Y][enemie.Pos.X].Symbol = enemie.Symbol
+			l.Cells[enemie.Pos.Y][enemie.Pos.X].IType = "enemy"
 			l.Enemies = append(l.Enemies, enemie)
 			added++
 		}

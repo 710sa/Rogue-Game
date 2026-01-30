@@ -9,27 +9,27 @@ func (l *Level) addItemToMap(item any) {
 
 	switch i := item.(type) {
 	case *Weapon:
-		pos = i.pos
-		sym = i.symbol
-		itemtype = i.itemType
+		pos = i.Pos
+		sym = i.Symbol
+		itemtype = i.ItemType
 	case Food:
-		pos = i.pos
-		sym = i.symbol
-		itemtype = i.itemType
+		pos = i.Pos
+		sym = i.Symbol
+		itemtype = i.ItemType
 	case Potion:
-		pos = i.pos
-		sym = i.symbol
-		itemtype = i.itemType
+		pos = i.Pos
+		sym = i.Symbol
+		itemtype = i.ItemType
 	case Scroll:
-		pos = i.pos
-		sym = i.symbol
-		itemtype = i.itemType
+		pos = i.Pos
+		sym = i.Symbol
+		itemtype = i.ItemType
 	default:
 		return
 	}
 
 	l.Cells[pos.Y][pos.X].Symbol = sym
-	l.Cells[pos.Y][pos.X].iType = itemtype
+	l.Cells[pos.Y][pos.X].IType = itemtype
 }
 
 func (l *Level) generateItems() {
@@ -54,8 +54,8 @@ func (l *Level) generateItems() {
 			}
 
 			newItem := CreateRandomItem(l.Num, itemX, itemY)
-			l.Cells[itemY][itemX].item = newItem
-			l.Cells[itemY][itemX].iType = "item"
+			l.Cells[itemY][itemX].Item = newItem
+			l.Cells[itemY][itemX].IType = "item"
 			l.addItemToMap(newItem)
 			l.Items = append(l.Items, newItem)
 			added++

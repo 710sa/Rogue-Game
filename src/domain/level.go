@@ -1,12 +1,12 @@
 package domain
 
 type Cell struct {
-	iType          string
+	IType          string
 	Symbol         rune
-	enemy          *Enemy
-	item           any
-	originalSymbol rune
-	originalType   string
+	Enemy          *Enemy
+	Item           any
+	OriginalSymbol rune
+	OriginalType   string
 }
 
 type Level struct {
@@ -39,7 +39,7 @@ func InitLevel(levelNum int) *Level {
 		level.Cells[i] = make([]Cell, level.Width)
 		level.RenderMap[i] = make([]rune, level.Width)
 		for j := 0; j < level.Width; j++ {
-			level.Cells[i][j].iType = "empty"
+			level.Cells[i][j].IType = "empty"
 			level.RenderMap[i][j] = ' '
 		}
 	}
@@ -65,10 +65,10 @@ func (l *Level) allConnect() bool {
 	connect := true
 
 	start := Position{
-		X: l.RoomsList[0].sectorX,
-		Y: l.RoomsList[0].sectorY,
+		X: l.RoomsList[0].SectorX,
+		Y: l.RoomsList[0].SectorY,
 	}
-	l.RoomsList[0].connect = true
+	l.RoomsList[0].Connect = true
 
 	q := NewQueue(9)
 	q.enqueue(start)
@@ -84,21 +84,21 @@ func (l *Level) allConnect() bool {
 				continue
 			}
 
-			if !nextRoom.connect {
+			if !nextRoom.Connect {
 				nextRoomPos := Position{
-					X: nextRoom.sectorX,
-					Y: nextRoom.sectorY,
+					X: nextRoom.SectorX,
+					Y: nextRoom.SectorY,
 				}
 
 				q.enqueue(nextRoomPos)
 
-				nextRoom.connect = true
+				nextRoom.Connect = true
 			}
 		}
 	}
 
 	for _, room := range l.RoomsList {
-		if !room.connect {
+		if !room.Connect {
 			connect = false
 			break
 		}

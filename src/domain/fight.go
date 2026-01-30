@@ -10,17 +10,17 @@ func attack(level *Level, enemy *Enemy, whoAttack string) {
 	case PLAYER:
 		if checkHit(level.Player, enemy, PLAYER) {
 			damage := calculateDamage(level.Player, enemy, PLAYER)
-			mes := fmt.Sprintf("Вы нанесли врагу %s %.f урона.", enemy.enemyType, damage)
+			mes := fmt.Sprintf("Вы нанесли врагу %s %.f урона.", enemy.EnemyType, damage)
 			AddMessage(level, mes)
 
-			enemy.health -= damage
+			enemy.Health -= damage
 		} else {
-			mes := fmt.Sprintf("Вы промахнулись по врагу %s.", enemy.enemyType)
+			mes := fmt.Sprintf("Вы промахнулись по врагу %s.", enemy.EnemyType)
 			AddMessage(level, mes)
 		}
-		if enemy.health <= 0 {
+		if enemy.Health <= 0 {
 			gold := calculateLoot(enemy)
-			mes := fmt.Sprintf("Вы убили %s и получили %.f золота", enemy.enemyType, gold)
+			mes := fmt.Sprintf("Вы убили %s и получили %.f золота", enemy.EnemyType, gold)
 			AddMessage(level, mes)
 
 			level.Player.Gold += gold
@@ -30,20 +30,20 @@ func attack(level *Level, enemy *Enemy, whoAttack string) {
 		if checkHit(level.Player, enemy, ENEMY) {
 			damage := calculateDamage(level.Player, enemy, ENEMY)
 
-			if enemy.enemyType == Vampire {
-				mes := fmt.Sprintf("Враг %s нанес вам %.f урона и понизил максимальное здоровье на 10 единиц.", enemy.enemyType, damage)
+			if enemy.EnemyType == Vampire {
+				mes := fmt.Sprintf("Враг %s нанес вам %.f урона и понизил максимальное здоровье на 10 единиц.", enemy.EnemyType, damage)
 				AddMessage(level, mes)
-			} else if enemy.enemyType == SnakeMage && level.Player.Sleep {
-				mes := fmt.Sprintf("Враг %s нанес вам %.f урона и также усыпил вас на 1 ход.", enemy.enemyType, damage)
+			} else if enemy.EnemyType == SnakeMage && level.Player.Sleep {
+				mes := fmt.Sprintf("Враг %s нанес вам %.f урона и также усыпил вас на 1 ход.", enemy.EnemyType, damage)
 				AddMessage(level, mes)
 			} else {
-				mes := fmt.Sprintf("Враг %s нанес вам %.f урона.", enemy.enemyType, damage)
+				mes := fmt.Sprintf("Враг %s нанес вам %.f урона.", enemy.EnemyType, damage)
 				AddMessage(level, mes)
 			}
 
 			level.Player.CurrentHealth -= damage
 		} else {
-			mes := fmt.Sprintf("%s промахнулся по вам.", enemy.enemyType)
+			mes := fmt.Sprintf("%s промахнулся по вам.", enemy.EnemyType)
 			AddMessage(level, mes)
 		}
 	}
@@ -51,7 +51,7 @@ func attack(level *Level, enemy *Enemy, whoAttack string) {
 
 func removeFromSlice(slice []*Enemy, enemy *Enemy) []*Enemy {
 	for i, v := range slice {
-		if v.pos.X == enemy.pos.X && v.pos.Y == enemy.pos.Y {
+		if v.Pos.X == enemy.Pos.X && v.Pos.Y == enemy.Pos.Y {
 			slice[i] = slice[len(slice)-1]
 			return slice[:len(slice)-1]
 		}
@@ -60,16 +60,16 @@ func removeFromSlice(slice []*Enemy, enemy *Enemy) []*Enemy {
 }
 
 func deleteEnemyFromMap(level *Level, enemy *Enemy) { //удалить из сайла
-	level.Cells[enemy.pos.Y][enemy.pos.X].item = nil
-	level.Cells[enemy.pos.Y][enemy.pos.X].enemy = nil
-	level.Cells[enemy.pos.Y][enemy.pos.X].iType = "floor"
-	level.Cells[enemy.pos.Y][enemy.pos.X].Symbol = '🟢'
+	level.Cells[enemy.Pos.Y][enemy.Pos.X].Item = nil
+	level.Cells[enemy.Pos.Y][enemy.Pos.X].Enemy = nil
+	level.Cells[enemy.Pos.Y][enemy.Pos.X].IType = "floor"
+	level.Cells[enemy.Pos.Y][enemy.Pos.X].Symbol = '🟢'
 
 	level.Enemies = removeFromSlice(level.Enemies, enemy)
 }
 
 func calculateLoot(enemy *Enemy) float32 {
-	var loot float32 = float32(rand.Intn(20)) + float32(enemy.agility)*0.2 + float32(enemy.strength)*0.5 + enemy.maxHealth*0.5
+	var loot float32 = float32(rand.Intn(20)) + float32(enemy.Agility)*0.2 + float32(enemy.Strength)*0.5 + enemy.MaxHealth*0.5
 	return loot
 }
 
@@ -79,9 +79,9 @@ func checkHit(player *Player, enemy *Enemy, whoAttack string) bool {
 
 	switch whoAttack {
 	case PLAYER:
-		chance += formulaHit(player.Agility, enemy.agility)
+		chance += formulaHit(player.Agility, enemy.Agility)
 	case ENEMY:
-		chance += formulaHit(enemy.agility, player.Agility)
+		chance += formulaHit(enemy.Agility, player.Agility)
 	}
 
 	if rand.Float32()*100 < chance {
@@ -98,8 +98,8 @@ func calculateDamage(player *Player, enemy *Enemy, whoAttack string) float32 {
 	var damage float32 = 0
 	switch whoAttack {
 	case PLAYER:
-		if enemy.enemyType == Vampire && enemy.firstHit {
-			enemy.firstHit = false
+		if enemy.EnemyType == Vampire && enemy.FirstHit {
+			enemy.FirstHit = false
 		} else {
 			if player.CurrentWeapon == nil {
 				damage += float32(30+player.Strength-50) * 0.3
@@ -109,15 +109,15 @@ func calculateDamage(player *Player, enemy *Enemy, whoAttack string) float32 {
 		}
 
 	case ENEMY:
-		switch enemy.enemyType {
+		switch enemy.EnemyType {
 		case Vampire:
 			player.MaxHealth -= 10
 		case Ogre:
-			if enemy.attackCoolDown {
-				enemy.attackCoolDown = false
+			if enemy.AttackCoolDown {
+				enemy.AttackCoolDown = false
 				return 0
 			} else {
-				enemy.attackCoolDown = true
+				enemy.AttackCoolDown = true
 			}
 		case SnakeMage:
 			if rand.Intn(100) < 15 {
@@ -125,7 +125,7 @@ func calculateDamage(player *Player, enemy *Enemy, whoAttack string) float32 {
 			}
 		}
 
-		damage += float32(30+enemy.strength-50) * 0.3
+		damage += float32(30+enemy.Strength-50) * 0.3
 	}
 
 	return damage

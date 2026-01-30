@@ -4,45 +4,45 @@ package domain
 import "fmt"
 
 type Game struct {
-	level     *Level
-	player    *Player
-	levelNum  int
-	gameState int
+	Level     *Level  `json:"level"`
+	Player    *Player `json:"player"`
+	LevelNum  int     `json:"level_num"`
+	GameState int     `json:"game_state"`
 }
 
 func NewGame() *Game {
 	game := &Game{
-		gameState: PlayingState,
-		levelNum:  1,
+		GameState: MenuState,
+		LevelNum:  1,
 	}
-	game.player = CreatePlayer(0, 0)
-	game.level = InitLevel(game.levelNum)
-	game.level.Player = game.player
-	game.level.GenerateLevel()
+	game.Player = CreatePlayer(0, 0)
+	game.Level = InitLevel(game.LevelNum)
+	game.Level.Player = game.Player
+	game.Level.GenerateLevel()
 	for i := range 9 {
-		game.player.Backpack.Potions = append(game.player.Backpack.Potions, createPotion(1, itemPotion, PotionHealth, Position{i, i}))
+		game.Player.Backpack.Potions = append(game.Player.Backpack.Potions, createPotion(1, itemPotion, PotionHealth, Position{i, i}))
 	}
 	return game
 }
 
 func (g *Game) NewLevel() {
-	g.levelNum += 1
-	if g.levelNum <= 21 {
-		g.level = InitLevel(g.levelNum)
-		g.level.Player = g.player
-		g.level.GenerateLevel()
-		g.gameState = PlayingState
+	g.LevelNum += 1
+	if g.LevelNum <= 21 {
+		g.Level = InitLevel(g.LevelNum)
+		g.Level.Player = g.Player
+		g.Level.GenerateLevel()
+		g.GameState = PlayingState
 	} else {
-		g.gameState = EndGame
+		g.GameState = EndGame
 	}
 }
 
 func (g *Game) MovePlayer(x, y int) {
-	if g.gameState != PlayingState {
+	if g.GameState != PlayingState {
 		return
 	}
 
-	player := g.level.Player
+	player := g.Level.Player
 	if player == nil {
 		return
 	}
@@ -52,89 +52,89 @@ func (g *Game) MovePlayer(x, y int) {
 		return
 	}
 
-	newX := player.pos.X + x
-	newY := player.pos.Y + y
+	newX := player.Pos.X + x
+	newY := player.Pos.Y + y
 
 	var originalSymbol rune
 	var originalType string
-	currentCell := &g.level.Cells[player.pos.Y][player.pos.X]
-	if currentCell.iType == "player_on_item" {
-		originalSymbol = currentCell.originalSymbol
-		originalType = currentCell.originalType
+	currentCell := &g.Level.Cells[player.Pos.Y][player.Pos.X]
+	if currentCell.IType == "player_on_item" {
+		originalSymbol = currentCell.OriginalSymbol
+		originalType = currentCell.OriginalType
 	}
 
-	switch g.level.canMoveTo(newX, newY) {
+	switch g.Level.canMoveTo(newX, newY) {
 	case floorT:
-		if currentCell.iType == "player_on_item" {
-			if currentCell.originalType == "weapon" && g.level.Player.CurrentWeapon != nil {
-				switchWeapon(currentCell, &g.level.Player.CurrentWeapon)
-			} else if currentCell.originalType == "weapon" && g.level.Player.SheathWeapon != nil {
-				switchWeapon(currentCell, &g.level.Player.SheathWeapon)
+		if currentCell.IType == "player_on_item" {
+			if currentCell.OriginalType == "weapon" && g.Level.Player.CurrentWeapon != nil {
+				switchWeapon(currentCell, &g.Level.Player.CurrentWeapon)
+			} else if currentCell.OriginalType == "weapon" && g.Level.Player.SheathWeapon != nil {
+				switchWeapon(currentCell, &g.Level.Player.SheathWeapon)
 			} else {
 				currentCell.Symbol = originalSymbol
-				currentCell.iType = originalType
+				currentCell.IType = originalType
 			}
 		} else {
 			currentCell.Symbol = symFloor
-			currentCell.iType = "floor"
+			currentCell.IType = "floor"
 		}
 
-		player.pos.X = newX
-		player.pos.Y = newY
-		g.level.Cells[newY][newX].Symbol = player.symbol
-		g.level.Cells[newY][newX].iType = "player"
+		player.Pos.X = newX
+		player.Pos.Y = newY
+		g.Level.Cells[newY][newX].Symbol = player.Symbol
+		g.Level.Cells[newY][newX].IType = "player"
 
 	case wallT:
 		// TODO:
 
 	case enemyT:
-		attack(g.level, g.level.Cells[newY][newX].enemy, PLAYER)
+		attack(g.Level, g.Level.Cells[newY][newX].Enemy, PLAYER)
 
 	case itemT:
-		if currentCell.iType == "player_on_item" {
+		if currentCell.IType == "player_on_item" {
 			currentCell.Symbol = originalSymbol
-			currentCell.iType = originalType
+			currentCell.IType = originalType
 		} else {
 			currentCell.Symbol = symFloor
-			currentCell.iType = "floor"
+			currentCell.IType = "floor"
 		}
 
-		itemTaken := takeItem(g.level, newX, newY)
+		itemTaken := takeItem(g.Level, newX, newY)
 
 		if itemTaken {
-			player.pos.X = newX
-			player.pos.Y = newY
-			g.level.Cells[newY][newX].Symbol = player.symbol
-			g.level.Cells[newY][newX].iType = "player"
+			player.Pos.X = newX
+			player.Pos.Y = newY
+			g.Level.Cells[newY][newX].Symbol = player.Symbol
+			g.Level.Cells[newY][newX].IType = "player"
 		} else {
-			newCell := &g.level.Cells[newY][newX]
-			newCell.originalSymbol = newCell.Symbol
-			newCell.originalType = newCell.iType
+			newCell := &g.Level.Cells[newY][newX]
+			newCell.OriginalSymbol = newCell.Symbol
+			newCell.OriginalType = newCell.IType
 
-			player.pos.X = newX
-			player.pos.Y = newY
-			newCell.Symbol = player.symbol
-			newCell.iType = "player_on_item"
+			player.Pos.X = newX
+			player.Pos.Y = newY
+			newCell.Symbol = player.Symbol
+			newCell.IType = "player_on_item"
 		}
 
 	case endT:
-		g.gameState = EndLevel
+		g.GameState = EndLevel
 	}
 
-	updateVisitedRooms(g.level)
+	updateVisitedRooms(g.Level)
 }
 
 func switchWeapon(floor *Cell, playerWeapon **Weapon) {
-	weaponFromCell := floor.item.(*Weapon)
+	weaponFromCell := floor.Item.(*Weapon)
 	weaponFromPlayer := *playerWeapon
 	*playerWeapon = weaponFromCell
-	floor.Symbol = weaponFromPlayer.symbol
-	floor.iType = weaponFromPlayer.itemType
-	floor.item = weaponFromPlayer
+	floor.Symbol = weaponFromPlayer.Symbol
+	floor.IType = weaponFromPlayer.ItemType
+	floor.Item = weaponFromPlayer
 }
 
 func (l *Level) canMoveTo(x, y int) int {
-	switch l.Cells[y][x].iType {
+	switch l.Cells[y][x].IType {
 	case "floor", "player_on_item":
 		return floorT
 	case "wall", "empty":
@@ -151,33 +151,33 @@ func (l *Level) canMoveTo(x, y int) int {
 }
 
 func (g *Game) MoveEnemy() {
-	for _, en := range g.level.Enemies {
+	for _, en := range g.Level.Enemies {
 		move := false
 
-		if attackRange(g.level.Player, en) {
-			attack(g.level, en, ENEMY)
+		if attackRange(g.Level.Player, en) {
+			attack(g.Level, en, ENEMY)
 			move = true
-		} else if agressiveRange(g.level.Player, en) {
-			move = moveToPlayer(g.level, en)
+		} else if agressiveRange(g.Level.Player, en) {
+			move = moveToPlayer(g.Level, en)
 		}
 
 		if !move {
-			usualEnemyMove(g.level, en)
+			usualEnemyMove(g.Level, en)
 		}
 
-		if en.enemyType == Ghost {
-			if attackRange(g.level.Player, en) {
-				if !(en.isVisible) {
-					en.isVisible = true
-					onOrOffInvise(g.level, en)
+		if en.EnemyType == Ghost {
+			if attackRange(g.Level.Player, en) {
+				if !(en.IsVisible) {
+					en.IsVisible = true
+					onOrOffInvise(g.Level, en)
 				}
-				en.invisibilityTimer = 3
+				en.InvisibilityTimer = 3
 			} else {
-				en.invisibilityTimer -= 1
-				if en.invisibilityTimer == 0 {
-					en.invisibilityTimer = 3
-					en.isVisible = !(en.isVisible)
-					onOrOffInvise(g.level, en)
+				en.InvisibilityTimer -= 1
+				if en.InvisibilityTimer == 0 {
+					en.InvisibilityTimer = 3
+					en.IsVisible = !(en.IsVisible)
+					onOrOffInvise(g.Level, en)
 				}
 			}
 
@@ -186,69 +186,61 @@ func (g *Game) MoveEnemy() {
 }
 
 func onOrOffInvise(l *Level, en *Enemy) {
-	if en.isVisible {
-		en.symbol = symGhost
-		l.Cells[en.pos.Y][en.pos.X].Symbol = en.symbol
+	if en.IsVisible {
+		en.Symbol = symGhost
+		l.Cells[en.Pos.Y][en.Pos.X].Symbol = en.Symbol
 	} else {
-		en.symbol = symFloor
-		l.Cells[en.pos.Y][en.pos.X].Symbol = symFloor
+		en.Symbol = symFloor
+		l.Cells[en.Pos.Y][en.Pos.X].Symbol = symFloor
 	}
 }
 
 func takeItem(l *Level, x, y int) bool {
 	itTaked := false
-	switch item := l.Cells[y][x].item.(type) {
+	switch item := l.Cells[y][x].Item.(type) {
 	case Potion:
 		if len(l.Player.Backpack.Potions) < 9 {
 			l.Player.Backpack.Potions = append(l.Player.Backpack.Potions, item)
-
-			mes := fmt.Sprintf("Вы подобрали %c.", item.symbol)
+			mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
 			AddMessage(l, mes)
-
-			l.Cells[y][x].item = nil
-			l.Cells[y][x].iType = "floor"
+			l.Cells[y][x].Item = nil
+			l.Cells[y][x].IType = "floor"
 			itTaked = true
 		}
 	case Food:
 		if len(l.Player.Backpack.Food) < 9 {
 			l.Player.Backpack.Food = append(l.Player.Backpack.Food, item)
-
-			mes := fmt.Sprintf("Вы подобрали %c.", item.symbol)
+			mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
 			AddMessage(l, mes)
-
-			l.Cells[y][x].item = nil
-			l.Cells[y][x].iType = "floor"
+			l.Cells[y][x].Item = nil
+			l.Cells[y][x].IType = "floor"
 			itTaked = true
 		}
 	case *Weapon:
 		if l.Player.CurrentWeapon == nil && l.Player.SheathWeapon == nil {
 
-			mes := fmt.Sprintf("Вы подобрали %c.", item.symbol)
+			mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
 			AddMessage(l, mes)
 
 			l.Player.SheathWeapon = item
-			l.Cells[y][x].item = nil
-			l.Cells[y][x].iType = "floor"
+			l.Cells[y][x].Item = nil
+			l.Cells[y][x].IType = "floor"
 			itTaked = true
 		} else if len(l.Player.Backpack.Weapons) < 9 {
 			l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, *item)
-
-			mes := fmt.Sprintf("Вы подобрали %c.", item.symbol)
+			mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
 			AddMessage(l, mes)
-
-			l.Cells[y][x].item = nil
-			l.Cells[y][x].iType = "floor"
+			l.Cells[y][x].Item = nil
+			l.Cells[y][x].IType = "floor"
 			itTaked = true
 		}
 	case Scroll:
 		if len(l.Player.Backpack.Scrolls) < 9 {
 			l.Player.Backpack.Scrolls = append(l.Player.Backpack.Scrolls, item)
-
-			mes := fmt.Sprintf("Вы подобрали %c.", item.symbol)
+			mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
 			AddMessage(l, mes)
-
-			l.Cells[y][x].item = nil
-			l.Cells[y][x].iType = "floor"
+			l.Cells[y][x].Item = nil
+			l.Cells[y][x].IType = "floor"
 			itTaked = true
 		}
 	}
@@ -256,23 +248,27 @@ func takeItem(l *Level, x, y int) bool {
 }
 
 func (g *Game) GoToMenu() {
-	g.gameState = MenuState
+	g.GameState = MenuState
 }
 
 func (g *Game) GetStatus() int {
-	return g.gameState
+	return g.GameState
 }
 
 func (g *Game) GoToPausedMenu() {
-	g.gameState = PausedState
+	g.GameState = PausedState
 }
 
 func (g *Game) GetCurrentLevel() Level {
-	return *g.level
+	return *g.Level
 }
 
 func (g *Game) GetPlayer() *Player {
-	return g.level.Player
+	return g.Level.Player
+}
+
+func (g *Game) ContinueGame() {
+	g.GameState = PlayingState
 }
 
 func AddMessage(l *Level, message string) {
@@ -287,10 +283,6 @@ func AddMessage(l *Level, message string) {
 	l.Messages = append(l.Messages, message)
 }
 
-func (g *Game) ContinueGame() {
-	g.gameState = PlayingState
-}
-
 func (g *Game) OnOffCheats() {
-	g.level.Cheats = !(g.level.Cheats)
+	g.Level.Cheats = !(g.Level.Cheats)
 }

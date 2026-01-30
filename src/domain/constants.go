@@ -69,6 +69,11 @@ const (
 )
 
 const (
+	MainMenu = iota
+	PauseMenu
+)
+
+const (
 	itemWeapon = "weapon"
 	itemFood   = "food"
 	itemPotion = "potion"
