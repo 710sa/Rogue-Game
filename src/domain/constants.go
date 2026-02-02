@@ -62,9 +62,9 @@ const (
 )
 
 const (
-	EASY = iota
-	NORMAL
-	HARD
+	EASY   = "EASY"
+	NORMAL = "NORMAL"
+	HARD   = "HARD"
 )
 
 const (

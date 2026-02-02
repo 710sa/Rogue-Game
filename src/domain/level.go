@@ -20,7 +20,7 @@ type Level struct {
 	Items              []any
 	Corridors          []Corridor
 	Messages           []string
-	CurrentСomplexity  int
+	CurrentСomplexity  string
 	Cheats             bool
 }
 
