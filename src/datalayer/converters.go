@@ -25,6 +25,7 @@ func ConvertEnemy(enemy *domain.Enemy) EnemySave {
 		LastMove:          enemy.LastMove,
 		IsVisible:         enemy.IsVisible,
 		InvisibilityTimer: enemy.InvisibilityTimer,
+		Hiding:            enemy.Hiding,
 	}
 }
 
@@ -45,8 +46,8 @@ func ConvertWeapon(weapon *domain.Weapon) *WeaponSave {
 	}
 }
 
-func ConvertFood(food *domain.Food) FoodSave {
-	return FoodSave{
+func ConvertFood(food *domain.Food) *FoodSave {
+	return &FoodSave{
 		ItemSave: ItemSave{
 			Pos:      ConvertPosition(food.Pos),
 			ItemType: food.ItemType,
@@ -57,8 +58,8 @@ func ConvertFood(food *domain.Food) FoodSave {
 	}
 }
 
-func ConvertPotion(potion *domain.Potion) PotionSave {
-	return PotionSave{
+func ConvertPotion(potion *domain.Potion) *PotionSave {
+	return &PotionSave{
 		ItemSave: ItemSave{
 			Pos:      ConvertPosition(potion.Pos),
 			ItemType: potion.ItemType,
@@ -70,8 +71,8 @@ func ConvertPotion(potion *domain.Potion) PotionSave {
 	}
 }
 
-func ConvertScroll(scroll *domain.Scroll) ScrollSave {
-	return ScrollSave{
+func ConvertScroll(scroll *domain.Scroll) *ScrollSave {
+	return &ScrollSave{
 		ItemSave: ItemSave{
 			Pos:      ConvertPosition(scroll.Pos),
 			ItemType: scroll.ItemType,
@@ -101,19 +102,19 @@ func ConvertCell(cell domain.Cell, enemyIndexMap map[*domain.Enemy]int) CellSave
 	}
 
 	if cell.Item != nil {
-		switch item := cell.Item.(type) {
-		case *domain.Weapon:
-			cellSave.Item = ConvertWeapon(item)
-		case *domain.Food:
-			food := ConvertFood(item)
-			cellSave.Item = food
-		case *domain.Potion:
-			potion := ConvertPotion(item)
-			cellSave.Item = potion
-		case *domain.Scroll:
-			scroll := ConvertScroll(item)
-			cellSave.Item = scroll
-		}
+		if cell.Item != nil {
+        switch item := cell.Item.(type) {
+        case *domain.Weapon:
+            cellSave.Item = ConvertWeapon(item)
+        case *domain.Food:
+            cellSave.Item = ConvertFood(item)
+        case *domain.Potion:
+            cellSave.Item = ConvertPotion(item)
+        case *domain.Scroll:
+            cellSave.Item = ConvertScroll(item)
+        }
+    }
+
 	}
 
 	return cellSave
@@ -134,13 +135,22 @@ func ConvertRoom(room *domain.Room) RoomSave {
 		SectorY:   room.SectorY,
 		StartRoom: room.StartRoom,
 		Connect:   room.Connect,
+		Visited:   room.Visited,
 	}
 
 	for i := 0; i < 4; i++ {
 		roomSave.Doors[i] = ConvertPosition(room.Doors[i])
 	}
 
-	return roomSave
+	for i := 0; i < 4; i++ {
+        if room.Connected[i] != nil {
+            roomSave.Connected[i] = room.Connected[i].SectorNum
+        } else {
+            roomSave.Connected[i] = -1
+        }
+    }
+
+    return roomSave
 }
 
 func ConvertCorridor(corridor domain.Corridor) CorridorSave {
@@ -265,15 +275,15 @@ func ConvertInventory(inventory *domain.Inventory) InventorySave {
 	}
 
 	for i, food := range inventory.Food {
-		invSave.Food[i] = ConvertFood(&food)
+		invSave.Food[i] = *ConvertFood(&food)
 	}
 
 	for i, potion := range inventory.Potions {
-		invSave.Potions[i] = ConvertPotion(&potion)
+		invSave.Potions[i] = *ConvertPotion(&potion)
 	}
 
 	for i, scroll := range inventory.Scrolls {
-		invSave.Scrolls[i] = ConvertScroll(&scroll)
+		invSave.Scrolls[i] = *ConvertScroll(&scroll)
 	}
 
 	return invSave
