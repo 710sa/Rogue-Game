@@ -68,7 +68,7 @@ type LevelSave struct {
 	RoomsList []RoomSave     `json:"rooms_list"`
 	Enemies   []EnemySave    `json:"enemies"`
 	Cells     [][]CellSave   `json:"cells"`
-	Items     []interface{}  `json:"items,omitempty"`
+	Items     []interface{}  `json:"items"`
 	Corridors []CorridorSave `json:"corridors"`
 	Messages  []string       `json:"messages,omitempty"`
 }

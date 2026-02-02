@@ -50,8 +50,8 @@ type Food struct {
 	HealthBoost float32
 }
 
-func createFood(level int, itemType, SubType string, pos Position) Food {
-	food := Food{
+func createFood(level int, itemType, SubType string, pos Position) *Food {
+	food := &Food{
 		Item: Item{
 			ItemType: itemType,
 			SubType:  SubType,
@@ -85,8 +85,8 @@ type Scroll struct {
 	Boost  float32
 }
 
-func createPotion(level int, itemType, SubType string, pos Position) Potion {
-	potion := Potion{
+func createPotion(level int, itemType, SubType string, pos Position) *Potion {
+	potion := &Potion{
 		Item: Item{
 			ItemType: itemType,
 			SubType:  SubType,
@@ -111,8 +111,8 @@ func createPotion(level int, itemType, SubType string, pos Position) Potion {
 	return potion
 }
 
-func createScroll(level int, itemType, SubType string, pos Position) Scroll {
-	scroll := Scroll{
+func createScroll(level int, itemType, SubType string, pos Position) *Scroll {
+	scroll := &Scroll{
 		Item: Item{
 			ItemType: itemType,
 			SubType:  SubType,

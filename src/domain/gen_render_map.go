@@ -1,8 +1,14 @@
 package domain
 
 func (g *Game) clearMap() {
-	for y := range g.Level.Height {
-		for x := range g.Level.Width {
+	if g.Level.RenderMap == nil {
+		g.Level.RenderMap = make([][]rune, g.Level.Height)
+		for i := range g.Level.RenderMap {
+			g.Level.RenderMap[i] = make([]rune, g.Level.Width)
+		}
+	}
+	for y := 0; y < g.Level.Height; y++ {
+		for x := 0; x < g.Level.Width; x++ {
 			g.Level.RenderMap[y][x] = ' '
 		}
 	}
@@ -78,13 +84,13 @@ func (g *Game) playerItemInOneRoom(item any) {
 	case *Weapon:
 		pos = i.Pos
 		sym = i.Symbol
-	case Food:
+	case *Food:
 		pos = i.Pos
 		sym = i.Symbol
-	case Potion:
+	case *Potion:
 		pos = i.Pos
 		sym = i.Symbol
-	case Scroll:
+	case *Scroll:
 		pos = i.Pos
 		sym = i.Symbol
 	default:
