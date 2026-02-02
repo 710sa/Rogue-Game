@@ -96,10 +96,16 @@ func (l *Level) generateEnemies() {
 		if room.StartRoom {
 			continue
 		}
-		countEnemies := rand.Intn(5)
-		if countEnemies == 0 {
-			continue
+		var countEnemies int
+		switch l.CurrentСomplexity {
+		case EASY:
+			countEnemies = rand.Intn(2) + 1
+		case NORMAL:
+			countEnemies = rand.Intn(4) + 1
+		case HARD:
+			countEnemies = rand.Intn(5) + 2
 		}
+
 		added := 0
 		maxAttempts := 100
 		for attempt := 0; attempt < maxAttempts && added < countEnemies; attempt++ {

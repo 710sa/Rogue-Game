@@ -62,6 +62,12 @@ const (
 )
 
 const (
+	EASY = iota
+	NORMAL
+	HARD
+)
+
+const (
 	MenuState = iota
 	PlayingState
 	GameOverState
