@@ -40,7 +40,6 @@ func (sm *SaveManager) SaveGame(game *domain.Game, filename string) error {
 		debugMsg += fmt.Sprintf("Item %d type: %T\n", i, item)
 	}
 
-	// Записываем в файл отладки
 	os.WriteFile("debug_save.log", []byte(debugMsg), 0644)
 
 	data, err := json.MarshalIndent(saveData, "", "  ")
