@@ -199,7 +199,7 @@ func getScrollValue(item interface{}) float32 {
 
 func (gv *GameView) ShowFoodMenu(screen tcell.Screen, player *domain.Player) {
 	if len(player.Backpack.Food) == 0 {
-		gv.ShowMessage(screen, "Нет еды в рюкзаке", tcell.StyleDefault)
+		ShowMessage(screen, "Нет еды в рюкзаке", tcell.StyleDefault)
 		return
 	}
 	gv.CurrentMenu = "food"
@@ -209,7 +209,7 @@ func (gv *GameView) ShowFoodMenu(screen tcell.Screen, player *domain.Player) {
 
 func (gv *GameView) ShowWeaponMenu(screen tcell.Screen, player *domain.Player) {
 	if len(player.Backpack.Weapons) == 0 {
-		gv.ShowMessage(screen, "Нет оружия в рюкзаке", tcell.StyleDefault)
+		ShowMessage(screen, "Нет оружия в рюкзаке", tcell.StyleDefault)
 		return
 	}
 	gv.CurrentMenu = "weapon"
@@ -219,7 +219,7 @@ func (gv *GameView) ShowWeaponMenu(screen tcell.Screen, player *domain.Player) {
 
 func (gv *GameView) ShowPotionMenu(screen tcell.Screen, player *domain.Player) {
 	if len(player.Backpack.Potions) == 0 {
-		gv.ShowMessage(screen, "Нет зелья в рюкзаке", tcell.StyleDefault)
+		ShowMessage(screen, "Нет зелья в рюкзаке", tcell.StyleDefault)
 		return
 	}
 	gv.CurrentMenu = "potion"
@@ -229,7 +229,7 @@ func (gv *GameView) ShowPotionMenu(screen tcell.Screen, player *domain.Player) {
 
 func (gv *GameView) ShowScrollMenu(screen tcell.Screen, player *domain.Player) {
 	if len(player.Backpack.Scrolls) == 0 {
-		gv.ShowMessage(screen, "Нет свитков в рюкзаке", tcell.StyleDefault)
+		ShowMessage(screen, "Нет свитков в рюкзаке", tcell.StyleDefault)
 		return
 	}
 	gv.CurrentMenu = "scroll"

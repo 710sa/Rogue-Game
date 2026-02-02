@@ -19,7 +19,7 @@ func NewGameView() *GameView {
 	}
 }
 
-func (gv *GameView) ShowMessage(screen tcell.Screen, msg string, style tcell.Style) {
+func ShowMessage(screen tcell.Screen, msg string, style tcell.Style) {
 	width, height := screen.Size()
 	msgStyle := tcell.StyleDefault.Background(tcell.ColorBlack)
 	for x := width/2 - len(msg)/2 - 2; x < width/2+len(msg)/2+2; x++ {

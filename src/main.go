@@ -3,6 +3,7 @@ package main
 
 import (
 	"src/controller"
+	"src/datalayer"
 	"src/domain"
 	"src/view"
 
@@ -10,6 +11,8 @@ import (
 )
 
 func main() {
+	style := tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorGreen)
+	svMngr := datalayer.NewSaveManager()
 	screen, err := tcell.NewScreen()
 	if err != nil {
 		panic(err)
@@ -29,9 +32,13 @@ func main() {
 				gm.ContinueGame()
 				runGame(screen, gm)
 			case 3: // LOAD GAME
-				gm = domain.NewGame()
-				gm.ContinueGame()
-				runGame(screen, gm)
+				svgm, err := svMngr.LoadGame("savegame.json")
+				if err != nil {
+					view.ShowMessage(screen, "Нет файла сохранения", style)
+				} else {
+					view.ShowMessage(screen, "Успешная загрузка", style)
+					gm = svgm
+				}
 			case 4: // SCOREBOARD
 				continue
 			case 5: // EXIT
@@ -44,11 +51,24 @@ func main() {
 			case 2: // CONTINUE
 				runGame(screen, gm)
 			case 3: // SAVE GAME
-				continue
+				err := svMngr.SaveGame(gm, "savegame.json")
+				if err != nil {
+					view.ShowMessage(screen, "Не удалось сохранить игру", style)
+				} else {
+					view.ShowMessage(screen, "Игра сохранена", style)
+				}
+
 			case 4: // LOAD GAME
-				gm = domain.NewGame()
-				gm.ContinueGame()
-				runGame(screen, gm)
+				svgm, err := svMngr.LoadGame("savegame.json")
+				if err != nil {
+					view.ShowMessage(screen, "Нет файла сохранения", style)
+				} else {
+					view.ShowMessage(screen, "Успешная загрузка", style)
+					gm = svgm
+					if len(gm.Level.Items) == 0 {
+						runGame(screen, gm)
+					}
+				}
 			case 5: // EXIT TO MENU
 				gm.GoToMenu()
 			}

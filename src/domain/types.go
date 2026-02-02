@@ -136,13 +136,13 @@ func createScroll(level int, itemType, SubType string, pos Position) *Scroll {
 func createItem(level int, itemType, SubType string, pos Position) any {
 	switch itemType {
 	case itemWeapon:
-		return *createWeapon(level, itemType, SubType, pos)
+		return createWeapon(level, itemType, SubType, pos)
 	case itemFood:
-		return *createFood(level, itemType, SubType, pos)
+		return createFood(level, itemType, SubType, pos)
 	case itemPotion:
-		return *createPotion(level, itemType, SubType, pos)
+		return createPotion(level, itemType, SubType, pos)
 	case itemScroll:
-		return *createScroll(level, itemType, SubType, pos)
+		return createScroll(level, itemType, SubType, pos)
 	default:
 		return nil
 	}

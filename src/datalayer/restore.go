@@ -1,6 +1,9 @@
 package datalayer
 
-import "src/domain"
+import (
+	"encoding/json"
+	"src/domain"
+)
 
 func (ps PositionSave) ToDomain() domain.Position {
 	return domain.Position{X: ps.X, Y: ps.Y}
@@ -183,6 +186,7 @@ func (ls LevelSave) ToDomain() *domain.Level {
 		Cells:     make([][]domain.Cell, ls.Height),
 		Corridors: make([]domain.Corridor, len(ls.Corridors)),
 		Messages:  ls.Messages,
+		Items:     make([]interface{}, 0),
 	}
 
 	for i, enemy := range ls.Enemies {
@@ -217,6 +221,45 @@ func (ls LevelSave) ToDomain() *domain.Level {
 				case "weapon":
 					// мапа в weapon
 				}
+			}
+		}
+	}
+	for _, itemData := range ls.Items {
+		// Преобразуем в JSON для разбора
+		jsonBytes, _ := json.Marshal(itemData)
+
+		// Пробуем определить тип по структуре
+		var tempMap map[string]interface{}
+		json.Unmarshal(jsonBytes, &tempMap)
+
+		// Определяем тип предмета по наличию специфичных полей
+		if damage, hasDamage := tempMap["damage"]; hasDamage && damage != nil {
+			// Это оружие
+			var weaponSave WeaponSave
+			json.Unmarshal(jsonBytes, &weaponSave)
+			if weaponDom := weaponSave.ToDomain(); weaponDom != nil {
+				level.Items = append(level.Items, weaponDom)
+			}
+		} else if healthBoost, hasHealthBoost := tempMap["health_boost"]; hasHealthBoost && healthBoost != nil {
+			// Это еда
+			var foodSave FoodSave
+			json.Unmarshal(jsonBytes, &foodSave)
+			if foodDom := foodSave.ToDomain(); foodDom != nil {
+				level.Items = append(level.Items, foodDom)
+			}
+		} else if duration, hasDuration := tempMap["duration"]; hasDuration && duration != nil {
+			// Это зелье
+			var potionSave PotionSave
+			json.Unmarshal(jsonBytes, &potionSave)
+			if potionDom := potionSave.ToDomain(); potionDom != nil {
+				level.Items = append(level.Items, potionDom)
+			}
+		} else if boost, hasBoost := tempMap["boost"]; hasBoost && boost != nil {
+			// Это свиток
+			var scrollSave ScrollSave
+			json.Unmarshal(jsonBytes, &scrollSave)
+			if scrollDom := scrollSave.ToDomain(); scrollDom != nil {
+				level.Items = append(level.Items, scrollDom)
 			}
 		}
 	}
