@@ -49,6 +49,7 @@ type EnemySave struct {
 	IsVisible         bool         `json:"is_visible"`
 	InvisibilityTimer int          `json:"invisibility_timer"`
 	CurrentWeapon     *WeaponSave  `json:"current_weapon,omitempty"`
+	Hiding  		  bool 		   `json:"hiding"` 
 }
 
 type CellSave struct {
@@ -85,6 +86,7 @@ type RoomSave struct {
 	Connected [4]int          `json:"connected"`
 	Doors     [4]PositionSave `json:"doors"`
 	Connect   bool            `json:"connect"`
+	Visited   bool            `json:"visited"`
 }
 
 type CorridorSave struct {

@@ -3,14 +3,14 @@ package domain
 import "math/rand"
 
 func (l *Level) generateConnections() {
-	l.generatePrimaryConnections()
-	l.generateSecondaryConnections()
+	l.GeneratePrimaryConnections()
+	l.GenerateSecondaryConnections()
 	l.generateDoors()
 	l.generateCorridorsGeometry()
 	l.addCorridorsToMap()
 }
 
-func (l *Level) generatePrimaryConnections() {
+func (l *Level) GeneratePrimaryConnections() {
 	for y := 0; y < 3; y++ {
 		for x := 0; x < 3; x++ {
 			if l.hasRoomAt(y, x) {
@@ -34,7 +34,7 @@ func (l *Level) generatePrimaryConnections() {
 	}
 }
 
-func (l *Level) generateSecondaryConnections() {
+func (l *Level) GenerateSecondaryConnections() {
 	for i := range len(l.RoomsList) - 1 {
 		cur := l.RoomsList[i]
 		next := l.RoomsList[i+1]
@@ -63,7 +63,7 @@ func (l *Level) generateSecondaryConnections() {
 	}
 }
 
-func (l *Level) generateDoors() {
+func (l *Level)  generateDoors() {
 	for _, room := range l.RoomsList {
 		if room.Connected[TOP] != nil {
 			doorX := room.X + 1 + rand.Intn(room.Width-2)
