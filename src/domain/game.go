@@ -10,6 +10,18 @@ type Game struct {
 	GameState int     `json:"game_state"`
 }
 
+type GameStats struct {
+	Gold 			float32
+	MaxLevel        int
+	Frags           int
+	FoodUseCount    int
+	ScrollUseCount  int
+	PotionsUseCount int
+	PlayerHitsCount int
+	EnemyHitsCount  int
+	CellsCount 	    int
+}
+
 func NewGame() *Game {
 	game := &Game{
 		GameState: MenuState,

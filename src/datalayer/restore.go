@@ -279,7 +279,6 @@ func (rs RoomSave) ToDomain() *domain.Room {
 
 	for i := 0; i < 4; i++ {
 		room.Doors[i] = rs.Doors[i].ToDomain()
-		//room.Connected[i] = nil
 	}
 	
 
