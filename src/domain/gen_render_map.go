@@ -36,9 +36,8 @@ func (g *Game) addWallsToMap(room *Room) {
 
 	for i := 0; i < 4; i++ {
 			g.Level.RenderMap[room.Doors[i].Y][room.Doors[i].X] = ' '
-		}
 	}
-
+}
 
 func (g *Game) addRooms() {
 	pl := g.Player
