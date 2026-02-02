@@ -76,7 +76,7 @@ func (gv *GameView) renderHUD(l domain.Level, screen tcell.Screen) {
 		"Оружие в руках: " + fmt.Sprintf("%s", weapon),
 		"Урон оружия: " + fmt.Sprintf("%.f", damage),
 		"Золото: " + fmt.Sprintf("%.f", player.Gold),
-		"Сложность на уровне: " + fmt.Sprintf("%s", l.CurrentСomplexity),
+		"Сложность: " + fmt.Sprintf("%s", l.CurrentComplexity),
 	}
 
 	for i, stat := range stats {

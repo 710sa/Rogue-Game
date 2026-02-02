@@ -20,7 +20,7 @@ type Level struct {
 	Items              []any
 	Corridors          []Corridor
 	Messages           []string
-	CurrentСomplexity  string
+	CurrentComplexity  string
 	Cheats             bool
 }
 
@@ -33,7 +33,7 @@ func InitLevel(levelNum int) *Level {
 		Cells:             make([][]Cell, 30),
 		RenderMap:         make([][]rune, 30),
 		Corridors:         make([]Corridor, 0, 12),
-		CurrentСomplexity: NORMAL,
+		CurrentComplexity: NORMAL,
 		Cheats:            false,
 	}
 
@@ -54,11 +54,11 @@ func (l *Level) GenerateLevel() {
 		if l.Num != 1 {
 			proc := l.Player.CurrentHealth * 100 / l.Player.MaxHealth
 			if proc <= 25 {
-				l.CurrentСomplexity = EASY
+				l.CurrentComplexity = EASY
 			} else if proc > 25 && proc <= 75 {
-				l.CurrentСomplexity = NORMAL
+				l.CurrentComplexity = NORMAL
 			} else {
-				l.CurrentСomplexity = HARD
+				l.CurrentComplexity = HARD
 			}
 		}
 

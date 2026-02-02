@@ -97,7 +97,7 @@ func (l *Level) generateEnemies() {
 			continue
 		}
 		var countEnemies int
-		switch l.CurrentСomplexity {
+		switch l.CurrentComplexity {
 		case EASY:
 			countEnemies = rand.Intn(2) + 1
 		case NORMAL:

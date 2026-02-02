@@ -34,12 +34,12 @@ func (l *Level) addItemToMap(item any) {
 
 func (l *Level) generateItems() {
 	for _, room := range l.RoomsList {
-		if room.StartRoom && l.CurrentСomplexity != EASY {
+		if room.StartRoom && l.CurrentComplexity != EASY {
 			continue
 		}
 
 		var countItems int
-		switch l.CurrentСomplexity {
+		switch l.CurrentComplexity {
 		case EASY:
 			countItems = rand.Intn(6) + 1
 		case NORMAL:
