@@ -19,9 +19,9 @@ func NewGame() *Game {
 	game.Level = InitLevel(game.LevelNum)
 	game.Level.Player = game.Player
 	game.Level.GenerateLevel()
-	for i := range 9 {
-		game.Player.Backpack.Potions = append(game.Player.Backpack.Potions, createPotion(1, itemPotion, PotionHealth, Position{i, i}))
-	}
+	// for i := range 9 {
+	// 	game.Player.Backpack.Potions = append(game.Player.Backpack.Potions, *createPotion(1, itemPotion, PotionHealth, Position{i, i}))
+	// }
 	return game
 }
 
@@ -205,6 +205,15 @@ func onOrOffInvise(l *Level, en *Enemy) {
 	}
 }
 
+func removeItemFromSlice(l *Level, itemPtr any) {
+	for i, item := range l.Items {
+		if &item == itemPtr {
+			l.Items = append(l.Items[:i], l.Items[i+1:]...)
+			return
+		}
+	}
+}
+
 func takeItem(l *Level, x, y int) bool {
 	itTaked := false
 	switch item := l.Cells[y][x].Item.(type) {
@@ -215,6 +224,7 @@ func takeItem(l *Level, x, y int) bool {
 			AddMessage(l, mes)
 			l.Cells[y][x].Item = nil
 			l.Cells[y][x].IType = "floor"
+			removeItemFromSlice(l, item)
 			itTaked = true
 		}
 	case Food:
@@ -224,6 +234,7 @@ func takeItem(l *Level, x, y int) bool {
 			AddMessage(l, mes)
 			l.Cells[y][x].Item = nil
 			l.Cells[y][x].IType = "floor"
+			removeItemFromSlice(l, item)
 			itTaked = true
 		}
 	case *Weapon:
@@ -235,6 +246,7 @@ func takeItem(l *Level, x, y int) bool {
 			l.Player.SheathWeapon = item
 			l.Cells[y][x].Item = nil
 			l.Cells[y][x].IType = "floor"
+			removeItemFromSlice(l, item)
 			itTaked = true
 		} else if len(l.Player.Backpack.Weapons) < 9 {
 			l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, *item)
@@ -242,6 +254,7 @@ func takeItem(l *Level, x, y int) bool {
 			AddMessage(l, mes)
 			l.Cells[y][x].Item = nil
 			l.Cells[y][x].IType = "floor"
+			removeItemFromSlice(l, item)
 			itTaked = true
 		}
 	case Scroll:
@@ -251,6 +264,7 @@ func takeItem(l *Level, x, y int) bool {
 			AddMessage(l, mes)
 			l.Cells[y][x].Item = nil
 			l.Cells[y][x].IType = "floor"
+			removeItemFromSlice(l, item)
 			itTaked = true
 		}
 	}

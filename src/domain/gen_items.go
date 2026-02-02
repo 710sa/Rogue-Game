@@ -57,7 +57,7 @@ func (l *Level) generateItems() {
 			l.Cells[itemY][itemX].Item = newItem
 			l.Cells[itemY][itemX].IType = "item"
 			l.addItemToMap(newItem)
-			l.Items = append(l.Items, newItem)
+			l.Items = append(l.Items, &newItem)
 			added++
 		}
 	}
