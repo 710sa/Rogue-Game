@@ -63,7 +63,7 @@ func deleteEnemyFromMap(level *Level, enemy *Enemy) { //удалить из са
 	level.Cells[enemy.Pos.Y][enemy.Pos.X].Item = nil
 	level.Cells[enemy.Pos.Y][enemy.Pos.X].Enemy = nil
 	level.Cells[enemy.Pos.Y][enemy.Pos.X].IType = "floor"
-	level.Cells[enemy.Pos.Y][enemy.Pos.X].Symbol = '🟢'
+	level.Cells[enemy.Pos.Y][enemy.Pos.X].Symbol = symFloor
 
 	level.Enemies = removeFromSlice(level.Enemies, enemy)
 }
