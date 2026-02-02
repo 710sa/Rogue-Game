@@ -58,19 +58,3 @@ func (sm *SaveManager) LoadGame(filename string) (*domain.Game, error) {
 
 	return saveData.ToDomain(), nil
 }
-
-func (sm *SaveManager) ListSaves() ([]string, error) {
-	files, err := os.ReadDir(sm.saveDir)
-	if err != nil {
-		return nil, err
-	}
-
-	var saves []string
-	for _, file := range files {
-		if !file.IsDir() && filepath.Ext(file.Name()) == ".json" {
-			saves = append(saves, file.Name()[:len(file.Name())-5])
-		}
-	}
-
-	return saves, nil
-}

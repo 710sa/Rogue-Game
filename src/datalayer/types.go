@@ -83,7 +83,7 @@ type RoomSave struct {
 	SectorX   int             `json:"sector_x"`
 	SectorY   int             `json:"sector_y"`
 	StartRoom bool            `json:"start_room"`
-	Connected [4]int          `json:"connected"`
+	Connected [4]int             `json:"connected"`
 	Doors     [4]PositionSave `json:"doors"`
 	Connect   bool            `json:"connect"`
 	Visited   bool            `json:"visited"`

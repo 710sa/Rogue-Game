@@ -142,14 +142,6 @@ func ConvertRoom(room *domain.Room) RoomSave {
 		roomSave.Doors[i] = ConvertPosition(room.Doors[i])
 	}
 
-	for i := 0; i < 4; i++ {
-        if room.Connected[i] != nil {
-            roomSave.Connected[i] = room.Connected[i].SectorNum
-        } else {
-            roomSave.Connected[i] = -1
-        }
-    }
-
     return roomSave
 }
 
