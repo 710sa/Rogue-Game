@@ -55,6 +55,16 @@ func main() {
 
 			gm.GoToMenu()
 
+		} else if status == domain.EndGame {
+			err := hsrMngr.SaveFinalStats(gm)
+			if err != nil {
+				view.ShowMessage(screen, "Ошибка сохранения результата", style)
+			}
+			screen.Clear()
+			view.ShowMessage(screen, "ПОБЕДА", style)
+
+			gm.GoToMenu()
+
 		} else if status == domain.PausedState {
 			pauseChoice := view.PausedMenu(screen, gm)
 			switch pauseChoice {
