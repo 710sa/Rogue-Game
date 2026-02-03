@@ -99,7 +99,7 @@ func (g *Game) MovePlayer(x, y int) {
 		// TODO:
 
 	case enemyT:
-		attack(g.Level, g.Level.Cells[newY][newX].Enemy, PLAYER)
+		attack(g.Level, g.Level.Cells[newY][newX].Enemy, PLAYER, g)
 
 	case itemT:
 		g.Player.Stats.StepsCount++
@@ -178,7 +178,7 @@ func (g *Game) MoveEnemy() {
 		move := false
 
 		if attackRange(g.Level.Player, en) {
-			attack(g.Level, en, ENEMY)
+			attack(g.Level, en, ENEMY, g)
 			move = true
 		} else if agressiveRange(g.Level.Player, en) {
 			move = moveToPlayer(g.Level, en)
@@ -303,6 +303,10 @@ func takeItem(l *Level, x, y int) bool {
 
 func (g *Game) GoToMenu() {
 	g.GameState = MenuState
+}
+
+func (g *Game) GameOver() {
+	g.GameState = GameOverState
 }
 
 func (g *Game) GetStatus() int {

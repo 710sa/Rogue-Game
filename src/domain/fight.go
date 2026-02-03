@@ -5,7 +5,7 @@ import (
 	"math/rand"
 )
 
-func attack(level *Level, enemy *Enemy, whoAttack string) {
+func attack(level *Level, enemy *Enemy, whoAttack string, gm *Game) {
 	switch whoAttack {
 	case PLAYER:
 		if checkHit(level.Player, enemy, PLAYER) {
@@ -46,6 +46,9 @@ func attack(level *Level, enemy *Enemy, whoAttack string) {
 			}
 
 			level.Player.CurrentHealth -= damage
+			if level.Player.CurrentHealth <= 0 {
+				gm.GameOver()
+			}
 		} else {
 			mes := fmt.Sprintf("%s промахнулся по вам.", enemy.EnemyType)
 			AddMessage(level, mes)

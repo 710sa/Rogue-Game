@@ -13,6 +13,7 @@ import (
 func main() {
 	style := tcell.StyleDefault.Background(tcell.ColorBlack).Foreground(tcell.ColorGreen)
 	svMngr := datalayer.NewSaveManager()
+	hsrMngr := datalayer.NewHighScoreManager()
 	screen, err := tcell.NewScreen()
 	if err != nil {
 		panic(err)
@@ -40,10 +41,20 @@ func main() {
 					gm = svgm
 				}
 			case 4: // SCOREBOARD
-				continue
+				showHighScores(screen, hsrMngr)
 			case 5: // EXIT
 				return
 			}
+
+		} else if status == domain.GameOverState {
+			err := hsrMngr.SaveFinalStats(gm)
+			if err != nil {
+				view.ShowMessage(screen, "Ошибка сохранения результата", style)
+			}
+			screen.Clear()
+			view.ShowMessage(screen, "ПОТРАЧЕНО", style)
+
+			gm.GoToMenu()
 
 		} else if status == domain.PausedState {
 			pauseChoice := view.PausedMenu(screen, gm)
@@ -84,4 +95,26 @@ func runGame(screen tcell.Screen, gm *domain.Game) {
 	}
 	gameController := controller.NewGameController(screen, gm)
 	gameController.Start()
+}
+
+func showHighScores(screen tcell.Screen, hsrMngr *datalayer.HighScoreManager) {
+	stats, err := hsrMngr.GetTopStats(10)
+	if err != nil {
+		stats = []datalayer.StatsSave{}
+	}
+
+	hsView := view.NewHighScoresView(screen)
+	hsView.DrawHighScores(stats)
+	for {
+		ev := screen.PollEvent()
+		switch ev := ev.(type) {
+		case *tcell.EventKey:
+			if ev.Key() == tcell.KeyEscape || ev.Key() == tcell.KeyEnter {
+				return
+			}
+		case *tcell.EventResize:
+			screen.Sync()
+			hsView.DrawHighScores(stats)
+		}
+	}
 }
