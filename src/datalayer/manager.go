@@ -2,7 +2,6 @@ package datalayer
 
 import (
 	"encoding/json"
-	"fmt"
 	"os"
 	"path/filepath"
 	"src/domain"
@@ -34,13 +33,6 @@ func (sm *SaveManager) SaveGame(game *domain.Game, filename string) error {
 			CurrentLevel: game.LevelNum,
 		},
 	}
-	debugMsg := fmt.Sprintf("=== DEBUG SAVE ===\n")
-	debugMsg += fmt.Sprintf("Items count to save: %d\n", len(game.Level.Items))
-	for i, item := range game.Level.Items {
-		debugMsg += fmt.Sprintf("Item %d type: %T\n", i, item)
-	}
-
-	os.WriteFile("debug_save.log", []byte(debugMsg), 0644)
 
 	data, err := json.MarshalIndent(saveData, "", "  ")
 	if err != nil {
