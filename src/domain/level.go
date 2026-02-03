@@ -121,38 +121,38 @@ func (l *Level) allConnect() bool {
 }
 
 func (l *Level) RestoreItemsToCells() {
-    for _, item := range l.Items {
-        var pos Position
-        var sym rune
-        var itemType string
-        
-        switch i := item.(type) {
-        case *Weapon:
-            pos = i.Pos
-            sym = i.Symbol
-            itemType = i.ItemType
-        case *Food:
-            pos = i.Pos
-            sym = i.Symbol
-            itemType = i.ItemType
-        case *Potion:
-            pos = i.Pos
-            sym = i.Symbol
-            itemType = i.ItemType
-        case *Scroll:
-            pos = i.Pos
-            sym = i.Symbol
-            itemType = i.ItemType
-        default:
-            continue
-        }
-        if pos.Y < 0 || pos.Y >= l.Height || pos.X < 0 || pos.X >= l.Width {
-            continue
-        }
-        cell := &l.Cells[pos.Y][pos.X]
-        cell.Item = item
-        cell.Symbol = sym
-        cell.IType = itemType
-        l.RenderMap[pos.Y][pos.X] = sym
-    }
+	for _, item := range l.Items {
+		var pos Position
+		var sym rune
+		var itemType string
+
+		switch i := item.(type) {
+		case *Weapon:
+			pos = i.Pos
+			sym = i.Symbol
+			itemType = i.ItemType
+		case *Food:
+			pos = i.Pos
+			sym = i.Symbol
+			itemType = i.ItemType
+		case *Potion:
+			pos = i.Pos
+			sym = i.Symbol
+			itemType = i.ItemType
+		case *Scroll:
+			pos = i.Pos
+			sym = i.Symbol
+			itemType = i.ItemType
+		default:
+			continue
+		}
+		if pos.Y < 0 || pos.Y >= l.Height || pos.X < 0 || pos.X >= l.Width {
+			continue
+		}
+		cell := &l.Cells[pos.Y][pos.X]
+		cell.Item = item
+		cell.Symbol = sym
+		cell.IType = itemType
+		l.RenderMap[pos.Y][pos.X] = sym
+	}
 }

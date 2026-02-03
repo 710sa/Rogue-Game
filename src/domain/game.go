@@ -11,7 +11,7 @@ type Game struct {
 }
 
 type GameStats struct {
-	Gold 			float32
+	Gold            float32
 	MaxLevel        int
 	Frags           int
 	FoodUseCount    int
@@ -19,7 +19,7 @@ type GameStats struct {
 	PotionsUseCount int
 	PlayerHitsCount int
 	EnemyHitsCount  int
-	CellsCount 	    int
+	StepsCount      int
 }
 
 func NewGame() *Game {
@@ -29,6 +29,7 @@ func NewGame() *Game {
 	}
 	game.Player = CreatePlayer(0, 0)
 	game.Level = InitLevel(game.LevelNum)
+	game.Level.Player.Stats.MaxLevel = game.LevelNum
 	game.Level.Player = game.Player
 	game.Level.GenerateLevel()
 	// for i := range 9 {
@@ -39,6 +40,7 @@ func NewGame() *Game {
 
 func (g *Game) NewLevel() {
 	g.LevelNum += 1
+	g.Player.Stats.MaxLevel = g.LevelNum
 	if g.LevelNum <= 21 {
 		g.Level = InitLevel(g.LevelNum)
 		g.Level.Player = g.Player
@@ -77,6 +79,7 @@ func (g *Game) MovePlayer(x, y int) {
 
 	switch g.Level.canMoveTo(newX, newY) {
 	case floorT:
+		g.Player.Stats.StepsCount++
 		if currentCell.IType == "player_on_item" {
 			if currentCell.OriginalType == "weapon" && g.Level.Player.CurrentWeapon != nil {
 				switchWeapon(currentCell, &g.Level.Player.CurrentWeapon)
@@ -103,6 +106,8 @@ func (g *Game) MovePlayer(x, y int) {
 		attack(g.Level, g.Level.Cells[newY][newX].Enemy, PLAYER)
 
 	case itemT:
+		g.Player.Stats.StepsCount++
+
 		if currentCell.IType == "player_on_item" {
 			currentCell.Symbol = originalSymbol
 			currentCell.IType = originalType
@@ -218,86 +223,86 @@ func onOrOffInvise(l *Level, en *Enemy) {
 }
 
 func removeItemFromSlice(l *Level, itemToRemove any) {
-    for i, item := range l.Items {
-        if item == itemToRemove {
-            l.Items = append(l.Items[:i], l.Items[i+1:]...)
-            return
-        }
-    }
+	for i, item := range l.Items {
+		if item == itemToRemove {
+			l.Items = append(l.Items[:i], l.Items[i+1:]...)
+			return
+		}
+	}
 }
 
 func takeItem(l *Level, x, y int) bool {
-    cell := &l.Cells[y][x]
-    if cell.Item == nil {
-        return false
-    }
-    
-    itTaked := false
-    switch item := cell.Item.(type) {
-    case *Potion:
-        if len(l.Player.Backpack.Potions) < 9 {
-            potionCopy := *item
-            l.Player.Backpack.Potions = append(l.Player.Backpack.Potions, potionCopy)
-            mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
-            AddMessage(l, mes)
-            cell.Item = nil
-            cell.Symbol = symFloor
-            cell.IType = "floor"
-            l.RenderMap[y][x] = symFloor
-            removeItemFromSlice(l, item)
-            itTaked = true
-        }
-    case *Food:
-        if len(l.Player.Backpack.Food) < 9 {
-            foodCopy := *item
-            l.Player.Backpack.Food = append(l.Player.Backpack.Food, foodCopy)
-            mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
-            AddMessage(l, mes)
-            cell.Item = nil
-            cell.Symbol = symFloor
-            cell.IType = "floor"
-            l.RenderMap[y][x] = symFloor
-            removeItemFromSlice(l, item)
-            itTaked = true
-        }
-    case *Weapon:
-        if l.Player.CurrentWeapon == nil && l.Player.SheathWeapon == nil {
-            mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
-            AddMessage(l, mes)
-            l.Player.SheathWeapon = item
-            cell.Item = nil
-            cell.Symbol = symFloor
-            cell.IType = "floor"
-            l.RenderMap[y][x] = symFloor
-            removeItemFromSlice(l, item)
-            itTaked = true
-        } else if len(l.Player.Backpack.Weapons) < 9 {
-            weaponCopy := *item
-            l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, weaponCopy)
-            mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
-            AddMessage(l, mes)
-            cell.Item = nil
-            cell.Symbol = symFloor
-            cell.IType = "floor"
-            l.RenderMap[y][x] = symFloor
-            removeItemFromSlice(l, item)
-            itTaked = true
-        }
-    case *Scroll:
-        if len(l.Player.Backpack.Scrolls) < 9 {
-            scrollCopy := *item
-            l.Player.Backpack.Scrolls = append(l.Player.Backpack.Scrolls, scrollCopy)
-            mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
-            AddMessage(l, mes)
-            cell.Item = nil
-            cell.Symbol = symFloor
-            cell.IType = "floor"
-            l.RenderMap[y][x] = symFloor
-            removeItemFromSlice(l, item)
-            itTaked = true
-        }
-    }
-    return itTaked
+	cell := &l.Cells[y][x]
+	if cell.Item == nil {
+		return false
+	}
+
+	itTaked := false
+	switch item := cell.Item.(type) {
+	case *Potion:
+		if len(l.Player.Backpack.Potions) < 9 {
+			potionCopy := *item
+			l.Player.Backpack.Potions = append(l.Player.Backpack.Potions, potionCopy)
+			mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
+			AddMessage(l, mes)
+			cell.Item = nil
+			cell.Symbol = symFloor
+			cell.IType = "floor"
+			l.RenderMap[y][x] = symFloor
+			removeItemFromSlice(l, item)
+			itTaked = true
+		}
+	case *Food:
+		if len(l.Player.Backpack.Food) < 9 {
+			foodCopy := *item
+			l.Player.Backpack.Food = append(l.Player.Backpack.Food, foodCopy)
+			mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
+			AddMessage(l, mes)
+			cell.Item = nil
+			cell.Symbol = symFloor
+			cell.IType = "floor"
+			l.RenderMap[y][x] = symFloor
+			removeItemFromSlice(l, item)
+			itTaked = true
+		}
+	case *Weapon:
+		if l.Player.CurrentWeapon == nil && l.Player.SheathWeapon == nil {
+			mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
+			AddMessage(l, mes)
+			l.Player.SheathWeapon = item
+			cell.Item = nil
+			cell.Symbol = symFloor
+			cell.IType = "floor"
+			l.RenderMap[y][x] = symFloor
+			removeItemFromSlice(l, item)
+			itTaked = true
+		} else if len(l.Player.Backpack.Weapons) < 9 {
+			weaponCopy := *item
+			l.Player.Backpack.Weapons = append(l.Player.Backpack.Weapons, weaponCopy)
+			mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
+			AddMessage(l, mes)
+			cell.Item = nil
+			cell.Symbol = symFloor
+			cell.IType = "floor"
+			l.RenderMap[y][x] = symFloor
+			removeItemFromSlice(l, item)
+			itTaked = true
+		}
+	case *Scroll:
+		if len(l.Player.Backpack.Scrolls) < 9 {
+			scrollCopy := *item
+			l.Player.Backpack.Scrolls = append(l.Player.Backpack.Scrolls, scrollCopy)
+			mes := fmt.Sprintf("Вы подобрали %c.", item.Symbol)
+			AddMessage(l, mes)
+			cell.Item = nil
+			cell.Symbol = symFloor
+			cell.IType = "floor"
+			l.RenderMap[y][x] = symFloor
+			removeItemFromSlice(l, item)
+			itTaked = true
+		}
+	}
+	return itTaked
 }
 
 func (g *Game) GoToMenu() {
@@ -339,5 +344,3 @@ func AddMessage(l *Level, message string) {
 func (g *Game) OnOffCheats() {
 	g.Level.Cheats = !(g.Level.Cheats)
 }
-
-

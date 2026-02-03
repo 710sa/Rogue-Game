@@ -26,6 +26,7 @@ type Player struct {
 	HealthBoosted   int
 	AgilityBoosted  int
 	StrengthBoosted int
+	Stats           *GameStats
 }
 
 func CreatePlayer(x, y int) *Player {

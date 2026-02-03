@@ -9,6 +9,7 @@ func attack(level *Level, enemy *Enemy, whoAttack string) {
 	switch whoAttack {
 	case PLAYER:
 		if checkHit(level.Player, enemy, PLAYER) {
+			level.Player.Stats.PlayerHitsCount++
 			damage := calculateDamage(level.Player, enemy, PLAYER)
 			mes := fmt.Sprintf("Вы нанесли врагу %s %.f урона.", enemy.EnemyType, damage)
 			AddMessage(level, mes)
@@ -24,10 +25,13 @@ func attack(level *Level, enemy *Enemy, whoAttack string) {
 			AddMessage(level, mes)
 
 			level.Player.Gold += gold
+			level.Player.Stats.Gold += gold
+			level.Player.Stats.Frags++
 			deleteEnemyFromMap(level, enemy)
 		}
 	case ENEMY:
 		if checkHit(level.Player, enemy, ENEMY) {
+			level.Player.Stats.EnemyHitsCount++
 			damage := calculateDamage(level.Player, enemy, ENEMY)
 
 			if enemy.EnemyType == Vampire {
