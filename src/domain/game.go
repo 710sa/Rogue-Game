@@ -1,4 +1,3 @@
-// src/domain/game.go
 package domain
 
 import "fmt"
