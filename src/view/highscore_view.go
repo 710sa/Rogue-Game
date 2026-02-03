@@ -37,9 +37,9 @@ func (v *HighScoresView) drawTable(stats []datalayer.StatsSave, width, height in
 	startY := 5
 	maxRows := height - startY - 3
 	style := tcell.StyleDefault.Foreground(tcell.ColorGreen)
-	headers := []string{"Gold", "Level", "Frags", "Eats", "Drink", "Read", "Steps"}
-	colWidths := []int{12, 12, 10, 8, 8, 8, 10, 12}
-	colheader := []int{12, 10, 8, 8, 8, 10, 0, 0}
+	headers := []string{"Gold", "Level", "Frags", "Eats", "Drink", "Read", "PHits", "EHits", "Steps"}
+	colWidths := []int{12, 12, 10, 8, 8, 8, 8, 8, 8, 8}
+	colheader := []int{12, 10, 8, 8, 8, 8, 8, 8, 0, 0}
 	x := 10
 	for i, header := range headers {
 		v.drawText(x, startY, header, style)
@@ -57,7 +57,7 @@ func (v *HighScoresView) drawTable(stats []datalayer.StatsSave, width, height in
 		place := fmt.Sprintf("%d.", i+1)
 		v.drawText(4, rowY, place, style)
 		x = 10
-		v.drawText(x, rowY, fmt.Sprintf("%10.0f", stat.Gold), style)
+		v.drawText(x, rowY, fmt.Sprintf("%10.0f", stat.Gold), tcell.StyleDefault.Foreground(tcell.ColorGold))
 		x += colWidths[1]
 		v.drawText(x, rowY, fmt.Sprintf("%8d", stat.MaxLevel), style)
 		x += colWidths[2]
@@ -69,6 +69,10 @@ func (v *HighScoresView) drawTable(stats []datalayer.StatsSave, width, height in
 		x += colWidths[5]
 		v.drawText(x, rowY, fmt.Sprintf("%6d", stat.ScrollUseCount), style)
 		x += colWidths[6]
+		v.drawText(x, rowY, fmt.Sprintf("%6d", stat.PlayerHitsCount), style)
+		x += colWidths[7]
+		v.drawText(x, rowY, fmt.Sprintf("%6d", stat.EnemyHitsCount), style)
+		x += colWidths[8]
 		v.drawText(x, rowY, fmt.Sprintf("%8d", stat.StepsCount), style)
 	}
 }
