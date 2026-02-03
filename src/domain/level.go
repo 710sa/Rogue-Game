@@ -20,19 +20,21 @@ type Level struct {
 	Items              []any
 	Corridors          []Corridor
 	Messages           []string
+	CurrentComplexity  string
 	Cheats             bool
 }
 
 func InitLevel(levelNum int) *Level {
 	level := &Level{
-		Width:     90,
-		Height:    30,
-		Num:       levelNum,
-		RoomsList: make([]*Room, 0, 9),
-		Cells:     make([][]Cell, 30),
-		RenderMap: make([][]rune, 30),
-		Corridors: make([]Corridor, 0, 12),
-		Cheats:    false,
+		Width:             90,
+		Height:            30,
+		Num:               levelNum,
+		RoomsList:         make([]*Room, 0, 9),
+		Cells:             make([][]Cell, 30),
+		RenderMap:         make([][]rune, 30),
+		Corridors:         make([]Corridor, 0, 12),
+		CurrentComplexity: NORMAL,
+		Cheats:            false,
 	}
 
 	for i := 0; i < level.Height; i++ {
@@ -49,6 +51,17 @@ func InitLevel(levelNum int) *Level {
 
 func (l *Level) GenerateLevel() {
 	for {
+		if l.Num != 1 {
+			proc := l.Player.CurrentHealth * 100 / l.Player.MaxHealth
+			if proc <= 25 {
+				l.CurrentComplexity = EASY
+			} else if proc > 25 && proc <= 75 {
+				l.CurrentComplexity = NORMAL
+			} else {
+				l.CurrentComplexity = HARD
+			}
+		}
+
 		l.generateRooms()
 		l.generateConnections()
 		l.generatePlayerAndExit()

@@ -65,8 +65,8 @@ func (gv *GameView) renderHUD(l domain.Level, screen tcell.Screen) {
 	} else {
 		sheathWeapon = ""
 	}
-	drawBorders(screen, 2, height-14, width-250, height-2, style)
-	drawBorders(screen, width-249, height-14, width-2, height-2, style)
+	drawBorders(screen, 2, height-14, width-220, height-2, style)
+	drawBorders(screen, width-219, height-14, width-2, height-2, style)
 
 	stats := []string{
 		"HP: " + fmt.Sprintf("%.f/%.f", player.CurrentHealth, player.MaxHealth),
@@ -76,7 +76,7 @@ func (gv *GameView) renderHUD(l domain.Level, screen tcell.Screen) {
 		"Оружие в руках: " + fmt.Sprintf("%s", weapon),
 		"Урон оружия: " + fmt.Sprintf("%.f", damage),
 		"Золото: " + fmt.Sprintf("%.f", player.Gold),
-		"Уровень: " + fmt.Sprintf("%d", l.Num),
+		"Сложность: " + fmt.Sprintf("%s", l.CurrentComplexity),
 	}
 
 	for i, stat := range stats {
@@ -85,7 +85,7 @@ func (gv *GameView) renderHUD(l domain.Level, screen tcell.Screen) {
 
 	c := 0
 	for i := len(l.Messages) - 1; i >= 0; i-- {
-		drawText(screen, width-247, height-13+c, l.Messages[i], tcell.StyleDefault)
+		drawText(screen, width-217, height-13+c, l.Messages[i], tcell.StyleDefault)
 		c++
 	}
 }
