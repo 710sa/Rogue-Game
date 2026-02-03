@@ -32,6 +32,7 @@ type PlayerSave struct {
 	HealthBoosted   int           `json:"health_boosted,omitempty"`
 	AgilityBoosted  int           `json:"agility_boosted,omitempty"`
 	StrengthBoosted int           `json:"strength_boosted,omitempty"`
+	Stats           StatsSave     `json:"stats"`
 }
 
 type EnemySave struct {
@@ -49,7 +50,7 @@ type EnemySave struct {
 	IsVisible         bool         `json:"is_visible"`
 	InvisibilityTimer int          `json:"invisibility_timer"`
 	CurrentWeapon     *WeaponSave  `json:"current_weapon,omitempty"`
-	Hiding  		  bool 		   `json:"hiding"` 
+	Hiding            bool         `json:"hiding"`
 }
 
 type CellSave struct {
@@ -83,7 +84,7 @@ type RoomSave struct {
 	SectorX   int             `json:"sector_x"`
 	SectorY   int             `json:"sector_y"`
 	StartRoom bool            `json:"start_room"`
-	Connected [4]int             `json:"connected"`
+	Connected [4]int          `json:"connected"`
 	Doors     [4]PositionSave `json:"doors"`
 	Connect   bool            `json:"connect"`
 	Visited   bool            `json:"visited"`
@@ -139,4 +140,16 @@ type GameInfoSave struct {
 	GameState    int `json:"game_state"`
 	CurrentLevel int `json:"current_level"`
 	Score        int `json:"score,omitempty"`
+}
+
+type StatsSave struct {
+	Gold            float32 `json:"gold"`
+	MaxLevel        int     `json:"maxlevel"`
+	Frags           int     `json:"frags"`
+	FoodUseCount    int     `json:"foodusecount"`
+	ScrollUseCount  int     `json:"scrollusecount"`
+	PotionsUseCount int     `json:"potionusecount"`
+	PlayerHitsCount int     `json:"playerhitscount"`
+	EnemyHitsCount  int     `json:"enemyhitscount"`
+	StepsCount      int     `json:"stepscount"`
 }

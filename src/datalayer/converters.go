@@ -103,17 +103,17 @@ func ConvertCell(cell domain.Cell, enemyIndexMap map[*domain.Enemy]int) CellSave
 
 	if cell.Item != nil {
 		if cell.Item != nil {
-        switch item := cell.Item.(type) {
-        case *domain.Weapon:
-            cellSave.Item = ConvertWeapon(item)
-        case *domain.Food:
-            cellSave.Item = ConvertFood(item)
-        case *domain.Potion:
-            cellSave.Item = ConvertPotion(item)
-        case *domain.Scroll:
-            cellSave.Item = ConvertScroll(item)
-        }
-    }
+			switch item := cell.Item.(type) {
+			case *domain.Weapon:
+				cellSave.Item = ConvertWeapon(item)
+			case *domain.Food:
+				cellSave.Item = ConvertFood(item)
+			case *domain.Potion:
+				cellSave.Item = ConvertPotion(item)
+			case *domain.Scroll:
+				cellSave.Item = ConvertScroll(item)
+			}
+		}
 
 	}
 
@@ -142,7 +142,7 @@ func ConvertRoom(room *domain.Room) RoomSave {
 		roomSave.Doors[i] = ConvertPosition(room.Doors[i])
 	}
 
-    return roomSave
+	return roomSave
 }
 
 func ConvertCorridor(corridor domain.Corridor) CorridorSave {
@@ -247,6 +247,7 @@ func ConvertPlayer(player *domain.Player) PlayerSave {
 		HealthBoosted:   player.HealthBoosted,
 		AgilityBoosted:  player.AgilityBoosted,
 		StrengthBoosted: player.StrengthBoosted,
+		Stats:           ConvertStats(player.Stats),
 	}
 }
 
@@ -279,4 +280,21 @@ func ConvertInventory(inventory *domain.Inventory) InventorySave {
 	}
 
 	return invSave
+}
+
+func ConvertStats(stats *domain.GameStats) StatsSave {
+	if stats == nil {
+		return StatsSave{}
+	}
+	return StatsSave{
+		Gold:            stats.Gold,
+		MaxLevel:        stats.MaxLevel,
+		Frags:           stats.Frags,
+		FoodUseCount:    stats.FoodUseCount,
+		ScrollUseCount:  stats.ScrollUseCount,
+		PotionsUseCount: stats.PotionsUseCount,
+		PlayerHitsCount: stats.PlayerHitsCount,
+		EnemyHitsCount:  stats.EnemyHitsCount,
+		StepsCount:      stats.StepsCount,
+	}
 }

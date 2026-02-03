@@ -2,6 +2,7 @@ package datalayer
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"src/domain"
@@ -33,6 +34,13 @@ func (sm *SaveManager) SaveGame(game *domain.Game, filename string) error {
 			CurrentLevel: game.LevelNum,
 		},
 	}
+	debugMsg := fmt.Sprintf("=== DEBUG SAVE ===\n")
+	debugMsg += fmt.Sprintf("Items count to save: %d\n", len(game.Level.Items))
+	for i, item := range game.Level.Items {
+		debugMsg += fmt.Sprintf("Item %d type: %T\n", i, item)
+	}
+
+	os.WriteFile("debug_save.log", []byte(debugMsg), 0644)
 
 	data, err := json.MarshalIndent(saveData, "", "  ")
 	if err != nil {
@@ -57,4 +65,20 @@ func (sm *SaveManager) LoadGame(filename string) (*domain.Game, error) {
 	}
 
 	return saveData.ToDomain(), nil
+}
+
+func (sm *SaveManager) ListSaves() ([]string, error) {
+	files, err := os.ReadDir(sm.saveDir)
+	if err != nil {
+		return nil, err
+	}
+
+	var saves []string
+	for _, file := range files {
+		if !file.IsDir() && filepath.Ext(file.Name()) == ".json" {
+			saves = append(saves, file.Name()[:len(file.Name())-5])
+		}
+	}
+
+	return saves, nil
 }

@@ -41,6 +41,10 @@ func CreatePlayer(x, y int) *Player {
 		Backpack:      &Inventory{},
 		Gold:          0,
 		Sleep:         false,
+		Stats: &GameStats{
+			MaxLevel: 1,
+			Gold:     0,
+		},
 	}
 }
 

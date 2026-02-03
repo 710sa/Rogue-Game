@@ -4,10 +4,10 @@ package domain
 import "fmt"
 
 type Game struct {
-	Level     *Level  `json:"level"`
-	Player    *Player `json:"player"`
-	LevelNum  int     `json:"level_num"`
-	GameState int     `json:"game_state"`
+	Level     *Level
+	Player    *Player
+	LevelNum  int
+	GameState int
 }
 
 type GameStats struct {
@@ -29,12 +29,8 @@ func NewGame() *Game {
 	}
 	game.Player = CreatePlayer(0, 0)
 	game.Level = InitLevel(game.LevelNum)
-	game.Level.Player.Stats.MaxLevel = game.LevelNum
 	game.Level.Player = game.Player
 	game.Level.GenerateLevel()
-	// for i := range 9 {
-	// 	game.Player.Backpack.Potions = append(game.Player.Backpack.Potions, *createPotion(1, itemPotion, PotionHealth, Position{i, i}))
-	// }
 	return game
 }
 
