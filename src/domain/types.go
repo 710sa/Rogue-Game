@@ -30,15 +30,15 @@ func createWeapon(level int, itemType, SubType string, pos Position) *Weapon {
 	switch SubType {
 	case weaponKnife:
 		weapon.Symbol = symWeaponKnife
-		weapon.Damage = 2 * float32(level)
+		weapon.Damage = 3 * float32(level)
 		weapon.Durability = 10 * level
 	case weaponAxe:
 		weapon.Symbol = symWeaponAxe
-		weapon.Damage = 3 * float32(level)
+		weapon.Damage = 4 * float32(level)
 		weapon.Durability = 10 * level
 	case weaponSword:
 		weapon.Symbol = symWeaponSword
-		weapon.Damage = 4 * float32(level)
+		weapon.Damage = 5 * float32(level)
 		weapon.Durability = 10 * level
 	}
 	return weapon
@@ -61,13 +61,13 @@ func createFood(level int, itemType, SubType string, pos Position) *Food {
 	switch SubType {
 	case foodMeat:
 		food.Symbol = symFoodMeat
-		food.HealthBoost = 8 * float32(level)
+		food.HealthBoost = 50 * float32(level)
 	case foodApple:
 		food.Symbol = symFoodApple
-		food.HealthBoost = 3 * float32(level)
+		food.HealthBoost = 15 * float32(level)
 	case foodBread:
 		food.Symbol = symFoodBread
-		food.HealthBoost = 5 * float32(level)
+		food.HealthBoost = 30 * float32(level)
 	}
 	return food
 }

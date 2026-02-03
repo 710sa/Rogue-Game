@@ -187,6 +187,7 @@ func (gv *GameView) applyFood(food domain.Food, player *domain.Player) bool {
 		if player.CurrentHealth > player.MaxHealth {
 			player.CurrentHealth = player.MaxHealth
 		}
+		player.Stats.FoodUseCount++
 		gv.removeFoodFromBackpack(player, gv.SelectedIndex)
 		gv.ShowInventory = false
 	}
@@ -214,6 +215,7 @@ func (gv *GameView) applyWeapon(weapon domain.Weapon, player *domain.Player) boo
 func (gv *GameView) applyPotion(potion domain.Potion, player *domain.Player) bool {
 	switch potion.SubType {
 	case domain.PotionHealth:
+		player.Stats.PotionsUseCount++
 		player.CurrentHealth += potion.Boost
 		player.MaxHealth += potion.Boost
 		gv.removePotionFromBackpack(player, gv.SelectedIndex)
@@ -231,6 +233,7 @@ func (gv *GameView) applyPotion(potion domain.Potion, player *domain.Player) boo
 		}()
 
 	case domain.PotionAgility:
+		player.Stats.PotionsUseCount++
 		player.Agility += int(potion.Boost)
 		player.AgilityBoosted += int(potion.Boost)
 		gv.removePotionFromBackpack(player, gv.SelectedIndex)
@@ -242,6 +245,7 @@ func (gv *GameView) applyPotion(potion domain.Potion, player *domain.Player) boo
 		}()
 
 	case domain.PotionStrength:
+		player.Stats.PotionsUseCount++
 		player.Strength += int(potion.Boost)
 		gv.removePotionFromBackpack(player, gv.SelectedIndex)
 		gv.ShowInventory = false
@@ -260,10 +264,13 @@ func (gv *GameView) applyPotion(potion domain.Potion, player *domain.Player) boo
 func (gv *GameView) applyScroll(scroll domain.Scroll, player *domain.Player) bool {
 	switch scroll.SubType {
 	case domain.ScrollHealth:
+		player.Stats.ScrollUseCount++
 		player.MaxHealth += scroll.Boost
 	case domain.ScrollAgility:
+		player.Stats.ScrollUseCount++
 		player.Agility += int(scroll.Boost)
 	case domain.ScrollStrength:
+		player.Stats.ScrollUseCount++
 		player.Strength += int(scroll.Boost)
 	}
 	gv.removeScrollFromBackpack(player, gv.SelectedIndex)

@@ -26,6 +26,7 @@ type Player struct {
 	HealthBoosted   int
 	AgilityBoosted  int
 	StrengthBoosted int
+	Stats           *GameStats
 }
 
 func CreatePlayer(x, y int) *Player {
@@ -40,6 +41,10 @@ func CreatePlayer(x, y int) *Player {
 		Backpack:      &Inventory{},
 		Gold:          0,
 		Sleep:         false,
+		Stats: &GameStats{
+			MaxLevel: 1,
+			Gold:     0,
+		},
 	}
 }
 

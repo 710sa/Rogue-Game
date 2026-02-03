@@ -24,7 +24,7 @@ func (es EnemySave) ToDomain() *domain.Enemy {
 		LastMove:          es.LastMove,
 		IsVisible:         es.IsVisible,
 		InvisibilityTimer: es.InvisibilityTimer,
-		Hiding: 		   es.Hiding,	
+		Hiding:            es.Hiding,
 	}
 }
 
@@ -97,8 +97,6 @@ func (cs CellSave) ToDomain(enemies []*domain.Enemy) domain.Cell {
 		cell.Enemy = enemies[cs.EnemyIndex]
 	}
 
-	cs.Item = nil 
-
 	return cell
 }
 
@@ -133,6 +131,17 @@ func (ps PlayerSave) ToDomain() *domain.Player {
 		HealthBoosted:   ps.HealthBoosted,
 		AgilityBoosted:  ps.AgilityBoosted,
 		StrengthBoosted: ps.StrengthBoosted,
+		Stats: &domain.GameStats{
+			Gold:            ps.Stats.Gold,
+			MaxLevel:        ps.Stats.MaxLevel,
+			Frags:           ps.Stats.Frags,
+			FoodUseCount:    ps.Stats.FoodUseCount,
+			ScrollUseCount:  ps.Stats.ScrollUseCount,
+			PotionsUseCount: ps.Stats.PotionsUseCount,
+			PlayerHitsCount: ps.Stats.PlayerHitsCount,
+			EnemyHitsCount:  ps.Stats.EnemyHitsCount,
+			StepsCount:      ps.Stats.StepsCount,
+		},
 	}
 }
 
@@ -176,93 +185,93 @@ func (is InventorySave) ToDomain() *domain.Inventory {
 }
 
 func (ls LevelSave) ToDomain() *domain.Level {
-    level := &domain.Level{
-        Width:     ls.Width,
-        Height:    ls.Height,
-        Num:       ls.Num,
-        Rooms:     [3][3]*domain.Room{},
-        RoomsList: make([]*domain.Room, len(ls.RoomsList)),
-        Enemies:   make([]*domain.Enemy, len(ls.Enemies)),
-        Cells:     make([][]domain.Cell, ls.Height),
-        Corridors: make([]domain.Corridor, len(ls.Corridors)),
-        Messages:  ls.Messages,
-        Items:     make([]interface{}, 0),
-        RenderMap: make([][]rune, ls.Height),
-        Cheats:    false,
-    }
-    for i := 0; i < level.Height; i++ {
-        level.RenderMap[i] = make([]rune, level.Width)
-        for j := 0; j < level.Width; j++ {
-            level.RenderMap[i][j] = ' '
-        }
-    }
-    for i, enemy := range ls.Enemies {
-        level.Enemies[i] = enemy.ToDomain()
-    }
-    for i, room := range ls.RoomsList {
-        level.RoomsList[i] = room.ToDomain()
-    }
-    for _, room := range level.RoomsList {
-        if room.SectorY >= 0 && room.SectorY < 3 && 
-           room.SectorX >= 0 && room.SectorX < 3 {
-            level.Rooms[room.SectorY][room.SectorX] = room
-        }
-    }
+	level := &domain.Level{
+		Width:     ls.Width,
+		Height:    ls.Height,
+		Num:       ls.Num,
+		Rooms:     [3][3]*domain.Room{},
+		RoomsList: make([]*domain.Room, len(ls.RoomsList)),
+		Enemies:   make([]*domain.Enemy, len(ls.Enemies)),
+		Cells:     make([][]domain.Cell, ls.Height),
+		Corridors: make([]domain.Corridor, len(ls.Corridors)),
+		Messages:  ls.Messages,
+		Items:     make([]interface{}, 0),
+		RenderMap: make([][]rune, ls.Height),
+		Cheats:    false,
+	}
+	for i := 0; i < level.Height; i++ {
+		level.RenderMap[i] = make([]rune, level.Width)
+		for j := 0; j < level.Width; j++ {
+			level.RenderMap[i][j] = ' '
+		}
+	}
+	for i, enemy := range ls.Enemies {
+		level.Enemies[i] = enemy.ToDomain()
+	}
+	for i, room := range ls.RoomsList {
+		level.RoomsList[i] = room.ToDomain()
+	}
+	for _, room := range level.RoomsList {
+		if room.SectorY >= 0 && room.SectorY < 3 &&
+			room.SectorX >= 0 && room.SectorX < 3 {
+			level.Rooms[room.SectorY][room.SectorX] = room
+		}
+	}
 
-    for y := 0; y < ls.Height; y++ {
-        level.Cells[y] = make([]domain.Cell, ls.Width)
-        for x := 0; x < ls.Width; x++ {
-            level.Cells[y][x] = ls.Cells[y][x].ToDomain(level.Enemies)
-            level.RenderMap[y][x] = level.Cells[y][x].Symbol
-        }
-    }
-    for i, corridor := range ls.Corridors {
-        level.Corridors[i] = corridor.ToDomain()
-    }
-    for _, itemData := range ls.Items {
-        if itemData == nil {
-            continue
-        }
-        jsonBytes, err := json.Marshal(itemData)
-        if err != nil {
-            continue
-        }
-        var tempMap map[string]json.RawMessage
-        if err := json.Unmarshal(jsonBytes, &tempMap); err != nil {
-            continue
-        }
-        if _, hasDamage := tempMap["damage"]; hasDamage {
-            var weaponSave WeaponSave
-            if err := json.Unmarshal(jsonBytes, &weaponSave); err == nil {
-                if weaponDom := (&weaponSave).ToDomain(); weaponDom != nil {
-                    level.Items = append(level.Items, weaponDom)
-                }
-            }
-        } else if _, hasHealthBoost := tempMap["health_boost"]; hasHealthBoost {
-            var foodSave FoodSave
-            if err := json.Unmarshal(jsonBytes, &foodSave); err == nil {
-                if foodDom := (&foodSave).ToDomain(); foodDom != nil {
-                    level.Items = append(level.Items, foodDom)
-                }
-            }
-        } else if _, hasDuration := tempMap["duration"]; hasDuration {
-            var potionSave PotionSave
-            if err := json.Unmarshal(jsonBytes, &potionSave); err == nil {
-                if potionDom := (&potionSave).ToDomain(); potionDom != nil {
-                    level.Items = append(level.Items, potionDom)
-                }
-            }
-        } else if _, hasBoost := tempMap["boost"]; hasBoost {
-            var scrollSave ScrollSave
-            if err := json.Unmarshal(jsonBytes, &scrollSave); err == nil {
-                if scrollDom := (&scrollSave).ToDomain(); scrollDom != nil {
-                    level.Items = append(level.Items, scrollDom)
-                }
-            }
-        }
-    }
+	for y := 0; y < ls.Height; y++ {
+		level.Cells[y] = make([]domain.Cell, ls.Width)
+		for x := 0; x < ls.Width; x++ {
+			level.Cells[y][x] = ls.Cells[y][x].ToDomain(level.Enemies)
+			level.RenderMap[y][x] = level.Cells[y][x].Symbol
+		}
+	}
+	for i, corridor := range ls.Corridors {
+		level.Corridors[i] = corridor.ToDomain()
+	}
+	for _, itemData := range ls.Items {
+		if itemData == nil {
+			continue
+		}
+		jsonBytes, err := json.Marshal(itemData)
+		if err != nil {
+			continue
+		}
+		var tempMap map[string]json.RawMessage
+		if err := json.Unmarshal(jsonBytes, &tempMap); err != nil {
+			continue
+		}
+		if _, hasDamage := tempMap["damage"]; hasDamage {
+			var weaponSave WeaponSave
+			if err := json.Unmarshal(jsonBytes, &weaponSave); err == nil {
+				if weaponDom := (&weaponSave).ToDomain(); weaponDom != nil {
+					level.Items = append(level.Items, weaponDom)
+				}
+			}
+		} else if _, hasHealthBoost := tempMap["health_boost"]; hasHealthBoost {
+			var foodSave FoodSave
+			if err := json.Unmarshal(jsonBytes, &foodSave); err == nil {
+				if foodDom := (&foodSave).ToDomain(); foodDom != nil {
+					level.Items = append(level.Items, foodDom)
+				}
+			}
+		} else if _, hasDuration := tempMap["duration"]; hasDuration {
+			var potionSave PotionSave
+			if err := json.Unmarshal(jsonBytes, &potionSave); err == nil {
+				if potionDom := (&potionSave).ToDomain(); potionDom != nil {
+					level.Items = append(level.Items, potionDom)
+				}
+			}
+		} else if _, hasBoost := tempMap["boost"]; hasBoost {
+			var scrollSave ScrollSave
+			if err := json.Unmarshal(jsonBytes, &scrollSave); err == nil {
+				if scrollDom := (&scrollSave).ToDomain(); scrollDom != nil {
+					level.Items = append(level.Items, scrollDom)
+				}
+			}
+		}
+	}
 
-    return level
+	return level
 }
 
 func (rs RoomSave) ToDomain() *domain.Room {
@@ -281,9 +290,7 @@ func (rs RoomSave) ToDomain() *domain.Room {
 
 	for i := 0; i < 4; i++ {
 		room.Doors[i] = rs.Doors[i].ToDomain()
-		room.Connected[i] = nil
 	}
-	
 
 	return room
 }
@@ -299,5 +306,3 @@ func (cs CorridorSave) ToDomain() domain.Corridor {
 		Type:   cs.Type,
 	}
 }
-
-
