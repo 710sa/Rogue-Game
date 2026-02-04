@@ -1,4 +1,3 @@
-// src/controller/game_controller.go
 package controller
 
 import (
@@ -32,25 +31,21 @@ func (gc *GameController) Start() {
 			return
 		}
 
-		if gc.game.GetStatus() == domain.MenuState { //подумать потом
+		if gc.game.GetStatus() == domain.MenuState {
 			break
 		}
 
-		if gc.game.GetStatus() == domain.EndLevel { //подумать потом
+		if gc.game.GetStatus() == domain.EndLevel {
 			gc.game.NewLevel()
 		}
 
-		if gc.game.GetStatus() == domain.EndGame { //подумать потом
+		if gc.game.GetStatus() == domain.EndGame {
 			break
 		}
 
-		if level := gc.game.GetCurrentLevel(); level.Player.CurrentHealth <= 0 { //переделать
+		if level := gc.game.GetCurrentLevel(); level.Player.CurrentHealth <= 0 {
 			break
 		}
-		//gc.game.MoveEnemy()
-
-		// если перс умер конец игры добавить
-
 	}
 }
 
@@ -81,7 +76,7 @@ func (gc *GameController) handleInput() {
 			gc.game.GoToPausedMenu()
 		case tcell.KeyRune:
 			switch ev.Rune() {
-			case 'w', 'W': //(x, y)
+			case 'w', 'W':
 				gc.game.MovePlayer(0, -1)
 				gc.game.MoveEnemy()
 			case 'a', 'A':

@@ -66,7 +66,7 @@ func removeFromSlice(slice []*Enemy, enemy *Enemy) []*Enemy {
 	return slice
 }
 
-func deleteEnemyFromMap(level *Level, enemy *Enemy) { //удалить из сайла
+func deleteEnemyFromMap(level *Level, enemy *Enemy) {
 	level.Cells[enemy.Pos.Y][enemy.Pos.X].Item = nil
 	level.Cells[enemy.Pos.Y][enemy.Pos.X].Enemy = nil
 	level.Cells[enemy.Pos.Y][enemy.Pos.X].IType = "floor"

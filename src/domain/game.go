@@ -95,7 +95,7 @@ func (g *Game) MovePlayer(x, y int) {
 		g.Level.Cells[newY][newX].IType = "player"
 
 	case wallT:
-		// TODO:
+		// просто стоим
 
 	case enemyT:
 		attack(g.Level, g.Level.Cells[newY][newX].Enemy, PLAYER, g)
